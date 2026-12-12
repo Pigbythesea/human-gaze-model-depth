@@ -1,0 +1,458 @@
+schema_version: hma.paper1.representation_contract.v1
+contract_version: 1.1.0
+frozen_on: 2026-07-15
+paper_question: >-
+  Do the same pretrained visual representations that linearly predict human
+  fixation behavior also predict fMRI responses, and does that relationship
+  differ across cortical streams and model classes?
+primary_profile: canonical_letterbox_14x14
+required_sensitivity_profile: checkpoint_native
+runtime:
+  reference_timm_version: 1.0.27
+  environment_policy: exact_per_model_implementation_runtime
+  random_seeds: [123, 456, 789]
+profiles:
+  canonical_letterbox_14x14:
+    role: confirmatory
+    default_confirmatory_canvas: [224, 224]
+    image_geometry: isotropic_resize_complete_fov_mean_colour_letterbox
+    fixation_geometry: identical_image_to_canvas_affine
+    confirmatory_tensor_standardization:
+      spatial_output: patch_only_nchw
+      canonical_spatial_shape: [14, 14]
+      spatial_resampling: bilinear_align_corners_false
+    control_tensor_policy: spatial_controls_nchw_14x14_nonspatial_controls_native
+  checkpoint_native:
+    role: required_sensitivity
+    image_geometry: exact_checkpoint_native_resize_and_crop
+    fixation_geometry: identical_native_preprocessing_affine
+    confirmatory_tensor_standardization:
+      spatial_output: patch_only_nchw
+      canonical_spatial_shape: [14, 14]
+      spatial_resampling: bilinear_align_corners_false
+    control_tensor_policy: not_scheduled
+strata:
+  confirmatory:
+    supervision_rule: no_gaze_supervision
+    model_summary: mean_of_exactly_four_held_out_anchor_scores
+  positive_control_mechanistic:
+    supervision_rule: gaze_supervised_or_task_conditioned
+    model_summary: no_confirmatory_four_anchor_average
+  task_search_secondary:
+    supervision_rule: real_target_condition_required
+    model_summary: separate_from_free_viewing_and_fmri
+archival_exclusions:
+  deepgaze_msdb:
+    reason: >-
+      Nested backbones duplicate independently evaluated models, the full
+      ensemble is not layer-comparable, and prior full-cluster execution was
+      operationally disproportionate. Adapter and historical artifacts remain
+      archival only.
+models:
+  resnet50:
+    family: ResNet
+    display_name: ResNet-50 a1 ImageNet-1k
+    stratum: confirmatory
+    runtime_model_id: resnet50
+    checkpoint: resnet50.a1_in1k
+    checkpoint_lock: configs/external_models/checkpoint_locks/resnet50.json
+    source: https://github.com/huggingface/pytorch-image-models
+    source_revision: package:timm==1.0.27
+    implementation_source: https://github.com/huggingface/pytorch-image-models
+    implementation_revision: package:timm==1.0.27
+    native_preprocessing: {canvas: [224, 224], crop_pct: 0.95, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+    condition_policy: image_only
+    axes: [fmri, free_viewing]
+    anchors:
+      - {anchor: a1, representation_id: p1.resnet50.canonical.a1, extraction: layer1, boundary: post_residual_spatial_stage, topology: nchw, special_tokens: none}
+      - {anchor: a2, representation_id: p1.resnet50.canonical.a2, extraction: layer2, boundary: post_residual_spatial_stage, topology: nchw, special_tokens: none}
+      - {anchor: a3, representation_id: p1.resnet50.canonical.a3, extraction: layer3, boundary: post_residual_spatial_stage, topology: nchw, special_tokens: none}
+      - {anchor: a4, representation_id: p1.resnet50.canonical.a4, extraction: layer4, boundary: post_residual_spatial_stage, topology: nchw, special_tokens: none}
+  convnext_tiny:
+    family: ConvNeXt
+    display_name: ConvNeXt-T ImageNet-12k/1k
+    stratum: confirmatory
+    runtime_model_id: convnext_tiny
+    checkpoint: convnext_tiny.in12k_ft_in1k
+    checkpoint_lock: configs/external_models/checkpoint_locks/convnext_tiny.json
+    source: https://github.com/huggingface/pytorch-image-models
+    source_revision: package:timm==1.0.27
+    implementation_source: https://github.com/huggingface/pytorch-image-models
+    implementation_revision: package:timm==1.0.27
+    native_preprocessing: {canvas: [224, 224], crop_pct: 0.95, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+    condition_policy: image_only
+    axes: [fmri, free_viewing]
+    anchors:
+      - {anchor: a1, representation_id: p1.convnext_tiny.canonical.a1, extraction: stages.0, boundary: post_stage_spatial_map, topology: nchw, special_tokens: none}
+      - {anchor: a2, representation_id: p1.convnext_tiny.canonical.a2, extraction: stages.1, boundary: post_stage_spatial_map, topology: nchw, special_tokens: none}
+      - {anchor: a3, representation_id: p1.convnext_tiny.canonical.a3, extraction: stages.2, boundary: post_stage_spatial_map, topology: nchw, special_tokens: none}
+      - {anchor: a4, representation_id: p1.convnext_tiny.canonical.a4, extraction: stages.3, boundary: post_stage_spatial_map, topology: nchw, special_tokens: none}
+  vit_base_patch16_224:
+    family: ViT
+    display_name: ViT-B/16 AugReg ImageNet-21k/1k
+    stratum: confirmatory
+    runtime_model_id: vit_base_patch16_224
+    checkpoint: vit_base_patch16_224.augreg2_in21k_ft_in1k
+    checkpoint_lock: configs/external_models/checkpoint_locks/vit_base_patch16_224.json
+    source: https://github.com/huggingface/pytorch-image-models
+    source_revision: package:timm==1.0.27
+    implementation_source: https://github.com/huggingface/pytorch-image-models
+    implementation_revision: package:timm==1.0.27
+    native_preprocessing: {canvas: [224, 224], crop_pct: 0.9, mean: [0.5, 0.5, 0.5], std: [0.5, 0.5, 0.5]}
+    condition_policy: image_only
+    axes: [fmri, free_viewing]
+    anchors: &vit_anchors
+      - {anchor: a1, representation_id: p1.vit_base_patch16_224.canonical.a1, extraction: blocks.2, boundary: post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls_then_rasterize}
+      - {anchor: a2, representation_id: p1.vit_base_patch16_224.canonical.a2, extraction: blocks.5, boundary: post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls_then_rasterize}
+      - {anchor: a3, representation_id: p1.vit_base_patch16_224.canonical.a3, extraction: blocks.8, boundary: post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls_then_rasterize}
+      - {anchor: a4, representation_id: p1.vit_base_patch16_224.canonical.a4, extraction: blocks.11, boundary: post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls_then_rasterize}
+  deit_small_static:
+    family: DeiT
+    display_name: DeiT-S static
+    stratum: confirmatory
+    runtime_model_id: deit_small_static
+    checkpoint: deit_small_patch16_224-cd65a155.pth
+    checkpoint_lock: configs/external_models/checkpoint_locks/deit_small_static.json
+    source: https://github.com/facebookresearch/deit
+    source_revision: checkpoint_release_cd65a155
+    implementation_source: https://github.com/facebookresearch/ToMe
+    implementation_revision: af95e4b1befa172dadccd8c81e223b10090f9579+timm==0.4.12+merge_r=0
+    native_preprocessing: {canvas: [224, 224], crop_pct: 0.875, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+    condition_policy: image_only_static_pair_control
+    axes: [fmri, free_viewing]
+    anchors:
+      - {anchor: a1, representation_id: p1.deit_small_static.canonical.a1, extraction: blocks.2, boundary: post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls}
+      - {anchor: a2, representation_id: p1.deit_small_static.canonical.a2, extraction: blocks.5, boundary: post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls}
+      - {anchor: a3, representation_id: p1.deit_small_static.canonical.a3, extraction: blocks.8, boundary: post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls}
+      - {anchor: a4, representation_id: p1.deit_small_static.canonical.a4, extraction: blocks.11, boundary: post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls}
+  vit_small_patch14_dinov2:
+    family: DINOv2
+    display_name: DINOv2-S/14
+    stratum: confirmatory
+    runtime_model_id: vit_small_patch14_dinov2
+    checkpoint: vit_small_patch14_dinov2.lvd142m
+    checkpoint_lock: configs/external_models/checkpoint_locks/vit_small_patch14_dinov2.json
+    source: https://github.com/facebookresearch/dinov2
+    source_revision: arxiv:2304.07193v2
+    implementation_source: https://github.com/huggingface/pytorch-image-models
+    implementation_revision: package:timm==1.0.27
+    canonical_canvas: [224, 224]
+    native_preprocessing: {canvas: [518, 518], crop_pct: 1.0, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+    condition_policy: image_only
+    axes: [fmri, free_viewing]
+    required_sensitivity: native_518_fov_and_resolution
+    anchors:
+      - {anchor: a1, representation_id: p1.vit_small_patch14_dinov2.canonical.a1, extraction: blocks.2, boundary: post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls}
+      - {anchor: a2, representation_id: p1.vit_small_patch14_dinov2.canonical.a2, extraction: blocks.5, boundary: post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls}
+      - {anchor: a3, representation_id: p1.vit_small_patch14_dinov2.canonical.a3, extraction: blocks.8, boundary: post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls}
+      - {anchor: a4, representation_id: p1.vit_small_patch14_dinov2.canonical.a4, extraction: blocks.11, boundary: post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls}
+  dinov3_small_patch16:
+    family: DINOv3
+    display_name: DINOv3-S/16
+    stratum: confirmatory
+    runtime_model_id: dinov3_small_patch16
+    checkpoint: facebook/dinov3-vits16-pretrain-lvd1689m
+    checkpoint_lock: configs/external_models/checkpoint_locks/dinov3_small_patch16.json
+    source: https://github.com/facebookresearch/dinov3
+    source_revision: 50001c6db58dbca7e7d06a5c5a9f1e078ca29197
+    implementation_source: https://github.com/huggingface/transformers
+    implementation_revision: v4.56.0:DINOv3ViTModel.layer
+    checkpoint_revision: 114c1379950215c8b35dfcd4e90a5c251dde0d32
+    processor_contract: {loader: transformers.AutoImageProcessor.from_pretrained, runtime: transformers==4.56.0, source: checkpoint_snapshot_preprocessor_config_json, checkpoint_revision: 114c1379950215c8b35dfcd4e90a5c251dde0d32}
+    implementation_extraction: direct_model.layer_index_hooks
+    native_preprocessing: {canvas: [224, 224], resize: direct, crop: none, interpolation: bilinear, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225], source: transformers_4.56.0_processor_snapshot}
+    condition_policy: image_only
+    axes: [fmri, free_viewing]
+    anchors:
+      - {anchor: a1, representation_id: p1.dinov3_small_patch16.canonical.a1, extraction: blocks.2, boundary: direct_post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls_and_4_registers}
+      - {anchor: a2, representation_id: p1.dinov3_small_patch16.canonical.a2, extraction: blocks.5, boundary: direct_post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls_and_4_registers}
+      - {anchor: a3, representation_id: p1.dinov3_small_patch16.canonical.a3, extraction: blocks.8, boundary: direct_post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls_and_4_registers}
+      - {anchor: a4, representation_id: p1.dinov3_small_patch16.canonical.a4, extraction: blocks.11, boundary: direct_post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls_and_4_registers}
+  vit_base_patch16_clip_224:
+    family: OpenCLIP-ImageNetFT
+    display_name: OpenCLIP LAION initialization plus ImageNet-12k/1k fine-tuning
+    prohibited_label: pure_CLIP
+    stratum: confirmatory
+    runtime_model_id: vit_base_patch16_clip_224
+    checkpoint: vit_base_patch16_clip_224.laion2b_ft_in12k_in1k
+    checkpoint_lock: configs/external_models/checkpoint_locks/vit_base_patch16_clip_224.json
+    source: https://github.com/huggingface/pytorch-image-models
+    source_revision: package:timm==1.0.27
+    implementation_source: https://github.com/huggingface/pytorch-image-models
+    implementation_revision: package:timm==1.0.27
+    native_preprocessing: {canvas: [224, 224], crop_pct: 0.95, mean: [0.48145466, 0.4578275, 0.40821073], std: [0.26862954, 0.26130258, 0.27577711]}
+    condition_policy: image_only
+    axes: [fmri, free_viewing]
+    anchors:
+      - {anchor: a1, representation_id: p1.vit_base_patch16_clip_224.canonical.a1, extraction: blocks.2, boundary: post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls}
+      - {anchor: a2, representation_id: p1.vit_base_patch16_clip_224.canonical.a2, extraction: blocks.5, boundary: post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls}
+      - {anchor: a3, representation_id: p1.vit_base_patch16_clip_224.canonical.a3, extraction: blocks.8, boundary: post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls}
+      - {anchor: a4, representation_id: p1.vit_base_patch16_clip_224.canonical.a4, extraction: blocks.11, boundary: post_block_pre_final_norm, topology: bnc, special_tokens: remove_cls}
+  siglip_base_patch16:
+    family: SigLIP
+    display_name: SigLIP-B/16
+    stratum: confirmatory
+    runtime_model_id: siglip_base_patch16
+    checkpoint: google/siglip-base-patch16-224
+    checkpoint_lock: configs/external_models/checkpoint_locks/siglip_base_patch16.json
+    source: https://github.com/google-research/big_vision
+    source_revision: 0127fb6b337ee2a27bf4e54dea79cff176527356
+    implementation_source: https://github.com/huggingface/transformers
+    implementation_revision: v4.56.0:SiglipVisionModel
+    checkpoint_revision: 7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed
+    processor_contract: {loader: transformers.AutoImageProcessor.from_pretrained, runtime: transformers==4.56.0, source: checkpoint_snapshot_preprocessor_config_json, checkpoint_revision: 7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed}
+    runtime_model_contract: transformers_4.56.0_AutoModel_vision_model
+    native_preprocessing: {canvas: [224, 224], resize: direct, crop: none, interpolation: bicubic, mean: [0.5, 0.5, 0.5], std: [0.5, 0.5, 0.5], source: transformers_4.56.0_processor_snapshot}
+    condition_policy: image_only
+    axes: [fmri, free_viewing]
+    anchors:
+      - {anchor: a1, representation_id: p1.siglip_base_patch16.canonical.a1, extraction: encoder.layers.2, boundary: post_encoder_layer, topology: bnc, special_tokens: already_patch_only}
+      - {anchor: a2, representation_id: p1.siglip_base_patch16.canonical.a2, extraction: encoder.layers.5, boundary: post_encoder_layer, topology: bnc, special_tokens: already_patch_only}
+      - {anchor: a3, representation_id: p1.siglip_base_patch16.canonical.a3, extraction: encoder.layers.8, boundary: post_encoder_layer, topology: bnc, special_tokens: already_patch_only}
+      - {anchor: a4, representation_id: p1.siglip_base_patch16.canonical.a4, extraction: encoder.layers.11, boundary: post_encoder_layer, topology: bnc, special_tokens: already_patch_only}
+  mambavision_t:
+    family: MambaVision
+    display_name: MambaVision-T
+    stratum: confirmatory
+    runtime_model_id: mambavision_t
+    checkpoint: nvidia/MambaVision-T-1K
+    checkpoint_lock: configs/external_models/checkpoint_locks/mambavision_t.json
+    source: https://github.com/NVlabs/MambaVision
+    source_revision: 7860a506b2eb844eaaae676f08461ce8c3c26f43
+    implementation_source: https://huggingface.co/nvidia/MambaVision-T-1K
+    implementation_revision: remote_code_at_checkpoint+timm==1.0.15+transformers==4.50.0
+    native_preprocessing: {canvas: [224, 224], crop_pct: 1.0, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+    condition_policy: image_only
+    axes: [fmri, free_viewing]
+    anchors:
+      - {anchor: a1, representation_id: p1.mambavision_t.canonical.a1, extraction: levels.0, boundary: pre_downsample_hierarchical_map, topology: nchw, special_tokens: none}
+      - {anchor: a2, representation_id: p1.mambavision_t.canonical.a2, extraction: levels.1, boundary: pre_downsample_hierarchical_map, topology: nchw, special_tokens: none}
+      - {anchor: a3, representation_id: p1.mambavision_t.canonical.a3, extraction: levels.2, boundary: pre_downsample_hierarchical_map, topology: nchw, special_tokens: none}
+      - {anchor: a4, representation_id: p1.mambavision_t.canonical.a4, extraction: levels.3, boundary: pre_downsample_hierarchical_map, topology: nchw, special_tokens: none}
+  hiera_tiny:
+    family: Hiera
+    display_name: Hiera-T
+    stratum: confirmatory
+    runtime_model_id: hiera_tiny
+    checkpoint: hiera_tiny_224.mae_in1k_ft_in1k
+    checkpoint_lock: configs/external_models/checkpoint_locks/hiera_tiny.json
+    source: https://github.com/facebookresearch/hiera
+    source_revision: 75230c3b6c7c5de54659a826d54baf526707ef70
+    implementation_source: https://github.com/huggingface/pytorch-image-models
+    implementation_revision: package:timm==1.0.27:forward_intermediates
+    native_preprocessing: {canvas: [224, 224], crop_pct: 0.9, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+    condition_policy: image_only
+    axes: [fmri, free_viewing]
+    spatialization: timm_forward_intermediates_official_reroll_to_stage_grid
+    anchors:
+      - {anchor: a1, representation_id: p1.hiera_tiny.canonical.a1, extraction: blocks.0, boundary: timm_forward_intermediates_stage_0_post_block_rerolled, topology: nchw, native_boundary_topology: bnc_unrolled, special_tokens: none}
+      - {anchor: a2, representation_id: p1.hiera_tiny.canonical.a2, extraction: blocks.2, boundary: timm_forward_intermediates_stage_1_post_block_rerolled, topology: nchw, native_boundary_topology: bnc_unrolled, special_tokens: none}
+      - {anchor: a3, representation_id: p1.hiera_tiny.canonical.a3, extraction: blocks.9, boundary: timm_forward_intermediates_stage_2_post_block_rerolled, topology: nchw, native_boundary_topology: bnc_unrolled, special_tokens: none}
+      - {anchor: a4, representation_id: p1.hiera_tiny.canonical.a4, extraction: blocks.11, boundary: timm_forward_intermediates_stage_3_post_block_rerolled, topology: nchw, native_boundary_topology: bnc_unrolled, special_tokens: none}
+  swin_tiny_patch4_window7_224:
+    family: Swin
+    display_name: Swin-T
+    stratum: confirmatory
+    runtime_model_id: swin_tiny
+    checkpoint: swin_tiny_patch4_window7_224.ms_in1k
+    checkpoint_lock: configs/external_models/checkpoint_locks/swin_tiny.json
+    source: https://github.com/microsoft/Swin-Transformer
+    source_revision: f82860bfb5225915aca09c3227159ee9e1df874d
+    implementation_source: https://github.com/huggingface/pytorch-image-models
+    implementation_revision: package:timm==1.0.27
+    native_preprocessing: {canvas: [224, 224], crop_pct: 0.9, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+    condition_policy: image_only
+    axes: [fmri, free_viewing]
+    anchors: &swin_anchors
+      - {anchor: a1, representation_id: p1.swin_tiny_patch4_window7_224.canonical.a1, extraction: layers.0, boundary: post_spatial_stage, topology: bhwc, special_tokens: none}
+      - {anchor: a2, representation_id: p1.swin_tiny_patch4_window7_224.canonical.a2, extraction: layers.1, boundary: post_spatial_stage, topology: bhwc, special_tokens: none}
+      - {anchor: a3, representation_id: p1.swin_tiny_patch4_window7_224.canonical.a3, extraction: layers.2, boundary: post_spatial_stage, topology: bhwc, special_tokens: none}
+      - {anchor: a4, representation_id: p1.swin_tiny_patch4_window7_224.canonical.a4, extraction: layers.3, boundary: post_spatial_stage, topology: bhwc, special_tokens: none}
+  swinv2_tiny_window8_256:
+    family: SwinV2
+    display_name: SwinV2-T
+    stratum: confirmatory
+    runtime_model_id: swinv2_tiny_window8_256
+    checkpoint: swinv2_tiny_window8_256.ms_in1k
+    checkpoint_lock: configs/external_models/checkpoint_locks/swinv2_tiny_window8_256.json
+    source: https://github.com/microsoft/Swin-Transformer
+    source_revision: f82860bfb5225915aca09c3227159ee9e1df874d
+    implementation_source: https://github.com/huggingface/pytorch-image-models
+    implementation_revision: package:timm==1.0.27
+    canonical_canvas: [224, 224]
+    native_preprocessing: {canvas: [256, 256], crop_pct: 0.9, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+    condition_policy: image_only
+    axes: [fmri, free_viewing]
+    anchors:
+      - {anchor: a1, representation_id: p1.swinv2_tiny_window8_256.canonical.a1, extraction: layers.0, boundary: post_spatial_stage, topology: bhwc, special_tokens: none}
+      - {anchor: a2, representation_id: p1.swinv2_tiny_window8_256.canonical.a2, extraction: layers.1, boundary: post_spatial_stage, topology: bhwc, special_tokens: none}
+      - {anchor: a3, representation_id: p1.swinv2_tiny_window8_256.canonical.a3, extraction: layers.2, boundary: post_spatial_stage, topology: bhwc, special_tokens: none}
+      - {anchor: a4, representation_id: p1.swinv2_tiny_window8_256.canonical.a4, extraction: layers.3, boundary: post_spatial_stage, topology: bhwc, special_tokens: none}
+  dynamicvit_deit_small_keep_0_7:
+    family: DynamicViT
+    display_name: DynamicViT DeiT-S keep 0.7
+    stratum: confirmatory
+    runtime_model_id: dynamicvit_deit_small_keep_0_7
+    checkpoint: dynamicvit_deit_small_ratio0.7.pth
+    checkpoint_lock: configs/external_models/checkpoint_locks/dynamicvit_deit_small_keep_0_7.json
+    source: https://github.com/raoyongming/DynamicViT
+    source_revision: 1322e626d1e9eca18cc150569908fb4af29e15f7
+    implementation_source: https://github.com/raoyongming/DynamicViT
+    implementation_revision: 1322e626d1e9eca18cc150569908fb4af29e15f7+timm==0.3.2
+    native_preprocessing: {canvas: [224, 224], crop_pct: 0.875, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+    condition_policy: image_only_deterministic_pruning
+    axes: [fmri, free_viewing]
+    spatialization: scatter_retained_tokens_to_original_14x14_zero_fill_plus_retention_mask_channel
+    anchors:
+      - {anchor: a1, representation_id: p1.dynamicvit_deit_small_keep_0_7.canonical.a1, extraction: blocks.2, boundary: post_block_pre_final_norm, topology: adaptive_bnc, special_tokens: remove_cls}
+      - {anchor: a2, representation_id: p1.dynamicvit_deit_small_keep_0_7.canonical.a2, extraction: blocks.5, boundary: post_block_pre_final_norm, topology: adaptive_bnc, special_tokens: remove_cls}
+      - {anchor: a3, representation_id: p1.dynamicvit_deit_small_keep_0_7.canonical.a3, extraction: blocks.8, boundary: post_block_pre_final_norm, topology: adaptive_bnc, special_tokens: remove_cls}
+      - {anchor: a4, representation_id: p1.dynamicvit_deit_small_keep_0_7.canonical.a4, extraction: blocks.11, boundary: post_block_pre_final_norm, topology: adaptive_bnc, special_tokens: remove_cls}
+  tome_deit_small_r13:
+    family: ToMe
+    display_name: ToMe DeiT-S r13
+    stratum: confirmatory
+    runtime_model_id: tome_deit_small_r13
+    checkpoint: tome_deit_small_r13.pth
+    checkpoint_lock: configs/external_models/checkpoint_locks/tome_deit_small_r13.json
+    source: https://github.com/facebookresearch/ToMe
+    source_revision: af95e4b1befa172dadccd8c81e223b10090f9579
+    implementation_source: https://github.com/facebookresearch/ToMe
+    implementation_revision: af95e4b1befa172dadccd8c81e223b10090f9579+timm==0.4.12
+    native_preprocessing: {canvas: [224, 224], crop_pct: 0.875, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+    condition_policy: image_only_deterministic_merging
+    axes: [fmri, free_viewing]
+    spatialization: broadcast_merged_embedding_to_all_traced_original_patch_members
+    anchors:
+      - {anchor: a1, representation_id: p1.tome_deit_small_r13.canonical.a1, extraction: blocks.2, boundary: post_block_pre_final_norm, topology: adaptive_bnc, special_tokens: remove_cls}
+      - {anchor: a2, representation_id: p1.tome_deit_small_r13.canonical.a2, extraction: blocks.5, boundary: post_block_pre_final_norm, topology: adaptive_bnc, special_tokens: remove_cls}
+      - {anchor: a3, representation_id: p1.tome_deit_small_r13.canonical.a3, extraction: blocks.8, boundary: post_block_pre_final_norm, topology: adaptive_bnc, special_tokens: remove_cls}
+      - {anchor: a4, representation_id: p1.tome_deit_small_r13.canonical.a4, extraction: blocks.11, boundary: post_block_pre_final_norm, topology: adaptive_bnc, special_tokens: remove_cls}
+  adaptivenn_deit_small:
+    family: AdaptiveNN
+    display_name: AdaptiveNN DeiT-S four-glimpse policy
+    stratum: confirmatory
+    runtime_model_id: adaptivenn_deit_small
+    checkpoint: adaptivenn_deit_small_checkpoint
+    checkpoint_lock: configs/external_models/checkpoint_locks/adaptivenn_deit_small.json
+    source: https://github.com/LeapLabTHU/AdaptiveNN
+    source_revision: 020bf8d33271d7b02e2e63829e4b13d987868b89
+    implementation_source: https://github.com/LeapLabTHU/AdaptiveNN
+    implementation_revision: 020bf8d33271d7b02e2e63829e4b13d987868b89+vendored_timm
+    canonical_canvas: [288, 288]
+    native_preprocessing: {resize: 311, resize_rule: int_288_div_0.925, canvas: [288, 288], crop_pct: 0.925, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+    condition_policy: deterministic_fixed_four_glimpses_no_synthetic_stopping
+    axes: [fmri, free_viewing]
+    anchors:
+      - {anchor: a1, representation_id: p1.adaptivenn_deit_small.canonical.a1, extraction: state_after_0, boundary: state_before_first_glimpse_update, topology: bnc, special_tokens: already_patch_only_no_cls}
+      - {anchor: a2, representation_id: p1.adaptivenn_deit_small.canonical.a2, extraction: state_after_1, boundary: post_first_glimpse_update, topology: bnc, special_tokens: already_patch_only_no_cls}
+      - {anchor: a3, representation_id: p1.adaptivenn_deit_small.canonical.a3, extraction: state_after_2, boundary: post_second_glimpse_update, topology: bnc, special_tokens: already_patch_only_no_cls}
+      - {anchor: a4, representation_id: p1.adaptivenn_deit_small.canonical.a4, extraction: state_after_4, boundary: true_post_fourth_glimpse_update, topology: bnc, special_tokens: already_patch_only_no_cls}
+  deepgaze_iie:
+    family: DeepGaze
+    display_name: DeepGaze IIE
+    stratum: positive_control_mechanistic
+    runtime_model_id: deepgaze_iie
+    checkpoint: deepgaze_iie_release_checkpoint
+    checkpoint_lock: configs/external_models/checkpoint_locks/deepgaze_iie.json
+    source: https://github.com/matthias-k/DeepGaze
+    source_revision: package:deepgaze-pytorch==1.2.1
+    implementation_source: https://github.com/matthias-k/DeepGaze
+    implementation_revision: package:deepgaze-pytorch==1.2.1
+    condition_policy: image_latent_centerbias_applies_only_to_diagnostic_log_density
+    axes: [fmri, free_viewing]
+    representations:
+      - {anchor: ensemble_hidden, representation_id: p1.deepgaze_iie.canonical.ensemble_hidden, extraction: ensemble_saliency_hidden, boundary: derived_stable_concatenation_of_all_component_pre_projection_hidden_maps, topology: nchw, special_tokens: none, condition: image_only, representation_construction: project_derived_concat_not_native_ensemble_operation}
+    diagnostic_outputs: [normalized_log_density]
+  deepgaze_iii:
+    family: DeepGaze
+    display_name: DeepGaze III
+    stratum: positive_control_mechanistic
+    runtime_model_id: deepgaze_iii
+    checkpoint: deepgaze3.pth
+    checkpoint_lock: configs/external_models/checkpoint_locks/deepgaze_iii.json
+    source: https://github.com/matthias-k/DeepGaze
+    source_revision: package:deepgaze-pytorch==1.2.1
+    implementation_source: https://github.com/matthias-k/DeepGaze
+    implementation_revision: package:deepgaze-pytorch==1.2.1
+    condition_policy: image_latents_history_independent_diagnostics_use_center_nan_nan_nan
+    axes: [fmri, free_viewing]
+    representations:
+      - {anchor: image_backbone, representation_id: p1.deepgaze_iii.canonical.backbone_readout, extraction: backbone_readout_input, boundary: concatenated_densenet_readout_input, topology: nchw, special_tokens: none, condition: image_only_history_independent, representation_construction: native_concatenated_backbone_readout_input}
+      - {anchor: ensemble_hidden, representation_id: p1.deepgaze_iii.canonical.ensemble_hidden, extraction: ensemble_saliency_hidden, boundary: derived_stable_concatenation_of_all_component_pre_projection_saliency_maps, topology: nchw, special_tokens: none, condition: image_only_history_independent, representation_construction: project_derived_concat_not_native_ensemble_operation}
+    diagnostic_outputs: [history_only_hidden, conditional_one_channel_log_density]
+  hat:
+    family: HAT
+    display_name: HAT free-viewing
+    stratum: positive_control_mechanistic
+    runtime_model_id: hat
+    checkpoint: HAT_FV.pt
+    checkpoint_lock: configs/external_models/checkpoint_locks/hat.json
+    source: https://github.com/cvlab-stonybrook/HAT
+    source_revision: 557205d3136a63120041c700ee717196a429e89b
+    implementation_source: https://github.com/cvlab-stonybrook/HAT
+    implementation_revision: 557205d3136a63120041c700ee717196a429e89b+timm==0.6.12
+    canonical_canvas: [320, 512]
+    native_preprocessing: {canvas: [320, 512], resize: direct_stretch, crop: none, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+    condition_policy: official_freeview_task_id_initial_center_greedy_fixed_horizon_with_termination_activity_mask
+    axes: [fmri, free_viewing]
+    representations:
+      - {anchor: dorsal, representation_id: p1.hat.canonical.dorsal, extraction: dorsal_embeddings, boundary: encoder_visual_embedding, topology: bnc, special_tokens: none}
+      - {anchor: high_res, representation_id: p1.hat.canonical.high_res, extraction: high_res_feature_map, boundary: pixel_decoder_visual_map, topology: nchw, special_tokens: none}
+      - {anchor: query_0, representation_id: p1.hat.canonical.query_0, extraction: decoder_query.step_0, boundary: actual_decoder_query, topology: bnc, special_tokens: none}
+      - {anchor: query_2, representation_id: p1.hat.canonical.query_2, extraction: decoder_query.step_2, boundary: actual_decoder_query, topology: bnc, special_tokens: none}
+      - {anchor: query_4, representation_id: p1.hat.canonical.query_4, extraction: decoder_query.step_4, boundary: actual_decoder_query, topology: bnc, special_tokens: none}
+      - {anchor: query_6, representation_id: p1.hat.canonical.query_6, extraction: decoder_query.step_6, boundary: actual_decoder_query, topology: bnc, special_tokens: none}
+      - {anchor: memory_0, representation_id: p1.hat.canonical.memory_0, extraction: visual_working_memory.step_0, boundary: actual_visual_working_memory, topology: bnc, special_tokens: none}
+      - {anchor: memory_2, representation_id: p1.hat.canonical.memory_2, extraction: visual_working_memory.step_2, boundary: actual_visual_working_memory, topology: bnc, special_tokens: none}
+      - {anchor: memory_4, representation_id: p1.hat.canonical.memory_4, extraction: visual_working_memory.step_4, boundary: actual_visual_working_memory, topology: bnc, special_tokens: none}
+      - {anchor: memory_6, representation_id: p1.hat.canonical.memory_6, extraction: visual_working_memory.step_6, boundary: actual_visual_working_memory, topology: bnc, special_tokens: none}
+    rejected_pseudo_latents: [working_memory_fixation_coordinates, query_state_positional_encoding]
+    trajectory_policy: post_termination_states_are_counterfactual_fixed_horizon_and_must_be_flagged_by_activity_mask
+  scandiff_freeview:
+    family: ScanDiff
+    display_name: ScanDiff free-viewing
+    stratum: positive_control_mechanistic
+    runtime_model_id: scandiff
+    checkpoint: scandiff_freeview.pth
+    checkpoint_lock: configs/external_models/checkpoint_locks/scandiff.json
+    source: https://github.com/aimagelab/ScanDiff
+    source_revision: 9eff26cf2df140c09b868e7351f02d3797a37d1f
+    implementation_source: https://github.com/aimagelab/ScanDiff
+    implementation_revision: 9eff26cf2df140c09b868e7351f02d3797a37d1f+timm==1.0.9
+    canonical_canvas: [518, 518]
+    condition_policy: official_reverse_diffusion_empty_task_seeds_123_456_789
+    trajectory_definition: progressive_iterations_0_330_669_999_map_to_diffusion_timesteps_999_669_330_0
+    axes: [fmri, free_viewing]
+    representations:
+      - {anchor: trajectory_0pct, representation_id: p1.scandiff_freeview.canonical.t000, extraction: dit.final_block.trajectory_0pct, boundary: first_high_noise_denoiser_final_block_output_t999_not_raw_noise, topology: bnc, special_tokens: none}
+      - {anchor: trajectory_33pct, representation_id: p1.scandiff_freeview.canonical.t033, extraction: dit.final_block.trajectory_33pct, boundary: reverse_iteration_330_final_block_output_t669, topology: bnc, special_tokens: none}
+      - {anchor: trajectory_67pct, representation_id: p1.scandiff_freeview.canonical.t067, extraction: dit.final_block.trajectory_67pct, boundary: reverse_iteration_669_final_block_output_t330, topology: bnc, special_tokens: none}
+      - {anchor: trajectory_100pct, representation_id: p1.scandiff_freeview.canonical.t100, extraction: dit.final_block.trajectory_100pct, boundary: final_denoiser_final_block_output_t0_before_last_sample, topology: bnc, special_tokens: none}
+    repeated_measurement_seeds: [123, 456, 789]
+    excluded_independent_evidence: dinov2_conditioner
+  scandiff_visual_search:
+    family: ScanDiff
+    display_name: ScanDiff visual search
+    stratum: task_search_secondary
+    runtime_model_id: scandiff
+    checkpoint: scandiff_visualsearch.pth
+    checkpoint_lock: configs/external_models/checkpoint_locks/scandiff.json
+    source: https://github.com/aimagelab/ScanDiff
+    source_revision: 9eff26cf2df140c09b868e7351f02d3797a37d1f
+    implementation_source: https://github.com/aimagelab/ScanDiff
+    implementation_revision: 9eff26cf2df140c09b868e7351f02d3797a37d1f+timm==1.0.9
+    canonical_canvas: [518, 518]
+    condition_policy: official_reverse_diffusion_real_coco_search18_target_only
+    trajectory_definition: progressive_iterations_0_330_669_999_map_to_diffusion_timesteps_999_669_330_0
+    axes: [task_search]
+    allowed_datasets: [coco_search18]
+    forbidden_datasets: [nsd_algonauts, salicon, cat2000]
+    missing_target_policy: reject_row
+    representations:
+      - {anchor: trajectory_0pct, representation_id: p1.scandiff_visual_search.canonical.t000, extraction: dit.final_block.trajectory_0pct, boundary: first_high_noise_denoiser_final_block_output_t999_not_raw_noise, topology: bnc, special_tokens: none}
+      - {anchor: trajectory_33pct, representation_id: p1.scandiff_visual_search.canonical.t033, extraction: dit.final_block.trajectory_33pct, boundary: reverse_iteration_330_final_block_output_t669, topology: bnc, special_tokens: none}
+      - {anchor: trajectory_67pct, representation_id: p1.scandiff_visual_search.canonical.t067, extraction: dit.final_block.trajectory_67pct, boundary: reverse_iteration_669_final_block_output_t330, topology: bnc, special_tokens: none}
+      - {anchor: trajectory_100pct, representation_id: p1.scandiff_visual_search.canonical.t100, extraction: dit.final_block.trajectory_100pct, boundary: final_denoiser_final_block_output_t0_before_last_sample, topology: bnc, special_tokens: none}
+    repeated_measurement_seeds: [123, 456, 789]
+    excluded_independent_evidence: dinov2_conditioner

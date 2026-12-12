@@ -1,0 +1,16 @@
+block,row,column,displayed_value_latex
+1,1,1,Control
+1,1,2,IG (bits/fixation)
+1,1,3,95\% CI
+1,2,1,Prior only
+1,2,2,0
+1,2,3,Exact by definition
+1,3,1,Fixed low-level bank
+1,3,2,0.145
+1,3,3,"[0.127, 0.163]"
+1,4,1,Image-label shuffle
+1,4,2,$-1.17\times10^{-16}$
+1,4,3,"$[-1.72,-0.63]\times10^{-16}$"
+1,5,1,Spatial shuffle
+1,5,2,$-1.17\times10^{-16}$
+1,5,3,"$[-1.72,-0.63]\times10^{-16}$"

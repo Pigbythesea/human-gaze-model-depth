@@ -1,0 +1,4 @@
+control_label,image_target_pairs,distinct_images,categories,role,freeview_ig,search_ig
+Fixed low-level bank,332,313,18,descriptive_matched_control_summary,0.14150469692869036,0.4943632040706458
+Image-label shuffle,332,313,18,descriptive_matched_control_summary,-1.336626598866732e-16,0.001556650229745225
+Spatial shuffle,332,313,18,descriptive_matched_control_summary,-1.336626598866732e-16,-1.0031689421552268e-17

@@ -1,0 +1,9 @@
+preprocessing_profile,horizon,target_status,image_target_pairs,distinct_images,target_categories,search_fixations
+canonical_letterbox_14x14,first9,target_absent,336,308,18,13777
+canonical_letterbox_14x14,first9,target_present,332,313,18,7760
+canonical_letterbox_14x14,full,target_absent,336,308,18,15524
+canonical_letterbox_14x14,full,target_present,332,313,18,7892
+checkpoint_native,first9,target_absent,336,308,18,11598
+checkpoint_native,first9,target_present,332,313,18,6437
+checkpoint_native,full,target_absent,336,308,18,12947
+checkpoint_native,full,target_present,332,313,18,6527

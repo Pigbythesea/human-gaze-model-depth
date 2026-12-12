@@ -1,0 +1,136 @@
+seed: 123
+device: cpu
+experiment:
+  name: paper1_clean_deepgaze_iie_subj04_parietal
+  matrix_version: paper1_publication_v0
+  stage: full
+dataset:
+  name: nsd_algonauts
+  label: paper1_clean_deepgaze_iie_subj04_parietal
+  root: data/raw/nsd_algonauts
+  manifest_path: data/manifests/nsd_algonauts_subj01-04_streams_full_manifest.csv
+  split: train
+  subject_id: subj04
+  roi: parietal
+  max_items: null
+  validate_files: true
+model:
+  name: deepgaze_iie
+  backend: external_artifact
+  pretrained: true
+  eval_mode: true
+external_artifact:
+  path: outputs/paper1_publication_v0/external/neural/shared/deepgaze_iie/canonical_letterbox_14x14/seed_123/subj04
+  verify_hashes: true
+  feature_cache_dir: outputs/paper1_publication_v0/neural_encoding/cache/shared/deepgaze_iie/canonical_letterbox_14x14/seed_123/subj04/raw_features
+preprocessing:
+  profile: canonical_letterbox_14x14
+  image_geometry: isotropic_complete_fov_mean_colour_letterbox
+  canonical_spatial_shape:
+  - 14
+  - 14
+neural:
+  representation_mode: fixed_representations
+  fixed_representations:
+  - representation_id: p1.deepgaze_iie.canonical.ensemble_hidden
+    canonical_representation_id: p1.deepgaze_iie.canonical.ensemble_hidden
+    model_id: deepgaze_iie
+    runtime_model_id: deepgaze_iie
+    family: DeepGaze
+    model_role: DeepGaze IIE
+    stratum: positive_control_mechanistic
+    anchor: ensemble_hidden
+    extraction_boundary: derived_stable_concatenation_of_all_component_pre_projection_hidden_maps
+    feature_key: ensemble_saliency_hidden
+    source_tensor_topology: nchw
+    native_boundary_topology: nchw
+    tensor_topology: nchw
+    special_token_policy: none
+    adaptive_spatialization: none
+    condition: image_only
+    representation_construction: project_derived_concat_not_native_ensemble_operation
+    preprocessing_profile: canonical_letterbox_14x14
+    native_preprocessing: '{}'
+    canonical_spatial_shape: 14x14
+    axes: fmri|free_viewing
+    source: https://github.com/matthias-k/DeepGaze
+    source_revision: package:deepgaze-pytorch==1.2.1
+    implementation_source: https://github.com/matthias-k/DeepGaze
+    implementation_revision: package:deepgaze-pytorch==1.2.1
+    source_digest: b36fc6383bd15a4f4ff6c3048d6d7a29a25acf4df111e48c00e256f5b53790b1
+    checkpoint: deepgaze_iie_release_checkpoint
+    checkpoint_digest: 4e2cb706a71847eeedee1946343b8cc2f0a459aa97e130f1f82352f5caebeafc
+    representation_contract_digest: 081de5adaef916ed4abfded390e7bb5d178a7274564e3486498e86453ea0f71d
+  response_key: roi_responses
+  noise_ceiling_key: noise_ceiling
+  require_noise_ceiling: true
+  mask_nonpositive_noise_ceiling_targets: true
+  noise_ceiling_min_valid_targets: 100
+  noise_ceiling_min_valid_fraction: 0.9
+  feature_reduction: flatten_pca
+  pca_max_components: 512
+  pca_rank_candidates:
+  - 32
+  - 64
+  - 128
+  - 256
+  - 512
+  pca_solver: randomized
+  pca_whiten: false
+  feature_reduction_seed: 123
+  pca_cache_dir: outputs/paper1_publication_v0/neural_encoding/cache/shared/deepgaze_iie/canonical_letterbox_14x14/seed_123/subj04/pca
+  pca_backend: torch_cuda_lowrank_v1
+  pca_backend_version: 2.12.0+cu130
+  pca_cuda_version: '13.0'
+  pca_randomized_oversamples: 10
+  pca_randomized_power_iterations: 7
+  pca_transform_batch_size: 256
+  pca_allow_tf32: false
+  pca_deterministic_algorithms: true
+  pca_cuda_device_family: H100
+  pca_cuda_min_device_memory_bytes: 80530636800
+  train_fraction: 0.8
+  ridge_alpha: 1.0
+  ridge_alphas:
+  - 0.001
+  - 0.01
+  - 0.1
+  - 1.0
+  - 10.0
+  - 100.0
+  - 1000.0
+  - 10000.0
+  - 100000.0
+  - 1000000.0
+  validation_fraction: 0.2
+  metric: correlation
+  hyperparameter_selection:
+    scope: within_each_fixed_representation
+    joint:
+    - pca_rank
+    - ridge_alpha
+    validation_fraction: 0.2
+  rsa:
+    enabled: false
+  geometry:
+    enabled: true
+    protocol: primary_deterministic_seed_stability_v1
+    methods:
+    - debiased_linear_cka
+    - subset_rsa
+    subset_sizes:
+    - 1024
+    subset_seeds: &id001
+    - 123
+    - 456
+    - 789
+    null_control_seeds: *id001
+    bootstrap_resamples: 0
+    bootstrap_seed: 123
+    bootstrap_confidence: 0.95
+    uncertainty_scope: aggregate_level_only
+    aggregate_uncertainty_outputs:
+    - geometry_method_agreement
+    - geometry_seed_stability
+output:
+  dir: outputs/paper1_publication_v0/neural_encoding/cells/deepgaze_iie/canonical_letterbox_14x14/seed_123/subj04_parietal

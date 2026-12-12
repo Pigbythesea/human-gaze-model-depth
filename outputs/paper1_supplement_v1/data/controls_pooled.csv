@@ -1,0 +1,17 @@
+dataset,condition,control_label,image_target_units,distinct_images,fixations,pooled_raw_ig,interval_role
+cat2000,cat2000__full,Fixed low-level bank,2000,2000,667102.0,0.1142307289704967,point_summary; condition/fold intervals are in control_records
+cat2000,cat2000__full,Image-label shuffle,2000,2000,667102.0,-0.0005134334912001699,point_summary; condition/fold intervals are in control_records
+cat2000,cat2000__full,Spatial shuffle,2000,2000,667102.0,-0.0001608954023540031,point_summary; condition/fold intervals are in control_records
+coco,coco_freeview__first9,Fixed low-level bank,623,623,55103.0,0.15845673881043615,point_summary; condition/fold intervals are in control_records
+coco,coco_freeview__first9,Image-label shuffle,623,623,55103.0,2.5080406167602397e-17,point_summary; condition/fold intervals are in control_records
+coco,coco_freeview__first9,Spatial shuffle,623,623,55103.0,2.5080406167602397e-17,point_summary; condition/fold intervals are in control_records
+coco,coco_freeview__full,Fixed low-level bank,623,623,89737.0,0.1445698685140765,point_summary; condition/fold intervals are in control_records
+coco,coco_freeview__full,Image-label shuffle,623,623,89737.0,-1.1691012061354713e-16,point_summary; condition/fold intervals are in control_records
+coco,coco_freeview__full,Spatial shuffle,623,623,89737.0,-1.1691012061354713e-16,point_summary; condition/fold intervals are in control_records
+coco,coco_search__first9,Fixed low-level bank,668,620,21537.0,0.36386594200021083,point_summary; condition/fold intervals are in control_records
+coco,coco_search__first9,Image-label shuffle,668,620,21537.0,0.002180809373676603,point_summary; condition/fold intervals are in control_records
+coco,coco_search__first9,Spatial shuffle,668,620,21537.0,-2.919767475264376e-17,point_summary; condition/fold intervals are in control_records
+coco,coco_search__full,Fixed low-level bank,668,620,23416.0,0.3538386560422983,point_summary; condition/fold intervals are in control_records
+coco,coco_search__full,Image-label shuffle,668,620,23416.0,0.001579604862629332,point_summary; condition/fold intervals are in control_records
+coco,coco_search__full,Spatial shuffle,668,620,23416.0,-5.6895611101391695e-18,point_summary; condition/fold intervals are in control_records
+salicon,salicon__full,Fixed low-level bank,5000,5000,2576827.0,0.19797923934186426,point_summary; condition/fold intervals are in control_records

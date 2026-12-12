@@ -1,0 +1,189 @@
+model_id,model_label,family,dependence_block,preprocessing_profile,horizon,target_status,metric,freeview_a4_minus_a1,search_a4_minus_a1,late_shift_search_minus_freeview,freeview_peak_anchor,search_peak_anchor
+adaptivenn_deit_small,AdaptiveNN DeiT-S,AdaptiveNN,adaptive_foveated,canonical_letterbox_14x14,first9,target_absent,fraction_explainable_information_gain,-0.14580369594069253,-0.10989951368258988,0.03590418225810266,a1,a1
+convnext_tiny,ConvNeXt-T,ConvNeXt,convnet,canonical_letterbox_14x14,first9,target_absent,fraction_explainable_information_gain,-0.22411633044184237,-0.1306915853567301,0.09342474508511228,a3,a3
+deit_small_static,DeiT-S static,DeiT,supervised_vit_deit,canonical_letterbox_14x14,first9,target_absent,fraction_explainable_information_gain,0.024749629943324303,0.06219367301489753,0.03744404307157323,a2,a2
+dinov3_small_patch16,DINOv3 ViT-S/16,DINOv3,dense_self_supervision,canonical_letterbox_14x14,first9,target_absent,fraction_explainable_information_gain,0.5782963196085422,0.45283602495996433,-0.12546029464857789,a3,a4
+dynamicvit_deit_small_keep_0_7,DynamicViT DeiT-S,DynamicViT,supervised_vit_deit,canonical_letterbox_14x14,first9,target_absent,fraction_explainable_information_gain,-0.09134711889214531,-0.15628282197357146,-0.06493570308142615,a2,a2
+hiera_tiny,Hiera-T,Hiera,hierarchical_spatial,canonical_letterbox_14x14,first9,target_absent,fraction_explainable_information_gain,-0.09858217092380861,0.016133150596503776,0.11471532152031239,a3,a3
+mambavision_t,MambaVision-T,MambaVision,hierarchical_spatial,canonical_letterbox_14x14,first9,target_absent,fraction_explainable_information_gain,-0.11503264409700725,0.059917664187033315,0.17495030828404057,a3,a3
+resnet50,ResNet-50,ResNet,convnet,canonical_letterbox_14x14,first9,target_absent,fraction_explainable_information_gain,-0.4786437926817079,-0.27119244826403477,0.20745134441767316,a3,a3
+siglip_base_patch16,SigLIP ViT-B/16,SigLIP,vision_language,canonical_letterbox_14x14,first9,target_absent,fraction_explainable_information_gain,-0.19927479482832955,-0.02441925194921546,0.1748555428791141,a2,a2
+swin_tiny_patch4_window7_224,Swin-T,Swin,hierarchical_spatial,canonical_letterbox_14x14,first9,target_absent,fraction_explainable_information_gain,-0.08572595849113995,-0.028655246582223848,0.057070711908916105,a3,a3
+swinv2_tiny_window8_256,SwinV2-T,SwinV2,hierarchical_spatial,canonical_letterbox_14x14,first9,target_absent,fraction_explainable_information_gain,-0.10186797519865187,-0.022763922385773516,0.07910405281287836,a3,a3
+tome_deit_small_r13,ToMe DeiT-S,ToMe,supervised_vit_deit,canonical_letterbox_14x14,first9,target_absent,fraction_explainable_information_gain,-0.150991546470589,-0.044296701251219206,0.10669484521936978,a2,a2
+vit_base_patch16_224,ViT-B/16 AugReg,ViT,supervised_vit_deit,canonical_letterbox_14x14,first9,target_absent,fraction_explainable_information_gain,-0.01243625754147959,0.049408049050310154,0.061844306591789744,a2,a3
+vit_base_patch16_clip_224,OpenCLIP/ImageNet-FT,OpenCLIP-ImageNetFT,vision_language,canonical_letterbox_14x14,first9,target_absent,fraction_explainable_information_gain,-0.022470107724723798,0.04458745489229454,0.06705756261701834,a2,a3
+vit_small_patch14_dinov2,DINOv2 ViT-S/14,DINOv2,dense_self_supervision,canonical_letterbox_14x14,first9,target_absent,fraction_explainable_information_gain,0.360372519763278,0.2921316793124571,-0.0682408404508209,a3,a3
+adaptivenn_deit_small,AdaptiveNN DeiT-S,AdaptiveNN,adaptive_foveated,canonical_letterbox_14x14,first9,target_absent,raw_information_gain,-0.07036798169698033,-0.10103103073871073,-0.030663049041730395,a1,a1
+convnext_tiny,ConvNeXt-T,ConvNeXt,convnet,canonical_letterbox_14x14,first9,target_absent,raw_information_gain,-0.10816333383579568,-0.12014525938305726,-0.011981925547261574,a3,a3
+deit_small_static,DeiT-S static,DeiT,supervised_vit_deit,canonical_letterbox_14x14,first9,target_absent,raw_information_gain,0.011944700685552534,0.05717487438815527,0.04523017370260274,a2,a2
+dinov3_small_patch16,DINOv3 ViT-S/16,DINOv3,dense_self_supervision,canonical_letterbox_14x14,first9,target_absent,raw_information_gain,0.2790981708049267,0.4162938381097987,0.13719566730487198,a3,a4
+dynamicvit_deit_small_keep_0_7,DynamicViT DeiT-S,DynamicViT,supervised_vit_deit,canonical_letterbox_14x14,first9,target_absent,raw_information_gain,-0.044086073050500774,-0.14367137816776054,-0.09958530511725977,a2,a2
+hiera_tiny,Hiera-T,Hiera,hierarchical_spatial,canonical_letterbox_14x14,first9,target_absent,raw_information_gain,-0.047577863883758315,0.014831265209555189,0.0624091290933135,a3,a3
+mambavision_t,MambaVision-T,MambaVision,hierarchical_spatial,canonical_letterbox_14x14,first9,target_absent,raw_information_gain,-0.05551721403321658,0.05508253102698574,0.11059974506020231,a3,a3
+resnet50,ResNet-50,ResNet,convnet,canonical_letterbox_14x14,first9,target_absent,raw_information_gain,-0.23100373022436918,-0.2493082240181957,-0.01830449379382651,a3,a3
+siglip_base_patch16,SigLIP ViT-B/16,SigLIP,vision_language,canonical_letterbox_14x14,first9,target_absent,raw_information_gain,-0.0961742775083923,-0.022448708930805195,0.07372556857758711,a2,a2
+swin_tiny_patch4_window7_224,Swin-T,Swin,hierarchical_spatial,canonical_letterbox_14x14,first9,target_absent,raw_information_gain,-0.041373180831536516,-0.026342874515673298,0.015030306315863218,a3,a3
+swinv2_tiny_window8_256,SwinV2-T,SwinV2,hierarchical_spatial,canonical_letterbox_14x14,first9,target_absent,raw_information_gain,-0.04916366329426214,-0.020926958320608535,0.028236704973653604,a3,a3
+tome_deit_small_r13,ToMe DeiT-S,ToMe,supervised_vit_deit,canonical_letterbox_14x14,first9,target_absent,raw_information_gain,-0.07287174930574464,-0.040722121834506186,0.03214962747123845,a2,a2
+vit_base_patch16_224,ViT-B/16 AugReg,ViT,supervised_vit_deit,canonical_letterbox_14x14,first9,target_absent,raw_information_gain,-0.006002003840929637,0.045421002833176294,0.05142300667410593,a2,a3
+vit_base_patch16_clip_224,OpenCLIP/ImageNet-FT,OpenCLIP-ImageNetFT,vision_language,canonical_letterbox_14x14,first9,target_absent,raw_information_gain,-0.010844554514898574,0.0409894127356627,0.051833967250561275,a2,a3
+vit_small_patch14_dinov2,DINOv2 ViT-S/14,DINOv2,dense_self_supervision,canonical_letterbox_14x14,first9,target_absent,raw_information_gain,0.1739234846633242,0.2685577368213926,0.09463425215806842,a3,a3
+adaptivenn_deit_small,AdaptiveNN DeiT-S,AdaptiveNN,adaptive_foveated,canonical_letterbox_14x14,first9,target_present,fraction_explainable_information_gain,-0.13420334838141013,0.015265234029607,0.14946858241101713,a1,a4
+convnext_tiny,ConvNeXt-T,ConvNeXt,convnet,canonical_letterbox_14x14,first9,target_present,fraction_explainable_information_gain,-0.1950181771062588,0.10872353873839646,0.30374171584465526,a3,a3
+deit_small_static,DeiT-S static,DeiT,supervised_vit_deit,canonical_letterbox_14x14,first9,target_present,fraction_explainable_information_gain,0.0916182962330796,0.0568153755551527,-0.034802920677926896,a2,a2
+dinov3_small_patch16,DINOv3 ViT-S/16,DINOv3,dense_self_supervision,canonical_letterbox_14x14,first9,target_present,fraction_explainable_information_gain,0.5405267759096843,0.48746994089941587,-0.05305683501026848,a3,a4
+dynamicvit_deit_small_keep_0_7,DynamicViT DeiT-S,DynamicViT,supervised_vit_deit,canonical_letterbox_14x14,first9,target_present,fraction_explainable_information_gain,-0.026630678081391856,-0.06548041812016825,-0.03884974003877639,a2,a2
+hiera_tiny,Hiera-T,Hiera,hierarchical_spatial,canonical_letterbox_14x14,first9,target_present,fraction_explainable_information_gain,-0.008406973685770036,0.2597026978602809,0.2681096715460509,a3,a3
+mambavision_t,MambaVision-T,MambaVision,hierarchical_spatial,canonical_letterbox_14x14,first9,target_present,fraction_explainable_information_gain,-0.09616613167483062,0.16900763756364484,0.26517376923847547,a3,a3
+resnet50,ResNet-50,ResNet,convnet,canonical_letterbox_14x14,first9,target_present,fraction_explainable_information_gain,-0.3864267156582969,-0.16711909044710982,0.21930762521118707,a3,a3
+siglip_base_patch16,SigLIP ViT-B/16,SigLIP,vision_language,canonical_letterbox_14x14,first9,target_present,fraction_explainable_information_gain,-0.16051635380728024,0.08757608354182156,0.2480924373491018,a2,a2
+swin_tiny_patch4_window7_224,Swin-T,Swin,hierarchical_spatial,canonical_letterbox_14x14,first9,target_present,fraction_explainable_information_gain,-0.11124067085473888,0.15552344072254287,0.26676411157728175,a3,a3
+swinv2_tiny_window8_256,SwinV2-T,SwinV2,hierarchical_spatial,canonical_letterbox_14x14,first9,target_present,fraction_explainable_information_gain,-0.1350009634253777,0.11724073970314808,0.2522417031285258,a3,a3
+tome_deit_small_r13,ToMe DeiT-S,ToMe,supervised_vit_deit,canonical_letterbox_14x14,first9,target_present,fraction_explainable_information_gain,-0.07928187824703326,-0.010562665472459876,0.06871921277457338,a2,a2
+vit_base_patch16_224,ViT-B/16 AugReg,ViT,supervised_vit_deit,canonical_letterbox_14x14,first9,target_present,fraction_explainable_information_gain,0.008190100571684011,0.13715399734043787,0.12896389676875386,a2,a3
+vit_base_patch16_clip_224,OpenCLIP/ImageNet-FT,OpenCLIP-ImageNetFT,vision_language,canonical_letterbox_14x14,first9,target_present,fraction_explainable_information_gain,0.043096809932061664,0.20538660277941023,0.16228979284734857,a2,a3
+vit_small_patch14_dinov2,DINOv2 ViT-S/14,DINOv2,dense_self_supervision,canonical_letterbox_14x14,first9,target_present,fraction_explainable_information_gain,0.3695402723526957,0.3998342219639558,0.030293949611260085,a3,a4
+adaptivenn_deit_small,AdaptiveNN DeiT-S,AdaptiveNN,adaptive_foveated,canonical_letterbox_14x14,first9,target_present,raw_information_gain,-0.0710866817095227,0.032184507381911365,0.10327118909143407,a1,a4
+convnext_tiny,ConvNeXt-T,ConvNeXt,convnet,canonical_letterbox_14x14,first9,target_present,raw_information_gain,-0.10329991949324768,0.22922763767176324,0.3325275571650109,a3,a3
+deit_small_static,DeiT-S static,DeiT,supervised_vit_deit,canonical_letterbox_14x14,first9,target_present,raw_information_gain,0.04852964357178324,0.11978688767000456,0.07125724409822132,a2,a2
+dinov3_small_patch16,DINOv3 ViT-S/16,DINOv3,dense_self_supervision,canonical_letterbox_14x14,first9,target_present,raw_information_gain,0.2863136824676184,1.027758885380216,0.7414452029125975,a3,a4
+dynamicvit_deit_small_keep_0_7,DynamicViT DeiT-S,DynamicViT,supervised_vit_deit,canonical_letterbox_14x14,first9,target_present,raw_information_gain,-0.014106105095831434,-0.13805585923358699,-0.12394975413775555,a2,a2
+hiera_tiny,Hiera-T,Hiera,hierarchical_spatial,canonical_letterbox_14x14,first9,target_present,raw_information_gain,-0.004453121846425212,0.5475450543486774,0.5519981761951026,a3,a3
+mambavision_t,MambaVision-T,MambaVision,hierarchical_spatial,canonical_letterbox_14x14,first9,target_present,raw_information_gain,-0.050938603813194205,0.35632781968600624,0.40726642349920045,a3,a3
+resnet50,ResNet-50,ResNet,convnet,canonical_letterbox_14x14,first9,target_present,raw_information_gain,-0.2046878358205159,-0.3523460950366941,-0.14765825921617823,a3,a3
+siglip_base_patch16,SigLIP ViT-B/16,SigLIP,vision_language,canonical_letterbox_14x14,first9,target_present,raw_information_gain,-0.08502451756898088,0.18464132955734236,0.26966584712632324,a2,a2
+swin_tiny_patch4_window7_224,Swin-T,Swin,hierarchical_spatial,canonical_letterbox_14x14,first9,target_present,raw_information_gain,-0.058923493769548696,0.3278983680359444,0.3868218618054931,a3,a3
+swinv2_tiny_window8_256,SwinV2-T,SwinV2,hierarchical_spatial,canonical_letterbox_14x14,first9,target_present,raw_information_gain,-0.07150917345388741,0.24718490690141337,0.3186940803553008,a3,a3
+tome_deit_small_r13,ToMe DeiT-S,ToMe,supervised_vit_deit,canonical_letterbox_14x14,first9,target_present,raw_information_gain,-0.04199511943817247,-0.022269831187107902,0.019725288251064566,a2,a2
+vit_base_patch16_224,ViT-B/16 AugReg,ViT,supervised_vit_deit,canonical_letterbox_14x14,first9,target_present,raw_information_gain,0.004338245502292892,0.28916909045092365,0.28483084494863076,a2,a3
+vit_base_patch16_clip_224,OpenCLIP/ImageNet-FT,OpenCLIP-ImageNetFT,vision_language,canonical_letterbox_14x14,first9,target_present,raw_information_gain,0.022828113063389277,0.43302753305183117,0.4101994199884419,a2,a3
+vit_small_patch14_dinov2,DINOv2 ViT-S/14,DINOv2,dense_self_supervision,canonical_letterbox_14x14,first9,target_present,raw_information_gain,0.1957431914807965,0.8429918233406168,0.6472486318598203,a3,a4
+adaptivenn_deit_small,AdaptiveNN DeiT-S,AdaptiveNN,adaptive_foveated,canonical_letterbox_14x14,full,target_absent,fraction_explainable_information_gain,-0.12738742818979915,-0.11231361093161485,0.015073817258184297,a1,a1
+convnext_tiny,ConvNeXt-T,ConvNeXt,convnet,canonical_letterbox_14x14,full,target_absent,fraction_explainable_information_gain,-0.21853679038864393,-0.15730017922766037,0.061236611160983556,a3,a3
+deit_small_static,DeiT-S static,DeiT,supervised_vit_deit,canonical_letterbox_14x14,full,target_absent,fraction_explainable_information_gain,-0.003725987042756951,0.051567652953287024,0.055293639996043975,a2,a2
+dinov3_small_patch16,DINOv3 ViT-S/16,DINOv3,dense_self_supervision,canonical_letterbox_14x14,full,target_absent,fraction_explainable_information_gain,0.4074970120200154,0.46308616321557916,0.055589151195563735,a3,a4
+dynamicvit_deit_small_keep_0_7,DynamicViT DeiT-S,DynamicViT,supervised_vit_deit,canonical_letterbox_14x14,full,target_absent,fraction_explainable_information_gain,-0.09921898833935128,-0.17537994840798343,-0.07616096006863216,a2,a2
+hiera_tiny,Hiera-T,Hiera,hierarchical_spatial,canonical_letterbox_14x14,full,target_absent,fraction_explainable_information_gain,-0.11192512074801442,-0.0034941535310913374,0.10843096721692308,a3,a3
+mambavision_t,MambaVision-T,MambaVision,hierarchical_spatial,canonical_letterbox_14x14,full,target_absent,fraction_explainable_information_gain,-0.12213697055570738,0.03490966464777012,0.1570466352034775,a3,a3
+resnet50,ResNet-50,ResNet,convnet,canonical_letterbox_14x14,full,target_absent,fraction_explainable_information_gain,-0.3980770160682544,-0.29803939704444987,0.10003761902380454,a3,a3
+siglip_base_patch16,SigLIP ViT-B/16,SigLIP,vision_language,canonical_letterbox_14x14,full,target_absent,fraction_explainable_information_gain,-0.1729679206861502,-0.04307867994385994,0.12988924074229025,a2,a2
+swin_tiny_patch4_window7_224,Swin-T,Swin,hierarchical_spatial,canonical_letterbox_14x14,full,target_absent,fraction_explainable_information_gain,-0.1159682188227718,-0.048816799328509686,0.06715141949426212,a3,a3
+swinv2_tiny_window8_256,SwinV2-T,SwinV2,hierarchical_spatial,canonical_letterbox_14x14,full,target_absent,fraction_explainable_information_gain,-0.12638259933824264,-0.04089479689643405,0.08548780244180859,a3,a3
+tome_deit_small_r13,ToMe DeiT-S,ToMe,supervised_vit_deit,canonical_letterbox_14x14,full,target_absent,fraction_explainable_information_gain,-0.1256105092768699,-0.06997954341544477,0.05563096586142513,a2,a2
+vit_base_patch16_224,ViT-B/16 AugReg,ViT,supervised_vit_deit,canonical_letterbox_14x14,full,target_absent,fraction_explainable_information_gain,-0.02580109193098823,0.03136727465229916,0.05716836658328739,a2,a3
+vit_base_patch16_clip_224,OpenCLIP/ImageNet-FT,OpenCLIP-ImageNetFT,vision_language,canonical_letterbox_14x14,full,target_absent,fraction_explainable_information_gain,-0.033973205424957964,0.028752366210866187,0.06272557163582415,a2,a2
+vit_small_patch14_dinov2,DINOv2 ViT-S/14,DINOv2,dense_self_supervision,canonical_letterbox_14x14,full,target_absent,fraction_explainable_information_gain,0.24797376897100676,0.29606858735327357,0.04809481838226681,a3,a3
+adaptivenn_deit_small,AdaptiveNN DeiT-S,AdaptiveNN,adaptive_foveated,canonical_letterbox_14x14,full,target_absent,raw_information_gain,-0.07271634526515519,-0.09499791387813905,-0.02228156861298386,a1,a1
+convnext_tiny,ConvNeXt-T,ConvNeXt,convnet,canonical_letterbox_14x14,full,target_absent,raw_information_gain,-0.12474697800918469,-0.1330487797100895,-0.008301801700904804,a3,a3
+deit_small_static,DeiT-S static,DeiT,supervised_vit_deit,canonical_letterbox_14x14,full,target_absent,raw_information_gain,-0.0021268987380052007,0.04361732664028495,0.04574422537829015,a2,a2
+dinov3_small_patch16,DINOv3 ViT-S/16,DINOv3,dense_self_supervision,canonical_letterbox_14x14,full,target_absent,raw_information_gain,0.23261081443937448,0.39169090091936665,0.15908008647999217,a3,a4
+dynamicvit_deit_small_keep_0_7,DynamicViT DeiT-S,DynamicViT,supervised_vit_deit,canonical_letterbox_14x14,full,target_absent,raw_information_gain,-0.05663700347411049,-0.14834114135069887,-0.09170413787658838,a2,a2
+hiera_tiny,Hiera-T,Hiera,hierarchical_spatial,canonical_letterbox_14x14,full,target_absent,raw_information_gain,-0.063890023056518,-0.0029554503098090934,0.06093457274670891,a3,a3
+mambavision_t,MambaVision-T,MambaVision,hierarchical_spatial,canonical_letterbox_14x14,full,target_absent,raw_information_gain,-0.06971923561669097,0.02952754602238572,0.09924678163907669,a3,a3
+resnet50,ResNet-50,ResNet,convnet,canonical_letterbox_14x14,full,target_absent,raw_information_gain,-0.22723361444594947,-0.2520898467947962,-0.024856232348846707,a3,a3
+siglip_base_patch16,SigLIP ViT-B/16,SigLIP,vision_language,canonical_letterbox_14x14,full,target_absent,raw_information_gain,-0.09873497894682554,-0.03643712185322301,0.06229785709360253,a2,a2
+swin_tiny_patch4_window7_224,Swin-T,Swin,hierarchical_spatial,canonical_letterbox_14x14,full,target_absent,raw_information_gain,-0.0661979377363473,-0.04129057965414212,0.024907358082205178,a3,a3
+swinv2_tiny_window8_256,SwinV2-T,SwinV2,hierarchical_spatial,canonical_letterbox_14x14,full,target_absent,raw_information_gain,-0.0721427605500817,-0.03458993403744143,0.037552826512640275,a3,a3
+tome_deit_small_r13,ToMe DeiT-S,ToMe,supervised_vit_deit,canonical_letterbox_14x14,full,target_absent,raw_information_gain,-0.07170202971599249,-0.05919060551494215,0.012511424201050336,a2,a2
+vit_base_patch16_224,ViT-B/16 AugReg,ViT,supervised_vit_deit,canonical_letterbox_14x14,full,target_absent,raw_information_gain,-0.014727992673471524,0.026531295996042648,0.04125928866951417,a2,a3
+vit_base_patch16_clip_224,OpenCLIP/ImageNet-FT,OpenCLIP-ImageNetFT,vision_language,canonical_letterbox_14x14,full,target_absent,raw_information_gain,-0.019392866082236393,0.024319535151938743,0.043712401234175136,a2,a2
+vit_small_patch14_dinov2,DINOv2 ViT-S/14,DINOv2,dense_self_supervision,canonical_letterbox_14x14,full,target_absent,raw_information_gain,0.14155043757011387,0.25042288223226816,0.10887244466215429,a3,a3
+adaptivenn_deit_small,AdaptiveNN DeiT-S,AdaptiveNN,adaptive_foveated,canonical_letterbox_14x14,full,target_present,fraction_explainable_information_gain,-0.10783267827676729,0.017211082924297072,0.12504376120106436,a1,a4
+convnext_tiny,ConvNeXt-T,ConvNeXt,convnet,canonical_letterbox_14x14,full,target_present,fraction_explainable_information_gain,-0.18854722034056642,0.10734589284608187,0.2958931131866483,a3,a3
+deit_small_static,DeiT-S static,DeiT,supervised_vit_deit,canonical_letterbox_14x14,full,target_present,fraction_explainable_information_gain,0.05327472581202808,0.06003051304921547,0.006755787237187394,a2,a2
+dinov3_small_patch16,DINOv3 ViT-S/16,DINOv3,dense_self_supervision,canonical_letterbox_14x14,full,target_present,fraction_explainable_information_gain,0.4150701202500795,0.4908451347501104,0.07577501450003088,a3,a4
+dynamicvit_deit_small_keep_0_7,DynamicViT DeiT-S,DynamicViT,supervised_vit_deit,canonical_letterbox_14x14,full,target_present,fraction_explainable_information_gain,-0.05205282352524487,-0.06517826687450179,-0.013125443349256916,a2,a2
+hiera_tiny,Hiera-T,Hiera,hierarchical_spatial,canonical_letterbox_14x14,full,target_present,fraction_explainable_information_gain,-0.049187351675751445,0.2551534319670661,0.3043407836428175,a3,a3
+mambavision_t,MambaVision-T,MambaVision,hierarchical_spatial,canonical_letterbox_14x14,full,target_present,fraction_explainable_information_gain,-0.08883858506536618,0.16584748077429956,0.25468606583966574,a3,a3
+resnet50,ResNet-50,ResNet,convnet,canonical_letterbox_14x14,full,target_present,fraction_explainable_information_gain,-0.3134120031326165,-0.17012890410256454,0.14328309903005199,a3,a3
+siglip_base_patch16,SigLIP ViT-B/16,SigLIP,vision_language,canonical_letterbox_14x14,full,target_present,fraction_explainable_information_gain,-0.14150744369930712,0.08598333336285968,0.2274907770621668,a2,a2
+swin_tiny_patch4_window7_224,Swin-T,Swin,hierarchical_spatial,canonical_letterbox_14x14,full,target_present,fraction_explainable_information_gain,-0.11510431601935539,0.15142614332760662,0.266530459346962,a3,a3
+swinv2_tiny_window8_256,SwinV2-T,SwinV2,hierarchical_spatial,canonical_letterbox_14x14,full,target_present,fraction_explainable_information_gain,-0.12612023278803214,0.11442120179541271,0.24054143458344485,a3,a3
+tome_deit_small_r13,ToMe DeiT-S,ToMe,supervised_vit_deit,canonical_letterbox_14x14,full,target_present,fraction_explainable_information_gain,-0.08858315453969878,-0.016376651075168835,0.07220650346452995,a2,a2
+vit_base_patch16_224,ViT-B/16 AugReg,ViT,supervised_vit_deit,canonical_letterbox_14x14,full,target_present,fraction_explainable_information_gain,-0.0013921218237401556,0.13835754920427856,0.13974967102801872,a2,a3
+vit_base_patch16_clip_224,OpenCLIP/ImageNet-FT,OpenCLIP-ImageNetFT,vision_language,canonical_letterbox_14x14,full,target_present,fraction_explainable_information_gain,0.028504893075289695,0.20768682544678851,0.17918193237149882,a2,a2
+vit_small_patch14_dinov2,DINOv2 ViT-S/14,DINOv2,dense_self_supervision,canonical_letterbox_14x14,full,target_present,fraction_explainable_information_gain,0.2862582837810742,0.40251049757603485,0.11625221379496065,a3,a4
+adaptivenn_deit_small,AdaptiveNN DeiT-S,AdaptiveNN,adaptive_foveated,canonical_letterbox_14x14,full,target_present,raw_information_gain,-0.06401312462916048,0.036019369574761706,0.10003249420392218,a1,a4
+convnext_tiny,ConvNeXt-T,ConvNeXt,convnet,canonical_letterbox_14x14,full,target_present,raw_information_gain,-0.1119280064913575,0.22465357954306042,0.3365815860344179,a3,a3
+deit_small_static,DeiT-S static,DeiT,supervised_vit_deit,canonical_letterbox_14x14,full,target_present,raw_information_gain,0.031625678945270685,0.1256319108328594,0.09400623188758872,a2,a2
+dinov3_small_patch16,DINOv3 ViT-S/16,DINOv3,dense_self_supervision,canonical_letterbox_14x14,full,target_present,raw_information_gain,0.24639966067812613,1.0272411323740076,0.7808414716958815,a3,a4
+dynamicvit_deit_small_keep_0_7,DynamicViT DeiT-S,DynamicViT,supervised_vit_deit,canonical_letterbox_14x14,full,target_present,raw_information_gain,-0.03090031642420127,-0.13640513459387704,-0.10550481816967577,a2,a2
+hiera_tiny,Hiera-T,Hiera,hierarchical_spatial,canonical_letterbox_14x14,full,target_present,raw_information_gain,-0.029199275426664423,0.5339853282164057,0.5631846036430701,a3,a3
+mambavision_t,MambaVision-T,MambaVision,hierarchical_spatial,canonical_letterbox_14x14,full,target_present,raw_information_gain,-0.05273758853574548,0.34708575452968726,0.39982334306543277,a3,a3
+resnet50,ResNet-50,ResNet,convnet,canonical_letterbox_14x14,full,target_present,raw_information_gain,-0.1860519643712265,-0.35604592105988697,-0.16999395668866046,a3,a3
+siglip_base_patch16,SigLIP ViT-B/16,SigLIP,vision_language,canonical_letterbox_14x14,full,target_present,raw_information_gain,-0.08400360423422132,0.1799459961519687,0.26394960038619003,a2,a2
+swin_tiny_patch4_window7_224,Swin-T,Swin,hierarchical_spatial,canonical_letterbox_14x14,full,target_present,raw_information_gain,-0.06832981471340091,0.31690476675921575,0.3852345814726167,a3,a3
+swinv2_tiny_window8_256,SwinV2-T,SwinV2,hierarchical_spatial,canonical_letterbox_14x14,full,target_present,raw_information_gain,-0.07486923545567228,0.23946079237345064,0.3143300278291229,a3,a3
+tome_deit_small_r13,ToMe DeiT-S,ToMe,supervised_vit_deit,canonical_letterbox_14x14,full,target_present,raw_information_gain,-0.052585956337278916,-0.03427306986248313,0.018312886474795786,a2,a2
+vit_base_patch16_224,ViT-B/16 AugReg,ViT,supervised_vit_deit,canonical_letterbox_14x14,full,target_present,raw_information_gain,-0.0008264105948785905,0.28955480141297985,0.29038121200785844,a2,a3
+vit_base_patch16_clip_224,OpenCLIP/ImageNet-FT,OpenCLIP-ImageNetFT,vision_language,canonical_letterbox_14x14,full,target_present,raw_information_gain,0.01692146853930593,0.43464717208562287,0.41772570354631694,a2,a2
+vit_small_patch14_dinov2,DINOv2 ViT-S/14,DINOv2,dense_self_supervision,canonical_letterbox_14x14,full,target_present,raw_information_gain,0.16993259824981566,0.8423743255251621,0.6724417272753465,a3,a4
+dinov3_small_patch16,DINOv3 ViT-S/16,DINOv3,dense_self_supervision,checkpoint_native,first9,target_absent,fraction_explainable_information_gain,2.755069051662613,0.4757055218360071,-2.2793635298266057,a3,a4
+siglip_base_patch16,SigLIP ViT-B/16,SigLIP,vision_language,checkpoint_native,first9,target_absent,fraction_explainable_information_gain,-0.6678169259591593,-0.03513540656354752,0.6326815193956118,a2,a2
+adaptivenn_deit_small,AdaptiveNN DeiT-S,AdaptiveNN,adaptive_foveated,checkpoint_native,first9,target_absent,raw_information_gain,-0.05305618365696452,-0.060136751208439754,-0.007080567551475236,a1,a1
+convnext_tiny,ConvNeXt-T,ConvNeXt,convnet,checkpoint_native,first9,target_absent,raw_information_gain,-0.00577380358779378,-0.028962871047355065,-0.023189067459561286,a3,a3
+deit_small_static,DeiT-S static,DeiT,supervised_vit_deit,checkpoint_native,first9,target_absent,raw_information_gain,0.04349409155552142,0.10065222224400205,0.057158130688480635,a2,a2
+dinov3_small_patch16,DINOv3 ViT-S/16,DINOv3,dense_self_supervision,checkpoint_native,first9,target_absent,raw_information_gain,0.3239299180057938,0.42042518111073013,0.09649526310493634,a3,a4
+dynamicvit_deit_small_keep_0_7,DynamicViT DeiT-S,DynamicViT,supervised_vit_deit,checkpoint_native,first9,target_absent,raw_information_gain,-0.05797689189595656,-0.147587073182881,-0.08961018128692444,a2,a2
+hiera_tiny,Hiera-T,Hiera,hierarchical_spatial,checkpoint_native,first9,target_absent,raw_information_gain,0.06734265480489221,0.14860815252473752,0.08126549771984531,a3,a3
+mambavision_t,MambaVision-T,MambaVision,hierarchical_spatial,checkpoint_native,first9,target_absent,raw_information_gain,0.07505419546734093,0.15741250644358,0.08235831097623908,a3,a3
+resnet50,ResNet-50,ResNet,convnet,checkpoint_native,first9,target_absent,raw_information_gain,-0.06515259113954103,-0.036667372603065795,0.028485218536475232,a3,a3
+siglip_base_patch16,SigLIP ViT-B/16,SigLIP,vision_language,checkpoint_native,first9,target_absent,raw_information_gain,-0.078519223297973,-0.031052424220063934,0.04746679907790907,a2,a2
+swin_tiny_patch4_window7_224,Swin-T,Swin,hierarchical_spatial,checkpoint_native,first9,target_absent,raw_information_gain,0.0859576403981096,0.14728917136518466,0.061331530967075054,a3,a3
+swinv2_tiny_window8_256,SwinV2-T,SwinV2,hierarchical_spatial,checkpoint_native,first9,target_absent,raw_information_gain,0.1204625089599044,0.18333699754324034,0.06287448858333594,a3,a3
+tome_deit_small_r13,ToMe DeiT-S,ToMe,supervised_vit_deit,checkpoint_native,first9,target_absent,raw_information_gain,-0.005566720373376022,-0.006041258956648976,-0.0004745385832729543,a2,a2
+vit_base_patch16_224,ViT-B/16 AugReg,ViT,supervised_vit_deit,checkpoint_native,first9,target_absent,raw_information_gain,0.052981571572247865,0.1118897332314962,0.05890816165924834,a2,a3
+vit_base_patch16_clip_224,OpenCLIP/ImageNet-FT,OpenCLIP-ImageNetFT,vision_language,checkpoint_native,first9,target_absent,raw_information_gain,0.05444382525753649,0.12351460602937114,0.06907078077183465,a2,a2
+vit_small_patch14_dinov2,DINOv2 ViT-S/14,DINOv2,dense_self_supervision,checkpoint_native,first9,target_absent,raw_information_gain,0.22470461464553293,0.3519483198112672,0.12724370516573424,a3,a3
+dinov3_small_patch16,DINOv3 ViT-S/16,DINOv3,dense_self_supervision,checkpoint_native,first9,target_present,fraction_explainable_information_gain,1.823163965191383,0.4383047552485311,-1.3848592099428518,a3,a4
+siglip_base_patch16,SigLIP ViT-B/16,SigLIP,vision_language,checkpoint_native,first9,target_present,fraction_explainable_information_gain,-0.5087671679231258,0.07364997911391558,0.5824171470370414,a2,a2
+adaptivenn_deit_small,AdaptiveNN DeiT-S,AdaptiveNN,adaptive_foveated,checkpoint_native,first9,target_present,raw_information_gain,-0.07230876937033931,-0.03518374309982297,0.03712502627051634,a1,a1
+convnext_tiny,ConvNeXt-T,ConvNeXt,convnet,checkpoint_native,first9,target_present,raw_information_gain,0.028384572094655613,0.46185448894774783,0.4334699168530922,a3,a3
+deit_small_static,DeiT-S static,DeiT,supervised_vit_deit,checkpoint_native,first9,target_present,raw_information_gain,0.06564520120958317,0.21611770088234894,0.15047249967276577,a2,a3
+dinov3_small_patch16,DINOv3 ViT-S/16,DINOv3,dense_self_supervision,checkpoint_native,first9,target_present,raw_information_gain,0.31213752622085655,0.9710955660694616,0.658958039848605,a3,a4
+dynamicvit_deit_small_keep_0_7,DynamicViT DeiT-S,DynamicViT,supervised_vit_deit,checkpoint_native,first9,target_present,raw_information_gain,-0.0502257513172939,-0.15555732835146308,-0.10533157703416918,a2,a2
+hiera_tiny,Hiera-T,Hiera,hierarchical_spatial,checkpoint_native,first9,target_present,raw_information_gain,0.15672939231864969,0.7372011173110457,0.580471724992396,a3,a3
+mambavision_t,MambaVision-T,MambaVision,hierarchical_spatial,checkpoint_native,first9,target_present,raw_information_gain,0.1038692877447484,0.6513636639915524,0.5474943762468041,a3,a3
+resnet50,ResNet-50,ResNet,convnet,checkpoint_native,first9,target_present,raw_information_gain,-0.08647022183767167,0.11763808741524118,0.20410830925291285,a3,a3
+siglip_base_patch16,SigLIP ViT-B/16,SigLIP,vision_language,checkpoint_native,first9,target_present,raw_information_gain,-0.0871042474785011,0.16317680176222904,0.25028104924073014,a2,a2
+swin_tiny_patch4_window7_224,Swin-T,Swin,hierarchical_spatial,checkpoint_native,first9,target_present,raw_information_gain,0.1419016838851921,0.6596257191470325,0.5177240352618404,a3,a3
+swinv2_tiny_window8_256,SwinV2-T,SwinV2,hierarchical_spatial,checkpoint_native,first9,target_present,raw_information_gain,0.1522941985113087,0.7682434958231625,0.6159492973118539,a3,a3
+tome_deit_small_r13,ToMe DeiT-S,ToMe,supervised_vit_deit,checkpoint_native,first9,target_present,raw_information_gain,-0.016606522670796764,0.05714275892568499,0.07374928159648175,a2,a2
+vit_base_patch16_224,ViT-B/16 AugReg,ViT,supervised_vit_deit,checkpoint_native,first9,target_present,raw_information_gain,0.05810786668510193,0.40953224455813353,0.3514243778730316,a2,a3
+vit_base_patch16_clip_224,OpenCLIP/ImageNet-FT,OpenCLIP-ImageNetFT,vision_language,checkpoint_native,first9,target_present,raw_information_gain,0.06873800958429765,0.418335060162927,0.34959705057862933,a2,a2
+vit_small_patch14_dinov2,DINOv2 ViT-S/14,DINOv2,dense_self_supervision,checkpoint_native,first9,target_present,raw_information_gain,0.23694231666721166,0.8557508128275817,0.61880849616037,a3,a4
+dinov3_small_patch16,DINOv3 ViT-S/16,DINOv3,dense_self_supervision,checkpoint_native,full,target_absent,fraction_explainable_information_gain,0.8431241643072105,0.5009901014278167,-0.34213406287939374,a3,a4
+siglip_base_patch16,SigLIP ViT-B/16,SigLIP,vision_language,checkpoint_native,full,target_absent,fraction_explainable_information_gain,-0.27713269203058677,-0.04284277541673942,0.23428991661384735,a2,a2
+adaptivenn_deit_small,AdaptiveNN DeiT-S,AdaptiveNN,adaptive_foveated,checkpoint_native,full,target_absent,raw_information_gain,-0.054043033343846913,-0.06638552285660593,-0.012342489512759014,a1,a1
+convnext_tiny,ConvNeXt-T,ConvNeXt,convnet,checkpoint_native,full,target_absent,raw_information_gain,-0.025114391441476425,-0.02817144421262302,-0.0030570527711465956,a3,a3
+deit_small_static,DeiT-S static,DeiT,supervised_vit_deit,checkpoint_native,full,target_absent,raw_information_gain,0.026413203073933522,0.08262211873494185,0.05620891566100833,a2,a2
+dinov3_small_patch16,DINOv3 ViT-S/16,DINOv3,dense_self_supervision,checkpoint_native,full,target_absent,raw_information_gain,0.27635185848813265,0.39813860978915183,0.12178675130101918,a3,a4
+dynamicvit_deit_small_keep_0_7,DynamicViT DeiT-S,DynamicViT,supervised_vit_deit,checkpoint_native,full,target_absent,raw_information_gain,-0.07126988247041582,-0.15178740373067268,-0.08051752126025685,a2,a2
+hiera_tiny,Hiera-T,Hiera,hierarchical_spatial,checkpoint_native,full,target_absent,raw_information_gain,0.03883360562291002,0.12679054179931543,0.0879569361764054,a3,a3
+mambavision_t,MambaVision-T,MambaVision,hierarchical_spatial,checkpoint_native,full,target_absent,raw_information_gain,0.046538322668313814,0.1336944767487887,0.08715615408047489,a3,a3
+resnet50,ResNet-50,ResNet,convnet,checkpoint_native,full,target_absent,raw_information_gain,-0.08049181264331082,-0.04654533630654589,0.033946476336764925,a3,a3
+siglip_base_patch16,SigLIP ViT-B/16,SigLIP,vision_language,checkpoint_native,full,target_absent,raw_information_gain,-0.09083612797813984,-0.034047305516249016,0.05678882246189082,a2,a2
+swin_tiny_patch4_window7_224,Swin-T,Swin,hierarchical_spatial,checkpoint_native,full,target_absent,raw_information_gain,0.0522177592981955,0.1257020923334149,0.0734843330352194,a3,a3
+swinv2_tiny_window8_256,SwinV2-T,SwinV2,hierarchical_spatial,checkpoint_native,full,target_absent,raw_information_gain,0.0887731891483623,0.1555252439280596,0.06675205477969731,a3,a3
+tome_deit_small_r13,ToMe DeiT-S,ToMe,supervised_vit_deit,checkpoint_native,full,target_absent,raw_information_gain,-0.017740965383384266,-0.014275605844393024,0.0034653595389912417,a2,a2
+vit_base_patch16_224,ViT-B/16 AugReg,ViT,supervised_vit_deit,checkpoint_native,full,target_absent,raw_information_gain,0.0337921613214473,0.10098493848977141,0.06719277716832411,a2,a3
+vit_base_patch16_clip_224,OpenCLIP/ImageNet-FT,OpenCLIP-ImageNetFT,vision_language,checkpoint_native,full,target_absent,raw_information_gain,0.04066151099676457,0.10597255236279124,0.06531104136602667,a2,a2
+vit_small_patch14_dinov2,DINOv2 ViT-S/14,DINOv2,dense_self_supervision,checkpoint_native,full,target_absent,raw_information_gain,0.18490299630193446,0.3241837299699948,0.13928073366806032,a3,a3
+dinov3_small_patch16,DINOv3 ViT-S/16,DINOv3,dense_self_supervision,checkpoint_native,full,target_present,fraction_explainable_information_gain,0.7755007925732664,0.440571330745238,-0.3349294618280284,a3,a4
+siglip_base_patch16,SigLIP ViT-B/16,SigLIP,vision_language,checkpoint_native,full,target_present,fraction_explainable_information_gain,-0.27033591864164785,0.07554260397134449,0.34587852261299235,a2,a2
+adaptivenn_deit_small,AdaptiveNN DeiT-S,AdaptiveNN,adaptive_foveated,checkpoint_native,full,target_present,raw_information_gain,-0.0633298631955293,-0.030717161476381705,0.032612701719147597,a1,a1
+convnext_tiny,ConvNeXt-T,ConvNeXt,convnet,checkpoint_native,full,target_present,raw_information_gain,0.01330307426546462,0.4678387541356823,0.4545356798702177,a3,a3
+deit_small_static,DeiT-S static,DeiT,supervised_vit_deit,checkpoint_native,full,target_present,raw_information_gain,0.05301614215872097,0.21119726958634932,0.15818112742762835,a2,a3
+dinov3_small_patch16,DINOv3 ViT-S/16,DINOv3,dense_self_supervision,checkpoint_native,full,target_present,raw_information_gain,0.2740010231793328,0.9669444896620245,0.6929434664826917,a3,a4
+dynamicvit_deit_small_keep_0_7,DynamicViT DeiT-S,DynamicViT,supervised_vit_deit,checkpoint_native,full,target_present,raw_information_gain,-0.05534175961310189,-0.16343198006000748,-0.10809022044690558,a2,a2
+hiera_tiny,Hiera-T,Hiera,hierarchical_spatial,checkpoint_native,full,target_present,raw_information_gain,0.12184836153630449,0.7353134027474343,0.6134650412111298,a3,a3
+mambavision_t,MambaVision-T,MambaVision,hierarchical_spatial,checkpoint_native,full,target_present,raw_information_gain,0.08136983197542191,0.6531547425221158,0.5717849105466939,a3,a3
+resnet50,ResNet-50,ResNet,convnet,checkpoint_native,full,target_present,raw_information_gain,-0.07327800116381389,0.10858946588022977,0.18186746704404366,a3,a3
+siglip_base_patch16,SigLIP ViT-B/16,SigLIP,vision_language,checkpoint_native,full,target_present,raw_information_gain,-0.09551546435452313,0.16579722634528582,0.26131269069980895,a2,a2
+swin_tiny_patch4_window7_224,Swin-T,Swin,hierarchical_spatial,checkpoint_native,full,target_present,raw_information_gain,0.10697285447915139,0.6563269296786022,0.5493540751994508,a3,a3
+swinv2_tiny_window8_256,SwinV2-T,SwinV2,hierarchical_spatial,checkpoint_native,full,target_present,raw_information_gain,0.12196156620037102,0.7616564006586829,0.6396948344583119,a3,a3
+tome_deit_small_r13,ToMe DeiT-S,ToMe,supervised_vit_deit,checkpoint_native,full,target_present,raw_information_gain,-0.01927352749479072,0.0562172045129421,0.07549073200773282,a2,a2
+vit_base_patch16_224,ViT-B/16 AugReg,ViT,supervised_vit_deit,checkpoint_native,full,target_present,raw_information_gain,0.036040909155367284,0.41705828283711566,0.3810173736817484,a2,a3
+vit_base_patch16_clip_224,OpenCLIP/ImageNet-FT,OpenCLIP-ImageNetFT,vision_language,checkpoint_native,full,target_present,raw_information_gain,0.059617558226680356,0.4081016940028048,0.34848413577612447,a2,a2
+vit_small_patch14_dinov2,DINOv2 ViT-S/14,DINOv2,dense_self_supervision,checkpoint_native,full,target_present,raw_information_gain,0.20578964719140203,0.8520737674320589,0.6462841202406568,a3,a4

@@ -1,0 +1,82 @@
+block,row,column,displayed_value_latex
+1,1,1,System
+1,1,2,Checkpoint / training identity
+1,1,3,Ordered depths $\ell_1$--$\ell_4$
+1,1,4,Grid side $\ell_1$--$\ell_4$
+1,1,5,C / N
+1,2,1,ResNet-50
+1,2,2,"ImageNet-1k, A1 recipe"
+1,2,3,Residual stages 1--4
+1,2,4,"56, 28, 14, 7"
+1,2,5,224 / 224
+1,3,1,\addlinespace[4pt] ConvNeXt-T
+1,3,2,ImageNet-12k; ImageNet-1k fine-tuning
+1,3,3,Stages 0--3
+1,3,4,"56, 28, 14, 7"
+1,3,5,224 / 224
+1,4,1,\addlinespace[4pt] ViT-B/16
+1,4,2,AugReg; ImageNet-21k/1k
+1,4,3,"Blocks 2, 5, 8, 11"
+1,4,4,"14, 14, 14, 14"
+1,4,5,224 / 224
+1,5,1,\addlinespace[4pt] DeiT-S
+1,5,2,DeiT ImageNet-1k
+1,5,3,"Blocks 2, 5, 8, 11"
+1,5,4,"14, 14, 14, 14"
+1,5,5,224 / 224
+1,6,1,\addlinespace[4pt] DINOv2-S/14
+1,6,2,Self-supervised LVD-142M
+1,6,3,"Blocks 2, 5, 8, 11"
+1,6,4,"16, 16, 16, 16"
+1,6,5,224 / 518
+1,7,1,\addlinespace[4pt] DINOv3-S/16
+1,7,2,Self-supervised LVD-1689M
+1,7,3,"Blocks 2, 5, 8, 11"
+1,7,4,"14, 14, 14, 14"
+1,7,5,224 / 224
+1,8,1,\addlinespace[4pt] OpenCLIP
+1,8,2,LAION initialization; ImageNet-12k/1k fine-tuning
+1,8,3,"Blocks 2, 5, 8, 11"
+1,8,4,"14, 14, 14, 14"
+1,8,5,224 / 224
+1,9,1,\addlinespace[4pt] SigLIP
+1,9,2,SigLIP vision--language checkpoint
+1,9,3,"Encoder layers 2, 5, 8, 11"
+1,9,4,"14, 14, 14, 14"
+1,9,5,224 / 224
+1,10,1,\addlinespace[4pt] MambaVision-T
+1,10,2,ImageNet-1k
+1,10,3,Levels 0--3
+1,10,4,"56, 28, 14, 7"
+1,10,5,224 / 224
+1,11,1,\addlinespace[4pt] Hiera-T
+1,11,2,MAE on ImageNet-1k; supervised fine-tuning
+1,11,3,"Blocks 0, 2, 9, 11"
+1,11,4,"56, 28, 14, 7"
+1,11,5,224 / 224
+1,12,1,\addlinespace[4pt] Swin-T
+1,12,2,ImageNet-1k
+1,12,3,Stages 0--3
+1,12,4,"56, 28, 14, 7"
+1,12,5,224 / 224
+1,13,1,\addlinespace[4pt] SwinV2-T
+1,13,2,ImageNet-1k
+1,13,3,Stages 0--3
+1,13,4,"56, 28, 14, 7"
+1,13,5,224 / 256
+1,14,1,\addlinespace[4pt] DynamicViT
+1,14,2,"DeiT-S; learned pruning, keep ratio 0.7"
+1,14,3,"Blocks 2, 5, 8, 11"
+1,14,4,"14, 14, 14, 14\textsuperscript{*}"
+1,14,5,224 / 224
+1,15,1,\addlinespace[4pt] ToMe
+1,15,2,"DeiT-S; token merging, reduction rate 13"
+1,15,3,"Blocks 2, 5, 8, 11"
+1,15,4,"14, 14, 14, 14\textsuperscript{*}"
+1,15,5,224 / 224
+1,16,1,\addlinespace[4pt] AdaptiveNN
+1,16,2,DeiT-S; four-glimpse policy
+1,16,3,"States after 0, 1, 2, 4 updates"
+1,16,4,"7, 7, 7, 7"
+1,16,5,288 / 288
+1,17,1,\addlinespace[4pt]

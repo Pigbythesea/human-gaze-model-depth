@@ -1,0 +1,40 @@
+schema_version: hma.paper1.figure_asset_audit.v1
+version: 1.0.0
+specified_on: 2026-08-08
+
+controlling_analysis_bundle:
+  manifest: outputs/paper1_analysis_v2/freeze/manifest.json
+  analysis_bundle_id: c6ff4565906b3d15eb454daead97efeac54c2aa548b06817ad2dd031360abb75
+
+scientific_adjustments:
+  human_reference: outputs/paper1_scientific_adjustments_v1/human_reference_v1/manifest.json
+  task_individual_roi_layer: outputs/paper1_scientific_adjustments_v1/task_individual_roi_layer_v1/manifest.json
+
+behavioral:
+  image_root: data/raw/COCO-Search18
+  freeview_observations: data/manifests/paper1_behavioral_v1/coco_freeview_observations.csv
+  search_observations: data/manifests/paper1_behavioral_v1/coco_search18_observations.csv
+  completed_return_root: outputs/paper1_behavioral_v1_import/2018487
+
+neural:
+  local_root: data/raw/nsd_algonauts
+  completed_return_root: outputs/paper1_completed_run_import/1945602
+  remote_history_inventory: >-
+    outputs/paper1_completed_run_import/1945602/_paper1_completed_run_handoff/inventory_image_level.json
+  target_file_history: outputs/paper1_analysis_v2/neural/target_scan_checkpoint.jsonl
+
+output_root: outputs/paper1_scientific_adjustments_v1/figure_materials_v1
+
+expected:
+  freeview_test_images: 623
+  exact_freeview_search_test_overlap_images: 620
+  deepgaze_coco_maps: 623
+  subjects: [subj01, subj02, subj03, subj04]
+  neural_target_files_recorded_remotely: 2160
+
+policy:
+  exclude_initial_center_fixation: true
+  search_correct_only: true
+  refuse_overwrite: true
+  cluster_access_performed: false
+  scientific_selection_from_visual_examples: false

@@ -1,0 +1,1127 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[textwidth=6.875in,textheight=8.875in,top=1in,left=.8125in,columnsep=.3125in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx}
+\usepackage{mathptmx}
+\usepackage[scaled=.94]{helvet}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\renewcommand{\bibfont}{\small\raggedright}
+\usepackage{placeins,xcolor}
+\definecolor{ink}{HTML}{202A33}
+\definecolor{accent}{HTML}{245C78}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent]{hyperref}
+\usepackage{url}
+\urlstyle{same}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m\do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\makeatother
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1pc}
+\setlength{\parskip}{3pt plus .5pt minus .5pt}
+\setcounter{secnumdepth}{0}
+\setcounter{topnumber}{4}
+\setcounter{dbltopnumber}{4}
+\setcounter{totalnumber}{8}
+\renewcommand{\topfraction}{.94}
+\renewcommand{\dbltopfraction}{.94}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.04}
+\renewcommand{\floatpagefraction}{.7}
+\renewcommand{\dblfloatpagefraction}{.7}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\raggedbottom
+\brokenpenalty=9999
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@dblfptop}{0pt}
+\setlength{\@fpsep}{12pt plus 2pt}
+\setlength{\@dblfpsep}{12pt plus 2pt}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-10pt plus -2pt minus -2pt}{6pt}{\normalfont\large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-8pt plus -2pt minus -2pt}{4pt}{\normalfont\normalsize\bfseries\raggedright}}
+\long\def\@makecaption#1#2{\vskip5pt\begingroup\small\setlength{\parskip}{0pt}\noindent\textbf{#1.} #2\par\endgroup}
+\renewenvironment{abstract}{\begin{center}\bfseries Abstract\end{center}\normalfont\itshape\noindent}{\par\vspace{7pt}}
+\makeatother
+\newcommand{\papertitle}{Human Gaze Reveals a Task-Dependent Link Between Vision Model Depth and Human Visual Cortex}
+\newcommand{\authorblock}{Zihuan Zhang\textsuperscript{1,2}, Zehao Wen\textsuperscript{2}, Tianmin Shu\textsuperscript{2}, Ernst Niebur\textsuperscript{1}}
+\newcommand{\affiliationblock}{\textsuperscript{1}Mind/Brain Institute, Johns Hopkins University, Baltimore, MD, USA\\[2pt]\textsuperscript{2}Department of Computer Science, Johns Hopkins University, Baltimore, MD, USA}
+\hypersetup{pdftitle={\papertitle},pdfauthor={Zihuan Zhang, Zehao Wen, Tianmin Shu, Ernst Niebur}}
+\hypersetup{hypertexnames=false,pdfsubject={Release v7}}
+\newlength{\suppbibsep}
+\setlength{\suppbibsep}{\bibsep}
+\newcommand{\suppref}[1]{{\hypersetup{linkcolor=cyan}\ref{#1}}}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\doi}{doi: \begingroup\urlstyle{rm}\Url}
+
+\begin{document}
+
+\twocolumn[
+\begin{center}
+{\bfseries\fontsize{14}{16}\selectfont\papertitle\par}
+\vspace{11pt}
+{\large\authorblock\par}
+\vspace{6pt}
+{\small\affiliationblock\par}
+\end{center}
+\vspace{9pt}
+]
+\begin{abstract}
+Shaped by survival pressures, human visual attention allocates limited resources to behaviorally relevant information, offering a guiding principle for adaptive artificial vision. Do vision models encode human-like saliency patterns? Where fixation-relevant information becomes accessible in model hierarchies and how this relates to human visual cortex remain unclear. We introduce a unified framework measuring fixation and cortical predictivity through separate linear readouts of the same frozen representations. We evaluate four increasing depths in fifteen vision models, comparing free-viewing and target-search fixations on matched images, with independent fMRI as a cortical reference. Within models, fixation and cortical predictivity covary across depth, most strongly in intermediate visual, ventral, and lateral regions. Search shifts relative fixation predictivity toward later representations: cortical correspondence decreases for V1--V3, remains high for hV4 and midventral cortex, and increases for higher ventral, lateral, parietal, and category-selective regions. Terminal representations dissociate these functions: cortical prediction remains substantial even when locally accessible fixation information declines, while dense self-supervised transformers preserve more terminal spatial accessibility. These findings establish representational depth as a task-dependent link between fixation and cortical predictivity, providing a functional criterion for interpreting human-like vision models and evidence for shared organization of attention-relevant information across supervised, self-supervised, and image-text training. We identify candidate cortical sources of gaze-relevant information and propose that goals guide selection partly by changing which depths supply useful information. This provides a testable design principle for artificial systems recruiting feature depths as goals demand.
+\end{abstract}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/figure1_study_design.pdf}
+  \caption{Comparing human fixation and cortical prediction across model depth. (a) Human fixations during free viewing and target search are compared on matched images. Independent natural-scene fMRI responses from the Natural Scenes Dataset (NSD) provide a cortical reference \citep{allen2022nsd}. (b) Four sampled depths, $\ell_1$--$\ell_4$, follow computation within each of fifteen frozen vision models. (c) Separate linear readouts predict fixation densities and cortical responses from the same representations. Single arrows indicate prediction; double arrows compare predicted and observed responses, yielding fixation information gain (IG) and cortical Pearson $r$. Cortical $r$ correlates predicted and measured fMRI responses across held-out images. (d) Surfaces schematize the high-dimensional fixation and cortical-response domains; their meshes depict surface geometry. Paired rows show held-out prediction scores at corresponding depths. Subtracting each model's mean across four depths identifies representations performing above or below its average. Correlating centered profiles across sixty model--depth pairs tests whether depths supporting better fixation prediction also support better cortical prediction. Comparing free-viewing and search correlations with the same cortical reference reveals how goals change this relationship.}
+\label{fig:overview}
+\end{figure*}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Vision is an active allocation problem. Natural scenes contain more spatial and semantic information than the visual system can process in detail at once, and each eye movement selects a new region for high-acuity analysis. The resulting fixation distribution provides an observable measure of spatial priority, commonly operationalized in fixation prediction as visual saliency \citep{Parkhurst_etal02a}. Free viewing combines bottom-up image salience with object structure, scene knowledge, and the observer's ongoing interests; target search adds an explicit criterion for selection and strengthens semantic guidance \citep{itti1998saliency,murlidaran2026scene,yue2026differential}. Attention also changes semantic tuning across occipitotemporal and frontoparietal cortex \citep{cukur2013attention}. These observations raise a representational question: which depths of a visual hierarchy provide information useful for spatial selection, and how does this change with behavioral goals?
+
+Contemporary deep vision backbones provide a powerful setting for this question. Large-scale pretraining produces visual representations that transfer well beyond their training objectives. Supervised recognition organizes images around category distinctions; self-supervision learns correspondences across views and spatial patches; and image--text learning connects visual structure to language \citep{dosovitskiy2021vit,oquab2024dinov2,simeoni2025dinov3,cherti2023openclip,zhai2023siglip}. These pressures operate through different architectures: convolutional and hierarchical networks progressively aggregate spatial detail, whereas flat transformers maintain a sequence of spatial tokens while combining information across the scene. They therefore offer complementary routes to abstraction, with potentially different consequences for the spatial availability of learned knowledge. Frozen pretrained hierarchies let us examine whether information useful for human attention emerges across these routes, where it becomes accessible, and which properties survive changes in computational organization.
+
+The recurrence of useful visual structure across learning objectives motivates the Platonic Representation Hypothesis: diverse systems converge toward shared representations of the world as data, capacity, and task constraints increase \citep{huh2024platonic}. Related evidence identifies dimensions shared across models that align especially well with human visual cortex \citep{chen2025universal}. The Visual Language Hypothesis offers a complementary account in which semantic abstraction groups variable appearances into meaningful equivalence classes \citep{li2025visuallanguage}. Together, these frameworks suggest that different training regimes can produce broadly useful visual knowledge. Human attention adds a functional demand: that knowledge must be accessible in a spatial form that supports selection under the current goal. Commonality in represented content may thus extend to the depth organization of information for action, while leaving room for differences in how semantics and spatial detail remain coupled. Human gaze makes this proposed organization measurable.
+
+Existing attention models establish that learned visual representations contain substantial information about where people look. Early biologically inspired models combine multiscale color, intensity, and orientation contrasts into saliency maps \citep{itti1998saliency}. Comparisons of low- and high-level feature spaces establish how recognition features contribute to fixation prediction under a shared readout \citep{kummerer2017understanding}. DeepGaze IIE demonstrates the predictive value of recognition backbones and out-of-domain calibration \citep{linardos2021deepgaze}; the Human Attention Transformer unifies free-viewing and target-search scanpath prediction \citep{yang2024hat}; and DeepGaze3.5-VL incorporates task and observer conditioning \citep{agrawal2026deepgaze35}. Foveated agents further show that scene-understanding objectives can generate human-like fixations \citep{murlidaran2026foveated}. Complete-system performance combines representation, decoder, calibration, fixation history, and task conditioning. A common restricted readout isolates a different question: which depths of a pretrained hierarchy expose information that supports human spatial selection, before a specialized attention system transforms it further?
+
+Cortical prediction provides an independent biological axis for studying that organization. Linear encoding models link learned visual features to neural responses, and model depth often tracks progression along the visual hierarchy \citep{yamins2014performance}. The Natural Scenes Dataset enables these comparisons across diverse models \citep{allen2022nsd}. Comparisons across model panels identify training data and model-to-brain mapping as major influences on cortical predictivity \citep{conwell2024inductive}. Direct studies also connect gaze, cortical representations, and model hierarchies. Fixation maps are reconstructed from fMRI using convolutional neural network (CNN)--cortex correspondences \citep{oconnell2018eyemovements}. Infant fixations relate to adult cortical representations of natural scenes \citep{hunter2025infant}; scene-categorization work links cortical representations to task-dependent choices \citep{singer2025scene}; and next-glimpse prediction produces recurrent scene representations aligned with visual cortex \citep{thorat2026glimpse}. Our question concerns how viewing goals redistribute fixation-accessible information and its cortical correspondence within diverse pretrained hierarchies. Locating this information gives model--brain correspondence a functional interpretation and identifies candidate cortical sources of information relevant to gaze control.
+
+This question also concerns the organization of artificial computation. Attention-guided image coding exploits the unequal perceptual value of image regions \citep{Maeder_etal96}, while token pruning, token merging, and sequential foveation reduce the computation devoted to an image \citep{rao2021dynamicvit,bolya2023tome,wang2025adaptivenn}. These approaches make the source of a selection signal a consequential design choice. A controller needs features that preserve both useful content and the spatial distinctions required by its goal. Comparing static and adaptive systems therefore reveals whether broadly learned visual knowledge remains available when computation is reorganized, and whether the same internal state supports cortical prediction and dense spatial selection.
+
+We introduce a unified evaluation framework based on a shared hypothesis of linear accessibility: fixation-relevant and cortex-predictive information can be accessed through linear transformations of learned visual representations. At each sampled model depth, a spatial readout predicts fixation locations and a separate encoding model predicts regional fMRI responses from the same frozen features. The backbones receive no human-gaze supervision; the readouts measure information available within their pretrained representations. Fifteen systems span convolutional and transformer architectures; supervised, self-supervised, and paired image--text learning; and static, token-adaptive, and foveated computation (Figure~\ref{fig:overview}). Four sampled depths per system yield sixty representations. We compare free viewing and target search on matched images from COCO-FreeView and COCO-Search18 \citep{chen2022characterizing,chen2021cocosearch18}, and evaluate held-out cortical prediction in fifteen regions using independent natural-scene fMRI. Our primary depth analysis subtracts each model's mean across four depths before correlating the sixty score pairs, separating shared depth organization from additive differences in overall model performance.
+
+Our contributions are threefold: (i) we introduce a unified evaluation paradigm for linear fixation prediction that makes fixation behavior directly comparable with cortical response prediction at individual model depths; (ii) we localize their shared organization across within-model depth variation: depths with greater fixation predictivity also show greater cortical predictivity, with the strongest correspondence in intermediate visual, ventral, and lateral regions; (iii) we show that goal-directed search shifts fixation predictivity toward deeper representations and its cortical correspondence from early visual cortex toward higher ventral, lateral, parietal, and category-selective regions, while human visual area V4 (hV4) and the midventral region of ventral visual cortex retain strong correspondence in both tasks. This organization generates a region-specific prediction for task-manipulated neuroimaging and suggests that artificial systems can draw spatial selection signals from representations at depths matched to their current goals.
+
+\section{Results}
+\label{sec:results}
+
+The model panel spans convolutional backbones (ResNet and ConvNeXt), flat transformers (ViT, DeiT, DINOv2/v3, OpenCLIP and SigLIP), hierarchical transformers (Hiera and Swin/SwinV2), and hybrid MambaVision. Learning histories include category supervision, image- and patch-level self-supervision, and image--text pretraining. Hiera combines masked-autoencoder pretraining with supervised fine-tuning; the OpenCLIP-derived checkpoint combines image--text pretraining with supervised fine-tuning. DeiT-based DynamicViT, ToMe and AdaptiveNN introduce token pruning, token merging and sequential glimpse selection. These complementary axes let us compare where learned visual knowledge remains accessible as architecture, training and computation change.
+
+All fifteen systems yield positive held-out fixation information gain and measurable held-out cortical prediction, establishing a common empirical basis for the cross-axis analyses. We first establish the breadth and reproducibility of these behavioral and neural axes (Figure~\ref{fig:axis-landscape}), then characterize the shared within-model depth organization and its anatomy (Figure~\ref{fig:depth-organization}), examine how viewing goals redistribute this organization (Figure~\ref{fig:task-redistribution}), and resolve the architecture-dependent terminal asymmetry (Figure~\ref{fig:depth-profiles}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/figure2_prediction_breadth.pdf}
+  \caption{Pretrained representations predict human fixations and cortical responses, with architecture-dependent strengths. (a) Mean fixation information gain (IG) across four depths per model on COCO-FreeView. IG measures improvement over an image-independent fixation prior in bits per fixation; higher values indicate better fixation prediction. DINOv2 has the highest mean. Error bars show paired image-bootstrap 95\% confidence intervals. (b) Mean fixation IG versus cortical Pearson $r$, averaged across four cortical composites. Across fifteen model means, Spearman $\rho=0.55$. SigLIP has the highest mean cortical prediction, while AdaptiveNN combines substantial cortical predictivity with weaker dense fixation prediction. (c) Model rankings agree strongly across COCO-FreeView and CAT2000 eye tracking and SALICON mouse-contingent attention measurements. (d) Percentage of estimated explainable cortical-response variance captured across fifteen regions, calculated as $100r^2/NC$ for each cortical target before regional averaging, where $NC$ is its noise ceiling. Each regional box summarizes $15$ models $\times$ $4$ sampled depths $\times$ $4$ fMRI participants $=240$ values. Center lines show medians, boxes the interquartile range, and whiskers observations within 1.5 interquartile ranges.}
+\label{fig:axis-landscape}
+\end{figure*}
+
+\subsection{Fifteen frozen vision models predict human gaze and cortical responses}
+\label{sec:axis-results}
+
+Averaged across four sampled depths, every model predicts fixations better than the learned spatial prior $q_g$, which captures fixation-location preferences across images (Eq.~\ref{eq:fixation-readout}). Under the common full-field rank-128 probe, mean information gain ranges from 0.272 to 0.520 bits per fixation. DINOv2 yields the strongest mean, 0.5204 bits per fixation (95\% CI [0.4952, 0.5458]), and ranks first in 95.24\% of paired image-bootstrap samples. The validation-calibrated finite-observer reference is 0.7608 [0.7250, 0.7968], so the DINOv2 readout recovers 68.4\% of this contextual reference. The broad behavioral ordering is stable across COCO-FreeView, CAT2000, and SALICON (pairwise Spearman $\rho=0.871$--$0.964$), while parameter count is unrelated to the COCO ordering ($\rho=-0.182$).
+
+The low-level feature bank reaches 0.145 bits per fixation, while both image-label and spatial shuffling reduce IG to approximately zero (Supplementary section~\suppref{app:behavior}).
+
+The same frozen representations capture substantial predictable variation in held-out cortical responses. Under noise-ceiling-normalized scoring, the means across four depths range from 34.4\% to 47.8\% of estimated explainable response variance, averaging the four cortical composites equally. SigLIP reaches 47.8\%, DINOv2 45.0\%, AdaptiveNN 44.7\%, and ToMe 44.0\% (Table~\suppref{tab:normalized-cortex}). Normalization precedes aggregation: each target's squared prediction correlation is divided by its noise ceiling, then averaged within each region of interest (ROI) and across ROIs, participants, and depths (Methods). Figure~\ref{fig:axis-landscape}d shows the regional distributions. The place ROI has the highest normalized mean across the model--depth panel (50.8\%), followed by V1 (47.1\%).
+
+Raw Pearson correlation supplies the cortical axis for the primary depth and task analyses. Across $15\times4\times4\times15=3{,}600$ model--depth--participant--ROI measurements, its mean is 0.3906 (range 0.1494--0.6029). Early retinotopic cortex has the highest raw-correlation composite mean ($r=0.4209$), and V1 has the highest individual-ROI mean ($r=0.4767$). Raw and normalized scores thus describe complementary aspects of prediction strength, with normalization accounting for differences in estimated response reliability.
+
+Collapsing each model across its four depths produces a positive descriptive association between mean fixation predictivity and mean cortical predictivity in every composite ($\rho=0.525$--$0.821$; Figure~\ref{fig:axis-landscape}). The landscape also contains informative dissociations: DINOv2 leads the behavioral benchmark, SigLIP has the strongest mean neural prediction, and AdaptiveNN combines the lowest dense-map gaze score with the second-highest raw neural mean. Joint image--participant resampling preserves the broad positive association, while dependence-aware permutations do not resolve fine ordering within related-model groups (all $q\geq0.337$). We therefore use the model-level relationship to characterize broad operating ranges, while basing the shared-organization and task-conditioned tests on depth variation within each model. Supplementary section~\suppref{app:behavior} gives assay controls, complete model values, and dataset/preprocessing rank comparisons.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/figure3_depth_organization.pdf}
+  \caption{Fixation and cortical predictivity share an organization across model depth. (a) Cortical prediction from four DINOv2 depths in NSD participant 1. At each cortical location, red/blue indicates prediction above/below its average across four depths. The changing spatial pattern shows that different cortical territories favor different model depths. LH/RH denote the left/right hemispheres. (b) The best-predicting depth at each cortical location summarizes this organization; colors identify $\ell_1$--$\ell_4$. (c) Each connected four-point trajectory follows one model through its sampled depths; both axes are centered on that model's mean. Upper-right points identify depths that jointly improve fixation and cortical prediction. Positive correlations across all four cortical composites show that fixation and cortical predictivity tend to rise and fall together within model hierarchies. (d) Across fifteen regions, mean raw cortical prediction is highest in V1 (left), while agreement between gaze and cortical depth profiles is strongest in hV4 and midventral cortex (right). This pattern identifies intermediate visual cortex as a prominent interface between cortex-predictive representations and information for spatial selection. Correspondence error bars show joint 95\% confidence intervals from behavioral-image and neural-participant resampling.}
+\label{fig:depth-organization}
+\end{figure*}
+
+\subsection{Fixation and cortical predictivity covary across depth}
+\label{sec:depth-results}
+
+The primary 623-image free-viewing axis reveals a shared depth organization within the individual model hierarchies. Across the 60 centered model--depth pairs, representations with above-average fixation predictivity within their model also tend to have above-average cortical predictivity (Figure~\ref{fig:depth-organization}c; Table~\ref{tab:cross-axis}). All four composite associations are positive after correction, and the association is strongest for early retinotopic cortex ($\rho=0.701$, 95\% CI [0.586, 0.811], $q<0.001$), followed by ventral semantic cortex ($\rho=0.588$, [0.424, 0.712], $q<0.001$), dorsal/lateral/parietal cortex ($\rho=0.414$, [0.350, 0.517], $q=0.019$), and category-selective cortex ($\rho=0.360$, [0.310, 0.423], $q=0.035$).
+
+The strongest ROI-level depth correspondences occur in midventral cortex ($\rho=0.892$), hV4 ($\rho=0.889$), V3 ($\rho=0.802$), and midlateral cortex ($\rho=0.716$). This organization differs from absolute encoding performance: V1 is the most predictable ROI in raw correlation yet shows a markedly smaller depth correspondence ($\rho=0.338$). The shared depth axis therefore concentrates in intermediate visual and ventral/lateral cortex: hV4 and midventral cortex track fixation predictivity across depth more closely than V1 despite their lower absolute predictivity (Figure~\ref{fig:depth-organization}d). Each composite-level direction is preserved by all leave-one-model and leave-one-dependence-group analyses (Table~\suppref{tab:robustness}). Positive depth correspondence persists across the analysis settings, while its strength and regional ordering vary with preprocessing, dataset, and readout capacity (Figure~\suppref{fig:s2}). Supplementary sections~\suppref{app:depth} and~\suppref{app:spatial} provide the regional scores, spatial examples, and absolute cortical maps.
+
+\begin{table*}[t]
+  \caption{Cortical prediction and gaze-aligned depth organization. Mean neural $r$ averages models, depths, participants, and ROIs within each composite. Depth $\rho$ is the association after within-model centering; its intervals jointly resample behavioral images and neural participants, and $q$ uses within-model depth-label permutations.}
+\label{tab:cross-axis}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lcccc@{}}
+  \toprule
+  Cortical composite & Mean neural $r$ & Depth $\rho$ & 95\% CI & $q$ \\
+  \midrule
+  Early retinotopic & 0.4209 & 0.701 & [0.586, 0.811] & $<0.001$ \\
+  Dorsal/lateral/parietal & 0.3631 & 0.414 & [0.350, 0.517] & 0.019 \\
+  Ventral semantic & 0.3870 & 0.588 & [0.424, 0.712] & $<0.001$ \\
+  Category-selective & 0.3820 & 0.360 & [0.310, 0.423] & 0.035 \\
+  \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/figure4_task_redistribution.pdf}
+  \caption{Target search increases the usefulness of deeper representations and shifts gaze correspondence toward higher visual regions. (a) Human fixation densities and DINOv2 predictions for the same bedroom scene during free viewing and laptop search. Free-viewing fixations span several scene locations and prediction peaks at $\ell_2$; search concentrates fixations on the laptop, which deeper representations increasingly localize, with information gain (IG, bits per fixation) highest at $\ell_4$. Brightness indicates fixation density; model maps share a scale, and human maps use a separate scale. (b) Mean relative fixation predictivity across four depths. Scores are centered within each model, ranked and standardized within each task, then averaged across models. Search increases the relative contribution of deeper representations while intermediate depths remain strongly useful. (c) Search-minus-free-viewing change in gaze--cortical depth correlation. Negative/positive values indicate weaker/stronger correspondence during search. Correspondence decreases in early retinotopic cortex and increases in dorsal/lateral/parietal, ventral, and category-selective cortex. Error bars show joint 95\% confidence intervals from paired image--target and neural-participant resampling. (d) Cortical maps show this correspondence across seven visual-stream regions; brighter colors indicate stronger agreement between gaze and cortical depth profiles. (e) Across fifteen regions, V1--V3 correspondence decreases during search, higher-region correspondence generally increases, and hV4 and midventral cortex remain strongly aligned in both tasks. Correlations compare sixty centered model--depth pairs with the same cortical reference.}
+\label{fig:task-redistribution}
+\end{figure*}
+
+\subsection{Search shifts fixation predictivity to deeper representations}
+\label{sec:task-results}
+
+Target-conditioned fixation readouts reveal how an explicit search goal changes the usefulness of each depth relative to the common cortical hierarchy. The task comparison uses the 332 matched target-present image--target pairs from 313 distinct images and weights the 18 categories equally. Its free-viewing values consequently differ from the full 623-image free-viewing axis. The model means across four depths are strongly rank-correlated across tasks ($\rho=0.989$). Their associations with cortical predictivity change by only 0.018--0.021 across the four composites, with every interval spanning zero. Viewing goal preserves the broad model ordering while reorganizing internal depth profiles.
+
+Search shifts relative fixation predictivity toward deeper representations while retaining an intermediate-depth maximum in the panel-average rank profile (Figure~\ref{fig:task-redistribution}b). In raw information gain, the mean terminal-versus-earliest contrast ($\ell_4-\ell_1$) changes from $-0.019$ bits per fixation during free viewing to $+0.271$ during search, a task change of $+0.291$ bits per fixation. This contrast increases in thirteen of fifteen models. The depth of peak fixation predictivity moves later for four systems and never moves earlier; DINOv2 and DINOv3 both shift from $\ell_3$ to $\ell_4$. Together, the rank profiles and model-specific transitions show that search increases the relative usefulness of later representations while intermediate depths remain strongly predictive of fixations. Supplementary section~\suppref{app:task-metric} defines the complementary rank and raw-IG quantities, and Table~\suppref{tab:s6} reports every model's scores at four depths.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/figure5_depth_profiles.pdf}
+  \caption{Terminal representations can preserve cortical predictivity while losing precise fixation prediction. (a) Human free-viewing density and predictions from four ResNet-50 and DINOv2 depths for a coffee-and-sandwich scene. Intermediate ResNet representations recover the human fixation hotspots around the cup and sandwich; the terminal representation loses this spatial focus. DINOv2 retains both hotspots at its terminal depth. Values give information gain (IG) in bits per fixation; model maps share a density scale, with a separate scale for the human map. (b,c) Depth profiles across fifteen models for fixation IG (b) and cortical prediction averaged across four composites (c). Colored curves identify ResNet-50, DINOv2, DINOv3, and AdaptiveNN; gray curves show the other models and black curves the panel means. Shading marks the terminal depth transition, with endpoint values giving the change from $\ell_3$ to $\ell_4$. Several models lose substantial fixation predictivity at their terminal depth while retaining substantial cortical predictivity; DINOv2 and DINOv3 retain the strongest terminal fixation predictivity. Together, the spatial examples and profiles show how visual-information organization determines its usefulness for precise spatial selection and cortical encoding.}
+\label{fig:depth-profiles}
+\end{figure*}
+
+\subsection{Search shifts depth correspondence toward higher visual regions}
+\label{sec:task-roi-results}
+
+This depth reorganization changes the cortical correspondence in a coherent anatomical direction (Figure~\ref{fig:task-redistribution}c; Table~\suppref{tab:s5}). Early retinotopic alignment decreases from $\rho=0.659$ to 0.426 ($\Delta\rho=-0.233$, 95\% CI [-0.321, -0.163]), whereas alignment increases for dorsal/lateral/parietal cortex ($\Delta\rho=+0.203$), ventral semantic cortex ($+0.143$), and category-selective cortex ($+0.221$); all model-wise paired $q<0.001$. The omnibus regime-by-composite interaction is 0.137 [0.082, 0.236] ($p<0.001$), and the planned early-versus-mean-higher contrast changes by $-0.422$ [-0.554, -0.326] ($q<0.001$). The 64-pattern dependence-group tests support the interaction and contrast ($p=0.031$ and $q=0.031$, respectively); the ventral composite has $q_{\mathrm{group}}=0.062$.
+
+The secondary fifteen-ROI analysis resolves the composite interaction into a graded cortical pattern. Alignment decreases from free viewing to search in V1 ($\Delta\rho=-0.290$, 95\% CI [-0.383, -0.225]), V2 ($-0.259$, [-0.348, -0.186]), and V3 ($-0.201$, [-0.284, -0.136]). V3 nonetheless remains positively aligned during search ($\rho=0.568$). By comparison, hV4 retains strong correspondence near $\rho=0.9$ in both regimes (0.890 versus 0.864; $\Delta\rho=-0.026$, interval spanning zero).
+
+Higher visual regions show the complementary pattern. Alignment increases in lateral ($+0.247$), parietal ($+0.234$), midparietal ($+0.134$), and ventral ($+0.232$) ROIs. Face, place, body, and word-selective regions all increase by $+0.198$ to $+0.244$, with every joint interval excluding zero. Midventral cortex, like hV4, remains strongly aligned in both regimes (0.893 and 0.860; change interval spanning zero), whereas the midlateral increase of $+0.086$ remains suggestive because its joint interval crosses zero.
+
+The four composite directions survive every leave-one-model and leave-one-dependence-group analysis (Table~\suppref{tab:robustness}). The same early-to-higher redistribution appears under native preprocessing, within the first nine fixations, and during target-absent search. Its persistence when the target is absent links the pattern to target-guided selection across the scene. Supplementary section~\suppref{app:task} resolves the condition- and participant-specific patterns, and Table~\suppref{tab:depth-diagnostic} quantifies the contribution of shared depth structure. The pattern identifies a task-conditioned representational transition around intermediate visual depth (Figure~\ref{fig:task-redistribution}), localizing the cortical profiles that most closely track the representations useful for each gaze regime.
+
+\subsection{Terminal representations separate fixation prediction from cortical predictivity}
+\label{sec:depth-profile-results}
+
+Across the model panel, fixation predictivity commonly rises from the earliest sampled depth into intermediate representations and then declines at the terminal depth. The terminal loss is pronounced in convolutional and hierarchical systems: ResNet falls from 0.564 to 0.121 bits per fixation between $\ell_3$ and $\ell_4$, and Hiera from 0.567 to 0.196. Dense self-supervised transformers preserve substantially more linearly accessible terminal spatial information, with DINOv2 changing from 0.594 to 0.532 and DINOv3 from 0.589 to 0.567. The four depths trace an ordered path within each architecture, so this comparison concerns where information is exposed along a system's own computation rather than equal physical increments of network depth. DINOv2 and DINOv3 have the strongest terminal fixation predictivity in the panel. Supervised ViT/DeiT, SigLIP, and the ImageNet-fine-tuned OpenCLIP model instead peak at $\ell_2$ (Figure~\ref{fig:depth-profiles}b).
+
+Cortical predictivity also tends to rise into intermediate depths and remains substantial at the terminal depth. The four-composite neural mean changes from 0.431 to 0.392 for ResNet and from 0.409 to 0.375 for Hiera over the same final step. A terminal representation can therefore retain distributed image information useful for predicting cortical responses while making a precise spatial priority map difficult to recover with a local linear decoder. This separation between retained image content and linearly accessible spatial priority is visible in the coordinated depth profiles (Figure~\ref{fig:depth-profiles}b,c). On the same held-out scene, ResNet's terminal readout loses the spatial focus on the two human fixation hotspots that DINOv2 retains (Figure~\ref{fig:depth-profiles}a).
+
+\section{Discussion}
+\label{sec:discussion}
+
+Human gaze reveals a functional organization that connects learned visual knowledge, cortical correspondence, and behavioral goals. We propose that attentional selection operates over both visual space and representational depth: selecting a location also involves selecting the level of a hierarchy that supplies the relevant evidence. The shared depth progression, its distinctive cortical anatomy, and its redistribution during search give this principle an empirical basis. The terminal-depth dissociation further shows that visual knowledge and its spatial availability are separable properties. Together, these findings explain why a hierarchy's usefulness for attention depends on how it organizes access to information as well as on the content it represents.
+
+The diversity of learning histories makes this organization consequential for theories of representation. Category supervision, self-supervision, and image--text learning impose different constraints, yet all fifteen backbones support human fixation prediction and substantial cortical prediction without gaze supervision of their features. The Platonic Representation Hypothesis attributes representational convergence to shared constraints imposed by the world across tasks and modalities \citep{huh2024platonic}; universal dimensions across networks likewise provide a strong account of cortical responses \citep{chen2025universal}. Our findings support an extension of this convergence to the organization of information for attention. Different routes to visual learning repeatedly produce depths where cortical predictivity and fixation predictivity rise together. The task-related redistribution is expressed largely through depth organization shared across the model panel (Table~\suppref{tab:depth-diagnostic}), suggesting that convergence extends to where visual knowledge becomes useful for goal-directed selection. This suggests that common visual knowledge includes a functional organization through which scene structure and object-relevant content become available for action.
+
+This functional perspective also explains why a single measure of similarity or prediction leaves important differences unresolved. Model rankings remain nearly unchanged between free viewing and search even as their useful depth profiles and cortical correspondence change. Cortical predictivity can remain high when locally accessible fixation information declines. Evaluating fixation prediction across depth thus extends human-likeness from endpoint accuracy to the organization of information for action: it asks where knowledge becomes usable, under which goal, and with which cortical correspondence. This adds a behavioral constraint to representational-convergence accounts and to model--brain comparisons whose outcomes depend on evaluation scale and the relations considered among regions \citep{conwell2024inductive,koepke2026platoscave,hoefling2026onlybrains}.
+
+Intermediate representations form a spatial--semantic interface: they preserve localized scene structure while exposing increasingly meaningful content for selection. This interface provides an organizing principle of biological and artificial vision. The Visual Language Hypothesis describes abstraction as grouping perceptually different observations into semantic equivalence classes \citep{li2025visuallanguage}. Attention places a complementary demand on that process. A representation that recognizes the same object across appearances must also retain enough spatial structure to distinguish where relevant instances occur and where the observer can obtain useful evidence. The joint behavioral and cortical depth profiles locate depths at which these demands coexist. Their prominence suggests that intermediate computation is a functional resource for converting visual knowledge into spatially directed behavior, beyond its role in producing a final recognition output.
+
+Semantic concentration offers a computational account of the terminal-depth dissociation. Task-optimized features can retain category and scene content while compressing, distributing, or recoding the spatial detail needed for a dense priority field. Hierarchical downsampling provides one route to this separation: spatially coarser representations can preserve cortex-predictive content while making precise fixation locations harder to recover. The cortical readout can integrate information across positions, whereas the fixation readout must recover priority through the same local linear operation at every position. Sustained cortical prediction alongside reduced terminal fixation predictivity therefore identifies a change in the form of usable information, linking spatial compression and semantic recoding to attentional access. The spatial distinctions treated as irrelevant variation by an invariant recognition objective can remain essential to selecting the next fixation. This creates a substantive connection between semantic abstraction and attentional control: the value of abstraction for behavior depends on which distinctions the current goal requires.
+
+Architecture and training determine how this balance develops through the hierarchy. Hiera and Swin share the terminal decline observed in convolutional networks, showing that the transformer designation alone does not determine spatial accessibility. Supervised ViT/DeiT and SigLIP provide strong mean gaze prediction, while DINOv2/v3 preserve the greatest terminal spatial accessibility and shift their search optimum to the terminal depth. DINO's image- and patch-level self-supervised learning offers a route to semantic organization that retains locally meaningful features \citep{oquab2024dinov2,simeoni2025dinov3}. The profiles support the hypothesis that such learning keeps semantic information spatially usable deeper into computation, where target-directed behavior can draw on it. The OpenCLIP-derived checkpoint also carries both image--text pretraining and subsequent supervised fine-tuning, illustrating why a model's learning history matters alongside its architecture. These comparisons identify a functional signature of architecture and training: how long useful spatial distinctions remain explicit as visual meaning becomes more abstract.
+
+Goal-dependent readout provides a mechanism for flexible gaze. Free viewing integrates immediate image salience with object structure, scene knowledge, and ongoing internal goals; target search changes the mixture by introducing an explicit criterion for relevance. Bottom-up and top-down influences can thus operate through different combinations of evidence available within the same hierarchy \citep{Parkhurst_etal02a,itti1998saliency,murlidaran2026scene}. The search-related increase in usefulness of deeper representations fits a controller that draws more heavily on category- and object-specific information while retaining intermediate spatial evidence. A fixed backbone already supports this flexibility through conditioned readout. In biological vision, the corresponding proposal is that goals adjust access to cortical representations, alongside the representational modulation associated with attention \citep{moore2003gating,cukur2013attention}. The present comparison measures task-dependent fixation prediction against a fixed cortical reference; this biological readout account supplies its mechanistic interpretation.
+
+The anatomical pattern gives that account a specific structure. High absolute prediction of V1 responses does not identify the strongest correspondence with fixation prediction: hV4 and midventral cortex show much closer agreement across model depth. Their correspondence remains strong during search, as V1--V3 correspondence decreases and higher ventral, lateral, parietal, and category-selective correspondence increases. Strong correspondence in the overlapping hV4 and midventral territories places this persistent interface in intermediate visual cortex within a broader goal-dependent organization. Intermediate visual representations provide candidate sources of spatially grounded meaning across viewing regimes, while more specialized representations contribute evidence whose relevance increases with an explicit target. The regional distinction also explains why a simple early-versus-late division is insufficient: hV4 remains strongly aligned even within an early-retinotopic composite whose overall correspondence decreases. The depth-based analysis therefore connects the integration of stimulus salience and goal relevance to specific candidate levels of the cortical hierarchy.
+
+Adaptive computation reveals how much of this visual knowledge survives a change in its use. Token merging and pruning retain substantial cortical predictivity and much of static DeiT's mean fixation predictivity. AdaptiveNN retains strong cortical prediction even though its sequential states expose less information to a dense fixation readout. Its DeiT-S-based system retains a coarse whole-image representation; a learned nonlinear policy selects glimpses whose features update that state \citep{wang2025adaptivenn}. Spatial selection is thus delegated to the policy, while the accumulated state retains visual content. Under the normalized cortical measure, ToMe and AdaptiveNN reach means across four depths of 44.0\% and 44.7\%, respectively, compared with 43.2\% for static DeiT. Their shared DeiT ancestry makes these comparisons evidence for preservation and reuse of a common visual substrate as computation becomes sparse or sequential. In conjunction with the broader model panel, they connect representational convergence to computational flexibility: shared visual knowledge can support different spatial access policies. Dense fixation prediction, emitted controller behavior, and neural predictivity are therefore distinct axes of adaptive intelligence; together they reveal both retained knowledge and the form in which a system makes it available.
+
+Goal-adaptive vision should treat readout depth as a controllable variable. A controller that selects locations or tokens from a single fixed depth commits to one balance of spatial detail and semantic specificity. Our account motivates task-dependent weights over several spatialized representations at different depths: intermediate representations provide localized scene evidence, while deeper representations contribute target-specific information as the goal demands. The resulting priority field guides a fixation, token selection, or further computation. Such a controller decides both where to allocate resources and which representations guide that allocation, extending spatially selective computation \citep{rao2021dynamicvit,bolya2023tome,wang2025adaptivenn} to goal-dependent access across depth. The empirical profiles predict that preserving accessible representations at multiple depths is especially useful when a system must alternate between broad exploration and explicit target search.
+
+The biological account generates complementary anatomical, temporal, and causal predictions. Matched eye tracking and fMRI can test its prediction of stronger fixation-linked coupling with higher ventral, lateral, parietal, and category-selective representations during search, alongside persistent correspondence around hV4 and midventral cortex. Time-resolved recordings can distinguish deeper feedforward availability from recurrent access driven by a target template. The account predicts that perturbing intermediate visual regions affects both viewing regimes, whereas perturbing parietal or category-selective circuitry has a greater effect on target-guided gaze.
+
+The present assays define the scale at which this account is evaluated. Behavioral and neural data come from independent cohorts and image sets, with four neural participants; free viewing and search also use distinct observer cohorts. Four depths sample computational order across models with different architectures and learning histories. Their joint variation identifies useful comparative patterns, while controlled changes to training and architecture can determine their individual causes. Search readouts receive target-category information, so the task contrast characterizes target-conditioned fixation prediction. Matching that conditioning across tasks can distinguish its contribution from changes in viewing behavior. Native spatial granularity and representation format can both influence local accessibility; more flexible readouts can establish when a terminal decline reflects recoding into another accessible form. The current bootstrap quantifies image and neural-participant uncertainty, with repeated images across target categories and behavioral observer sampling remaining additional sources of variation. These questions specify how the proposed mechanism can be resolved more finely.
+
+The resulting view connects representational convergence to flexible action. Visual learning supplies broadly useful knowledge, architecture and training shape its spatial availability across depth, and goals determine which parts of that organization guide selection. Human gaze supplies a functional test of this organization and a design principle for artificial systems that recruit representations at different depths as their objectives demand.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Model panel and fixed representations}
+\label{sec:model-panel}
+
+We evaluate fifteen pretrained systems without human-gaze supervision: ResNet-50 and ConvNeXt-T \citep{he2016resnet,liu2022convnext}; ViT-B/16 AugReg and static DeiT-S \citep{dosovitskiy2021vit,touvron2021deit}; DINOv2-S/14 and DINOv3-S/16 \citep{oquab2024dinov2,simeoni2025dinov3}; an OpenCLIP-initialized ViT-B/16 subsequently fine-tuned on ImageNet and SigLIP-B/16 \citep{cherti2023openclip,zhai2023siglip}; MambaVision-T, Hiera-T, Swin-T, and SwinV2-T \citep{hatamizadeh2025mambavision,ryali2023hiera,liu2021swin,liu2022swinv2}; the DeiT-S variants DynamicViT (0.7 keep ratio) and ToMe (reduction rate 13) \citep{rao2021dynamicvit,bolya2023tome}; and a four-glimpse AdaptiveNN based on DeiT-S \citep{wang2025adaptivenn}.
+
+Four fixed depths yield 60 confirmatory representations: the four spatial stage outputs for convolutional and hierarchical networks; zero-indexed blocks 2, 5, 8, and 11 for twelve-block transformers; and AdaptiveNN states before its first glimpse update and after one, two, and four updates. Depths index computational order rather than equal physical depth intervals. For models with adaptive token support, each feature field is mapped back to its original image coordinates before the common readout. These definitions remain fixed across tasks, participants, and ROIs. Supplementary Methods~\suppref{app:readouts}--\suppref{app:model-details} and Tables~\suppref{tab:s2} and~\suppref{tab:checkpoints} specify the depths, checkpoint identities, and spatialization rules.
+
+Under the common full-field profile, we bicubically resize the complete image while preserving its aspect ratio, place it on an image-mean RGB canvas (224 pixels, or 288 for AdaptiveNN), and apply checkpoint normalization. We remove nonspatial tokens and bilinearly resample each spatial field to $14\times14$ without corner alignment. The identical image affine is applied to fixation coordinates. A checkpoint-native sensitivity analysis instead uses each released resize and crop, with the corresponding fixation affine and the same $14\times14$ output grid.
+
+\subsection{Behavioral and neural datasets}
+\label{sec:datasets}
+
+The primary behavioral comparison uses COCO-FreeView and COCO-Search18 \citep{chen2022characterizing,chen2021cocosearch18}. The complete COCO-Search18 benchmark comprises 6,202 image stimuli. The public training and validation fixation annotations analyzed here cover 4,317 unique natural images shared with COCO-FreeView, with ten observers in each of two distinct cohorts. We reserve the union of both official validation assignments as a shared 623-image held-out test set; seed 123 assigns the other 3,694 images to 2,966 training and 728 validation images. An image designated validation by either source remains held out across both tasks, including twenty images with differing source assignments. After removing the imposed initial center fixation and retaining correct search trials, the test data comprise 89,737 free-viewing fixations on 623 images, 7,892 target-present fixations on 332 image--target-category pairs (313 distinct images), and 15,524 target-absent fixations on 336 pairs (308 distinct images) across 18 categories. Complete post-initial scanpaths and target-present search are primary; the first nine fixations and target-absent search are sensitivities.
+
+For external eye-tracking replication, 2,000 CAT2000 images from 20 categories form five stratified 1,280/320/400 train/validation/test folds; its pooled fixation masks preclude observer-resolved references \citep{borji2015cat2000}. SALICON supplies mouse-contingent attention measurements for 15,000 images with a fixed 5,000-image holdout \citep{jiang2015salicon}, used for cross-dataset model rankings (Figures~\ref{fig:axis-landscape}c and~\suppref{fig:s1}) and depth-correspondence sensitivity (Figure~\suppref{fig:s2}). Both use released coordinates without the COCO initial-fixation exclusion.
+
+The neural axis uses all 9,841, 9,841, 9,082, and 8,779 response-bearing Natural Scenes Dataset images for Algonauts participants 1--4, respectively \citep{allen2022nsd}. Stimulus hashing with seed 123 produces outer train/test counts of 7,873/1,968, 7,873/1,968, 7,266/1,816, and 7,023/1,756; the corresponding inner validation sets contain 1,575, 1,575, 1,453, and 1,405 images. Each participant's splits are shared across representations, ROIs, and preprocessing profiles.
+
+We analyze fifteen ROIs: V1, V2, V3, hV4, early, lateral, midlateral, midparietal, parietal, midventral, ventral, face, place, body, and word. The primary analysis equally weights ROIs within four prespecified composites: early retinotopic (V1, V2, V3, hV4, early), dorsal/lateral/parietal (lateral, midlateral, midparietal, parietal), ventral semantic (midventral, ventral), and category-selective (face, place, body, word). The early, lateral, midlateral, midparietal, parietal, midventral, and ventral labels follow the NSD/Algonauts visual-stream parcellation \citep{gifford2023algonauts}. The individual ROIs support secondary anatomical localization analyses. Table~\suppref{tab:s1} and Supplementary section~\suppref{app:data} give the complete data units and aggregation scheme.
+
+\subsection{Linear fixation-prediction readout}
+\label{sec:behavioral-readout}
+
+For each frozen representation $F_I\in\mathbb{R}^{C\times14\times14}$, we standardize channels on training data and fit principal component analysis (PCA) to at most 131,072 local channel vectors sampled at 32 fixed normalized positions per image. This reduces channel dimensionality without combining positions; one COCO basis fit on free-viewing training images serves both tasks. The primary representation $\phi_I$ retains 128 components; ranks 32, 64, 256, and the full standardized channel field are evaluated as readout-capacity sensitivities.
+
+For each fixation group $g$, the spatial prior $q_g(y)$ describes where observers tend to look across images, including preferences such as central fixation. Accounting for these shared location preferences allows information gain to measure the additional prediction supplied by image-dependent model features. We combine this prior with an image-dependent local linear residual:
+\begin{equation}
+  p_\theta(y\mid I,g)
+  =
+  \operatorname{softmax}_{y}
+  \left[
+  \log q_g(y)
+  + \mathcal{B}_{\sigma}\!\left(w_g^\top\phi_I\right)(y)
+  \right],
+  \label{eq:fixation-readout}
+  \end{equation}
+Here $\mathcal{B}_{\sigma}$ bilinearly interpolates to $64\times64$ and optionally applies Gaussian smoothing. Free viewing uses one group, whereas search uses one group per target category and presence status; with no spatial intercept, $w_g=0$ recovers $q_g$ exactly.
+
+We fit the prior on training fixations and select its bandwidth from $\{1.5,3,6\}$ pixels and uniform mixture from $\{10^{-5},10^{-4}\}$ by validation likelihood, independently of model features. The resulting prior is shared across depths within each model, condition, and input profile. With that prior fixed, we fit rank-128 readouts on training fixations and select smoothing from $\{0,1.5,3\}$ pixels and $L_2$ penalty $\alpha\in\{10^{-3},10^{-2},10^{-1},1\}$ by validation likelihood for each condition, representation, and profile, including the nested prior-only candidate. PCA, prior, and readout are refit on training plus validation images before one outer-test evaluation.
+
+The primary behavioral score is information gain over the training-derived prior \citep{kummerer2015information},
+\begin{equation}
+  \mathrm{IG}
+  = \frac{1}{N}\sum_{i=1}^{N}
+  \log_2
+  \frac{p_\theta(y_i\mid I_i,g_i)}{q_{g_i}(y_i)},
+  \label{eq:information-gain}
+  \end{equation}
+in bits per fixation. Image-level IG uses fixation-count weighting, with equal-image weighting as a sensitivity; task comparisons weight fixations within category and the 18 categories equally.
+
+For human-scale context, a validation-calibrated leave-one-observer-out Gaussian estimator uses the other observers viewing each image to predict each eligible observer, with at least two observers required. We select its bandwidth and uniform mixture on the validation images. Because its magnitude depends on observer sampling and calibration, it serves as a finite-observer reference while raw IG remains the reporting scale. Controls comprise the exact prior-only model, image-label and spatial shuffles, and a fixed RGB/blur/edge/Gabor feature bank.
+
+\subsection{Linear visual-cortical encoding}
+\label{sec:neural-readout}
+
+For each representation--participant--ROI cell, we flatten the $C\times14\times14$ field, fit centered PCA and ridge regression to the inner training images, and jointly select the PCA rank from $\{32,64,128,256,512\}$ and the multi-target ridge coefficient from $\{10^{-3},10^{-2},\ldots,10^{6}\}$ using mean target-wise validation correlation. PCA and ridge are then refit on the complete outer training set and evaluated once on held-out images.
+
+For cortical target $v$, the primary neural score is $r_v=\operatorname{corr}(\widehat{Y}_{v,\mathrm{test}},Y_{v,\mathrm{test}})$. The primary target mask retains locations with finite, positive noise ceilings. Scores are averaged first across these targets within an ROI, then equally across ROIs within a composite, and finally equally across the four participants. Raw Pearson correlation defines the cortical axis throughout the primary cross-axis analysis. To express absolute prediction relative to response reliability, we also report the correlation-based normalized score
+\begin{equation}
+  E_v=100\frac{r_v^2}{NC_v},
+  \label{eq:normalized-neural}
+  \end{equation}
+as a percentage of estimated explainable response variance \citep{gifford2023algonauts}. The target noise ceiling is $NC_v=s_v^2/(s_v^2+1/3)$, using released NSD noise-ceiling signal-to-noise ratios $s_v$ under the three-repeat convention \citep{allen2022nsd}. We normalize each target before applying the same ROI and participant aggregation; model means also average the four depths equally. These percentages describe the sampled regions under this ceiling estimate. Median target correlation and the normalized score on the same target mask also supply neural-score sensitivities for the depth analysis.
+
+\subsection{Cross-axis and task-conditioned analyses}
+\label{sec:cross-axis}
+
+We join behavioral and neural tables by exact representation identity. Because the axes involve different participants and images, associations are evaluated across representations rather than within people or stimuli. The primary free-viewing axis combines full-scanpath COCO-FreeView IG from the common full-field rank-128 probe with raw cortical predictivity. The between-model analysis computes Spearman's $\rho$ across the fifteen models' four-depth means for each cortical composite.
+
+The primary depth analysis removes whole-model offsets while preserving depth order. For model $m$ and depth $a$, we form
+\begin{equation}
+  \widetilde B_{ma}=B_{ma}-\overline B_m,
+  \qquad
+  \widetilde N_{ma}^{(r)}=N_{ma}^{(r)}-\overline N_m^{(r)},
+  \label{eq:within-model-centering}
+  \end{equation}
+where $B_{ma}$ is fixation information gain and $N_{ma}^{(r)}$ is cortical predictivity for region or composite $r$. We compute Spearman correlations over all 60 centered pairs for each composite and ROI\@.
+
+Task analyses pair image--target-category units across regimes and weight the 18 categories equally. For every composite and ROI, we compute correlations across centered model depths $\rho_{\mathrm{free}}$ and $\rho_{\mathrm{search}}$ against the same NSD cortical-predictivity axis and define $\Delta\rho=\rho_{\mathrm{search}}-\rho_{\mathrm{free}}$. The primary full-scanpath, target-present analysis covers four composites and contrasts early retinotopic cortex with the mean of the other three. Fifteen-ROI localization, target-absent search, and the first-nine-fixation horizon are secondary analyses. For the task depth-profile display, we rank the 60 within-model-centered IG values separately in each regime and standardize the ranks to zero mean and unit standard deviation before averaging by depth. These dimensionless profiles summarize relative fixation predictivity on the rank coordinate used by the correlation analysis. We also summarize the raw-IG contrast between the terminal and earliest depths, $B_{m,\ell_4}-B_{m,\ell_1}$, within each task and its change between tasks. The neural axis remains fixed throughout; $\Delta\rho$ therefore characterizes alignment with the natural-scene cortical hierarchy, and the experiment contains no search-task fMRI contrast.
+
+\subsection{Statistical inference and robustness}
+\label{sec:inference}
+
+Behavioral intervals use 10,000 image bootstraps, with CAT2000 category stratification. For cross-axis intervals, we jointly resample behavioral images and the four neural participants 10,000 times while preserving representation and regional pairings. Task replicates resample paired image--target units within each category and share participant resamples across models, regions, and conditions (Supplementary section~\suppref{app:inference}).
+
+Dependence-aware tests use six prespecified groups reflecting shared backbones, architecture, and computational organization: (1) ResNet and ConvNeXt; (2) ViT, DeiT, DynamicViT, and ToMe; (3) DINOv2 and DINOv3; (4) OpenCLIP and SigLIP; (5) MambaVision, Hiera, Swin, and SwinV2; and (6) AdaptiveNN\@. DynamicViT and ToMe enter the ViT/DeiT group because they reuse the DeiT backbone; the groups serve only null construction and deletion diagnostics. Between-model tests use all 4,608 within-group model permutations, and depth tests use 100,000 independent within-model depth-label permutations. Task-change tests apply all $2^{15}=32{,}768$ paired model sign-flip assignments to differences between independently standardized free-viewing and search rank scores; 64 group-synchronized assignments supply a lineage sensitivity. Correlation and contrast tests are two-sided; the nonnegative omnibus interaction statistic uses its upper null tail.
+
+Within each prespecified analysis family, Benjamini--Hochberg correction is applied separately to the four composite and fifteen secondary ROI tests. Leave-one-model and leave-one-dependence-group analyses quantify influence. The prespecified robustness grid varies full-field versus checkpoint-native preprocessing, fixation versus image weighting, behavioral PCA rank, raw versus noise-normalized neural scores, target presence, scanpath horizon, and behavioral dataset. The joint bootstraps quantify image and neural-participant uncertainty for the fixed model panel; model- and dependence-group tests assess correspondence under their respective null constructions. Supplementary section~\suppref{app:inference} gives the six-group and shared-backbone five-group sensitivities.
+
+\FloatBarrier
+\setlength{\bibsep}{6pt plus 1pt minus .5pt}
+
+\begin{thebibliography}{44}
+
+\bibitem[Parkhurst et~al.(2002)Parkhurst, Law, and Niebur]{Parkhurst_etal02a} Derrick Parkhurst, Klinton Law, and Ernst Niebur. \newblock Modeling the role of salience in the allocation of overt visual attention. \newblock \emph{Vision Research}, 42\penalty0 (1):\penalty0 107--123, 2002. \newblock \doi{10.1016/S0042-6989(01)00250-4}.
+
+\bibitem[Itti et~al.(1998)Itti, Koch, and Niebur]{itti1998saliency} Laurent Itti, Christof Koch, and Ernst Niebur. \newblock A model of saliency-based visual attention for rapid scene analysis. \newblock \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, 20\penalty0 (11):\penalty0 1254--1259, 1998. \newblock \doi{10.1109/34.730558}.
+
+\bibitem[Murlidaran and Eckstein(2026)]{murlidaran2026scene} Shravan Murlidaran and Miguel~P. Eckstein. \newblock Eye movements during free viewing to maximize scene understanding. \newblock \emph{Nature Communications}, 17:\penalty0 940, 2026. \newblock \doi{10.1038/s41467-025-67673-w}.
+
+\bibitem[Yue et~al.(2026)Yue, Chi, Liu, Wang, Zhang, and Cao]{yue2026differential} Chenxiao Yue, Jiannan Chi, Jiahui Liu, Yixu Wang, Cong Zhang, and Ming Cao. \newblock Differential effects of free viewing and goal-directed search on visual attention: An eye-tracking study. \newblock \emph{PLOS ONE}, 21\penalty0 (9):\penalty0 e0357289, 2026. \newblock \doi{10.1371/journal.pone.0357289}.
+
+\bibitem[{\c{C}}ukur et~al.(2013){\c{C}}ukur, Nishimoto, Huth, and Gallant]{cukur2013attention} Tolga {\c{C}}ukur, Shinji Nishimoto, Alexander~G. Huth, and Jack~L. Gallant. \newblock Attention during natural vision warps semantic representation across the human brain. \newblock \emph{Nature Neuroscience}, 16:\penalty0 763--770, 2013. \newblock \doi{10.1038/nn.3381}.
+
+\bibitem[Dosovitskiy et~al.(2021)Dosovitskiy, Beyer, Kolesnikov, Weissenborn, Zhai, Unterthiner, Dehghani, Minderer, Heigold, Gelly, Uszkoreit, and Houlsby]{dosovitskiy2021vit} Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby. \newblock An image is worth $16\times16$ words: Transformers for image recognition at scale. \newblock In \emph{International Conference on Learning Representations}, 2021. \newblock URL \url{https://openreview.net/forum?id=YicbFdNTTy}.
+
+\bibitem[Oquab et~al.(2024)Oquab, Darcet, Moutakanni, Vo, Szafraniec, Khalidov, Fernandez, Haziza, Massa, El-Nouby, Assran, Ballas, Galuba, Howes, Huang, Li, Misra, Rabbat, Sharma, Synnaeve, Xu, J{\'e}gou, Mairal, Labatut, Joulin, and Bojanowski]{oquab2024dinov2} Maxime Oquab, Timoth{\'e}e Darcet, Th{\'e}o Moutakanni, Huy~V. Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, Francisco Massa, Alaaeldin El-Nouby, Mido Assran, Nicolas Ballas, Wojciech Galuba, Russell Howes, Po-Yao Huang, Shang-Wen Li, Ishan Misra, Michael Rabbat, Vasu Sharma, Gabriel Synnaeve, Hu~Xu, Herv{\'e} J{\'e}gou, Julien Mairal, Patrick Labatut, Armand Joulin, and Piotr Bojanowski. \newblock {DINOv2}: Learning robust visual features without supervision. \newblock \emph{Transactions on Machine Learning Research}, 2024.
+
+\bibitem[Sim{\'e}oni et~al.(2025)Sim{\'e}oni, Vo, Seitzer, Baldassarre, Oquab, Jose, Khalidov, Szafraniec, Yi, Ramamonjisoa, et~al.]{simeoni2025dinov3} Oriane Sim{\'e}oni, Huy~V. Vo, Maximilian Seitzer, Federico Baldassarre, Maxime Oquab, Cijo Jose, Vasil Khalidov, Marc Szafraniec, Seungeun Yi, Micha{\"e}l Ramamonjisoa, et~al. \newblock {DINOv3}. \newblock \emph{arXiv preprint arXiv:2508.10104}, 2025.
+
+\bibitem[Cherti et~al.(2023)Cherti, Beaumont, Wightman, Wortsman, Ilharco, Gordon, Schuhmann, Schmidt, and Jitsev]{cherti2023openclip} Mehdi Cherti, Romain Beaumont, Ross Wightman, Mitchell Wortsman, Gabriel Ilharco, Cade Gordon, Christoph Schuhmann, Ludwig Schmidt, and Jenia Jitsev. \newblock Reproducible scaling laws for contrastive language--image learning. \newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}, pages 2818--2829, 2023.
+
+\bibitem[Zhai et~al.(2023)Zhai, Mustafa, Kolesnikov, and Beyer]{zhai2023siglip} Xiaohua Zhai, Basil Mustafa, Alexander Kolesnikov, and Lucas Beyer. \newblock Sigmoid loss for language image pre-training. \newblock In \emph{Proceedings of the IEEE/CVF International Conference on Computer Vision}, pages 11975--11986, 2023.
+
+\bibitem[Huh et~al.(2024)Huh, Cheung, Wang, and Isola]{huh2024platonic} Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola. \newblock Position: The platonic representation hypothesis. \newblock In \emph{Proceedings of the 41st International Conference on Machine Learning}, volume 235 of \emph{Proceedings of Machine Learning Research}, pages 20617--20642. PMLR, 2024. \newblock URL \url{https://proceedings.mlr.press/v235/huh24a.html}.
+
+\bibitem[Chen and Bonner(2025)]{chen2025universal} Zirui Chen and Michael~F. Bonner. \newblock Universal dimensions of visual representation. \newblock \emph{Science Advances}, 11\penalty0 (27):\penalty0 eadw7697, 2025. \newblock \doi{10.1126/sciadv.adw7697}.
+
+\bibitem[Li(2025)]{li2025visuallanguage} Xiu Li. \newblock Visual language hypothesis. \newblock \emph{arXiv preprint arXiv:2512.23335}, 2025. \newblock \doi{10.48550/arXiv.2512.23335}.
+
+\bibitem[K{\"u}mmerer et~al.(2017)K{\"u}mmerer, Wallis, Gatys, and Bethge]{kummerer2017understanding} Matthias K{\"u}mmerer, Thomas S.~A. Wallis, Leon~A. Gatys, and Matthias Bethge. \newblock Understanding low- and high-level contributions to fixation prediction. \newblock In \emph{Proceedings of the IEEE International Conference on Computer Vision}, pages 4789--4798, 2017. \newblock \doi{10.1109/ICCV.2017.513}.
+
+\bibitem[Linardos et~al.(2021)Linardos, K{\"u}mmerer, Press, and Bethge]{linardos2021deepgaze} Akis Linardos, Matthias K{\"u}mmerer, Ori Press, and Matthias Bethge. \newblock {DeepGaze IIE}: Calibrated prediction in and out-of-domain for state-of-the-art saliency modeling. \newblock In \emph{Proceedings of the IEEE/CVF International Conference on Computer Vision}, pages 12919--12928, 2021.
+
+\bibitem[Yang et~al.(2024)Yang, Mondal, Ahn, Xue, Zelinsky, Hoai, and Samaras]{yang2024hat} Zhibo Yang, Sounak Mondal, Seoyoung Ahn, Ruoyu Xue, Gregory Zelinsky, Minh Hoai, and Dimitris Samaras. \newblock Unifying top-down and bottom-up scanpath prediction using transformers. \newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}, pages 1683--1693, 2024.
+
+\bibitem[Agrawal et~al.(2026)Agrawal, Bethge, and K{\"u}mmerer]{agrawal2026deepgaze35} Susmit Agrawal, Matthias Bethge, and Matthias K{\"u}mmerer. \newblock {DeepGaze3.5-VL}: Modeling scanpaths via autoregressive token prediction. \newblock \emph{arXiv preprint arXiv:2607.02083}, 2026.
+
+\bibitem[Murlidaran et~al.(2026)Murlidaran, Wen, Shehabi, and Eckstein]{murlidaran2026foveated} Shravan Murlidaran, Ziqi Wen, Sana Shehabi, and Miguel~P. Eckstein. \newblock Why we look where we look: Emergent human-like fixations of a foveated visual language model maximizing scene understanding. \newblock \emph{arXiv preprint arXiv:2605.17823}, 2026.
+
+\bibitem[Yamins et~al.(2014)Yamins, Hong, Cadieu, Solomon, Seibert, and DiCarlo]{yamins2014performance} Daniel L.~K. Yamins, Ha~Hong, Charles~F. Cadieu, Ethan~A. Solomon, Darren Seibert, and James~J. DiCarlo. \newblock Performance-optimized hierarchical models predict neural responses in higher visual cortex. \newblock \emph{Proceedings of the National Academy of Sciences}, 111\penalty0 (23):\penalty0 8619--8624, 2014. \newblock \doi{10.1073/pnas.1403112111}.
+
+\bibitem[Allen et~al.(2022)Allen, St-Yves, Wu, Breedlove, Prince, Dowdle, Nau, Caron, Pestilli, Charest, Hutchinson, Naselaris, and Kay]{allen2022nsd} Emily~J. Allen, Ghislain St-Yves, Yihan Wu, Jesse~L. Breedlove, Jacob~S. Prince, Logan~T. Dowdle, Matthias Nau, Brad Caron, Franco Pestilli, Ian Charest, J.~Benjamin Hutchinson, Thomas Naselaris, and Kendrick~N. Kay. \newblock A massive 7t {fMRI} dataset to bridge cognitive neuroscience and artificial intelligence. \newblock \emph{Nature Neuroscience}, 25:\penalty0 116--126, 2022. \newblock \doi{10.1038/s41593-021-00962-x}.
+
+\bibitem[Conwell et~al.(2024)Conwell, Prince, Kay, Alvarez, and Konkle]{conwell2024inductive} Colin Conwell, Jacob~S. Prince, Kendrick~N. Kay, George~A. Alvarez, and Talia Konkle. \newblock A large-scale examination of inductive biases shaping high-level visual representation in brains and machines. \newblock \emph{Nature Communications}, 15:\penalty0 9383, 2024. \newblock \doi{10.1038/s41467-024-53147-y}.
+
+\bibitem[O'Connell and Chun(2018)]{oconnell2018eyemovements} Thomas~P. O'Connell and Marvin~M. Chun. \newblock Predicting eye movement patterns from {fMRI} responses to natural scenes. \newblock \emph{Nature Communications}, 9:\penalty0 5159, 2018. \newblock \doi{10.1038/s41467-018-07471-9}.
+
+\bibitem[Hunter et~al.(2025)Hunter, Kiat, Luck, and Oakes]{hunter2025infant} Brianna~K. Hunter, John~E. Kiat, Steven~J. Luck, and Lisa~M. Oakes. \newblock Relating infant fixations to adult cortical activation patterns using the natural scenes dataset. \newblock \emph{Developmental Science}, 28\penalty0 (6):\penalty0 e70076, 2025. \newblock \doi{10.1111/desc.70076}.
+
+\bibitem[Singer et~al.(2025)Singer, Karapetian, Hebart, and Cichy]{singer2025scene} Johannes J.~D. Singer, Agnessa Karapetian, Martin~N. Hebart, and Radoslaw~M. Cichy. \newblock Identifying and characterizing scene representations relevant for categorization behavior. \newblock \emph{Imaging Neuroscience}, 3, 2025. \newblock \doi{10.1162/imag_a_00449}.
+
+\bibitem[Thorat et~al.(2026)Thorat, Doerig, Kroner, Amme, and Kietzmann]{thorat2026glimpse} Sushrut Thorat, Adrien Doerig, Alexander Kroner, Carmen Amme, and Tim~C. Kietzmann. \newblock Predicting upcoming visual features during eye movements yields scene representations aligned with human visual cortex. \newblock \emph{Science Advances}, 12\penalty0 (43):\penalty0 eaee1955, 2026. \newblock \doi{10.1126/sciadv.aee1955}.
+
+\bibitem[Maeder et~al.(1996)Maeder, Diederich, and Niebur]{Maeder_etal96} Anthony~J. Maeder, Joachim Diederich, and Ernst Niebur. \newblock Limiting human perception for image sequences. \newblock In Bernice~E. Rogowitz and Jan~P. Allebach, editors, \emph{Human Vision and Electronic Imaging}, volume 2657 of \emph{Proceedings of SPIE}, pages 330--337, 1996.
+
+\bibitem[Rao et~al.(2021)Rao, Zhao, Liu, Lu, Zhou, and Hsieh]{rao2021dynamicvit} Yongming Rao, Wenliang Zhao, Benlin Liu, Jiwen Lu, Jie Zhou, and Cho-Jui Hsieh. \newblock {DynamicViT}: Efficient vision transformers with dynamic token sparsification. \newblock In \emph{Advances in Neural Information Processing Systems}, volume~34, pages 13937--13949, 2021.
+
+\bibitem[Bolya et~al.(2023)Bolya, Fu, Dai, Zhang, Feichtenhofer, and Hoffman]{bolya2023tome} Daniel Bolya, Cheng-Yang Fu, Xiaoliang Dai, Peizhao Zhang, Christoph Feichtenhofer, and Judy Hoffman. \newblock Token merging: Your {ViT} but faster. \newblock In \emph{International Conference on Learning Representations}, 2023. \newblock URL \url{https://openreview.net/forum?id=JroZRaRw7Eu}.
+
+\bibitem[Wang et~al.(2025)Wang, Yue, Yue, Wang, Jiang, Han, Ni, Pu, Shi, Lu, Yang, Zhao, Xia, Song, and Huang]{wang2025adaptivenn} Yulin Wang, Yang Yue, Yang Yue, Huanqian Wang, Haojun Jiang, Yizeng Han, Zanlin Ni, Yifan Pu, Minglei Shi, Rui Lu, Qisen Yang, Andrew Zhao, Zhuofan Xia, Shiji Song, and Gao Huang. \newblock Emulating human-like adaptive vision for efficient and flexible machine visual perception. \newblock \emph{Nature Machine Intelligence}, 7:\penalty0 1804--1822, 2025. \newblock \doi{10.1038/s42256-025-01130-7}.
+
+\bibitem[Chen et~al.(2022)Chen, Yang, Chakraborty, Mondal, Ahn, Samaras, Hoai, and Zelinsky]{chen2022characterizing} Yupei Chen, Zhibo Yang, Souradeep Chakraborty, Sounak Mondal, Seoyoung Ahn, Dimitris Samaras, Minh Hoai, and Gregory Zelinsky. \newblock Characterizing target-absent human attention. \newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops}, pages 5031--5040, 2022.
+
+\bibitem[Chen et~al.(2021)Chen, Yang, Ahn, Samaras, Hoai, and Zelinsky]{chen2021cocosearch18} Yupei Chen, Zhibo Yang, Seoyoung Ahn, Dimitris Samaras, Minh Hoai, and Gregory~J. Zelinsky. \newblock {COCO-Search18} fixation dataset for predicting goal-directed attention control. \newblock \emph{Scientific Reports}, 11:\penalty0 8776, 2021. \newblock \doi{10.1038/s41598-021-87715-9}.
+
+\bibitem[Koepke et~al.(2026)Koepke, Zverev, Ginosar, and Efros]{koepke2026platoscave} A.~Sophia Koepke, Daniil Zverev, Shiry Ginosar, and Alexei~A. Efros. \newblock Back into plato's cave: Examining cross-modal representational convergence at scale. \newblock \emph{arXiv preprint arXiv:2604.18572}, 2026.
+
+\bibitem[H{\"o}fling et~al.(2026)H{\"o}fling, Tangemann, Piefke, Keller, Bethge, and Franke]{hoefling2026onlybrains} Larissa H{\"o}fling, Matthias Tangemann, Lotta Piefke, Susanne Keller, Matthias Bethge, and Katrin Franke. \newblock Only brains align with brains: Cross-region alignment patterns expose limits of normative models. \newblock In \emph{International Conference on Learning Representations}, 2026. \newblock URL \url{https://proceedings.iclr.cc/paper_files/paper/2026/hash/b7868dedad7192f83c9efb042da43317-Abstract-Conference.html}.
+
+\bibitem[Moore and Armstrong(2003)]{moore2003gating} Tirin Moore and Katherine~M. Armstrong. \newblock Selective gating of visual signals by microstimulation of frontal cortex. \newblock \emph{Nature}, 421:\penalty0 370--373, 2003. \newblock \doi{10.1038/nature01341}.
+
+\bibitem[He et~al.(2016)He, Zhang, Ren, and Sun]{he2016resnet} Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. \newblock Deep residual learning for image recognition. \newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition}, pages 770--778, 2016.
+
+\bibitem[Liu et~al.(2022{\natexlab{a}})Liu, Mao, Wu, Feichtenhofer, Darrell, and Xie]{liu2022convnext} Zhuang Liu, Hanzi Mao, Chao-Yuan Wu, Christoph Feichtenhofer, Trevor Darrell, and Saining Xie. \newblock A convnet for the 2020s. \newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}, pages 11976--11986, 2022{\natexlab{a}}.
+
+\bibitem[Touvron et~al.(2021)Touvron, Cord, Douze, Massa, Sablayrolles, and J{\'e}gou]{touvron2021deit} Hugo Touvron, Matthieu Cord, Matthijs Douze, Francisco Massa, Alexandre Sablayrolles, and Herv{\'e} J{\'e}gou. \newblock Training data-efficient image transformers and distillation through attention. \newblock In \emph{Proceedings of the 38th International Conference on Machine Learning}, volume 139 of \emph{Proceedings of Machine Learning Research}, pages 10347--10357. PMLR, 2021.
+
+\bibitem[Hatamizadeh and Kautz(2025)]{hatamizadeh2025mambavision} Ali Hatamizadeh and Jan Kautz. \newblock {MambaVision}: A hybrid mamba--transformer vision backbone. \newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}, pages 25261--25270, 2025.
+
+\bibitem[Ryali et~al.(2023)Ryali, Hu, Bolya, Wei, Fan, Huang, Aggarwal, Chowdhury, Poursaeed, Hoffman, Malik, Li, and Feichtenhofer]{ryali2023hiera} Chaitanya Ryali, Yuan-Ting Hu, Daniel Bolya, Chen Wei, Haoqi Fan, Po-Yao Huang, Vaibhav Aggarwal, Arkabandhu Chowdhury, Omid Poursaeed, Judy Hoffman, Jitendra Malik, Yanghao Li, and Christoph Feichtenhofer. \newblock Hiera: A hierarchical vision transformer without the bells-and-whistles. \newblock In \emph{Proceedings of the 40th International Conference on Machine Learning}, volume 202 of \emph{Proceedings of Machine Learning Research}, pages 29441--29454. PMLR, 2023.
+
+\bibitem[Liu et~al.(2021)Liu, Lin, Cao, Hu, Wei, Zhang, Lin, and Guo]{liu2021swin} Ze~Liu, Yutong Lin, Yue Cao, Han Hu, Yixuan Wei, Zheng Zhang, Stephen Lin, and Baining Guo. \newblock Swin transformer: Hierarchical vision transformer using shifted windows. \newblock In \emph{Proceedings of the IEEE/CVF International Conference on Computer Vision}, pages 10012--10022, 2021.
+
+\bibitem[Liu et~al.(2022{\natexlab{b}})Liu, Hu, Lin, Yao, Xie, Wei, Ning, Cao, Zhang, Dong, Wei, and Guo]{liu2022swinv2} Ze~Liu, Han Hu, Yutong Lin, Zhuliang Yao, Zhenda Xie, Yixuan Wei, Jia Ning, Yue Cao, Zheng Zhang, Li~Dong, Furu Wei, and Baining Guo. \newblock Swin transformer {V2}: Scaling up capacity and resolution. \newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}, pages 12009--12019, 2022{\natexlab{b}}.
+
+\bibitem[Borji and Itti(2015)]{borji2015cat2000} Ali Borji and Laurent Itti. \newblock {CAT2000}: A large scale fixation dataset for boosting saliency research. \newblock \emph{arXiv preprint arXiv:1505.03581}, 2015.
+
+\bibitem[Jiang et~al.(2015)Jiang, Huang, Duan, and Zhao]{jiang2015salicon} Ming Jiang, Shengsheng Huang, Juanyong Duan, and Qi~Zhao. \newblock {SALICON}: Saliency in context. \newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition}, pages 1072--1080, 2015.
+
+\bibitem[Gifford et~al.(2023)Gifford, Lahner, Saba-Sadiya, Vilas, Lascelles, Oliva, Kay, Roig, and Cichy]{gifford2023algonauts} Alessandro~T. Gifford, Benjamin Lahner, Sari Saba-Sadiya, Martina~G. Vilas, Alex Lascelles, Aude Oliva, Kendrick Kay, Gemma Roig, and Radoslaw~M. Cichy. \newblock The {Algonauts Project 2023 Challenge}: How the human brain makes sense of natural scenes. \newblock \emph{arXiv preprint arXiv:2301.03198}, 2023. \newblock \doi{10.48550/arXiv.2301.03198}.
+
+\bibitem[K{\"u}mmerer et~al.(2015)K{\"u}mmerer, Wallis, and Bethge]{kummerer2015information} Matthias K{\"u}mmerer, Thomas S.~A. Wallis, and Matthias Bethge. \newblock Information-theoretic model comparison unifies saliency metrics. \newblock \emph{Proceedings of the National Academy of Sciences}, 112\penalty0 (52):\penalty0 16054--16059, 2015. \newblock \doi{10.1073/pnas.1510393112}.
+
+\end{thebibliography}
+
+\clearpage
+\setlength{\bibsep}{\suppbibsep}
+\setcounter{page}{1}
+\setcounter{section}{0}
+\setcounter{subsection}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+\setcounter{footnote}{0}
+\setcounter{secnumdepth}{2}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{S\arabic{section}.\arabic{subsection}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\theHsection}{supp.\arabic{section}}
+\renewcommand{\theHsubsection}{supp.\arabic{section}.\arabic{subsection}}
+\renewcommand{\theHfigure}{supp.\arabic{figure}}
+\renewcommand{\theHtable}{supp.\arabic{table}}
+\renewcommand{\theHequation}{supp.\arabic{equation}}
+\newcommand{\mainfigref}[2]{main Figure~#2}
+
+\twocolumn[
+\begin{center}
+{\bfseries\Large Supplementary Information\par}
+\vspace{10pt}
+{\bfseries\large\papertitle\par}
+\vspace{10pt}
+{\authorblock\par}
+\vspace{7pt}
+{\small\affiliationblock\par}
+\end{center}
+\vspace{8pt}
+]
+\section{Readout validity and comparison scope}
+\label{app:specification}
+
+\subsection{Matched evaluation and aggregation}
+\label{app:data}
+
+The analyzed public annotations cover 4,317 unique COCO images. Shared image splits keep the free-viewing and search comparison on held-out stimuli. Task estimates weight fixations within each target category and then weight the eighteen categories equally. An image paired with different targets contributes a separate comparison for each target; Table~\ref{tab:s1} distinguishes these pairs from unique images. Neural composites equally weight ROIs and the four participants, so regional size and participant coverage do not determine the comparison. After initial-fixation exclusion and correct-search filtering, the COCO test data comprise 89,737 free-viewing fixations, 7,892 target-present fixations, and 15,524 target-absent fixations.
+
+Seed 123 splits the 3,694 non-test COCO images into 2,966 training and 728 validation images. CAT2000 uses five category-stratified 1,280/320/400 train/validation/test folds across 2,000 images from 20 categories; its pooled fixation masks preclude observer-resolved references. SALICON uses 15,000 images with a fixed 5,000-image holdout. Both use released coordinates without the COCO initial-fixation exclusion. Neural splits use stimulus hashing with seed 123 separately for each participant.
+
+\begin{table*}[t]
+\centering
+  \caption{Evaluation scope and cortical composites.}
+\label{tab:s1}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}@{}}
+  \toprule
+  Behavioral data & Train / validation / test images & Evaluation scope \\
+  \midrule
+  COCO-FreeView & 2,966 / 728 / 623 & 623 images; 89,737 fixations \\
+  \addlinespace
+  COCO-Search18 & Shared COCO image split & Present: 332 pairs / 313 images. Absent: 336 pairs / 308 images. \\
+  \addlinespace
+  CAT2000 & 1,280 / 320 / 400 per fold & 2,000 images across five folds \\
+  \addlinespace
+  SALICON & 8,044 / 1,956 / 5,000 & 5,000 mouse-contingent maps \\
+  \bottomrule
+  \end{tabular}
+\par\vspace{10pt}
+\begin{tabular}{@{}lrrrr@{}}
+  \toprule
+  NSD participant & Response-bearing images & Outer train & Inner validation & Outer test \\
+  \midrule
+  P1 & 9,841 & 7,873 & 1,575 & 1,968 \\
+  P2 & 9,841 & 7,873 & 1,575 & 1,968 \\
+  P3 & 9,082 & 7,266 & 1,453 & 1,816 \\
+  P4 & 8,779 & 7,023 & 1,405 & 1,756 \\
+  \bottomrule
+  \end{tabular}
+\par\vspace{10pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.64\linewidth}@{}}
+  \toprule
+  Cortical composite & Equally weighted constituent ROIs \\
+  \midrule
+  Early retinotopic & V1, V2, V3, hV4, early \\
+  Dorsal/lateral/parietal & lateral, midlateral, midparietal, parietal \\
+  Ventral semantic & midventral, ventral \\
+  Category-selective & face, place, body, word \\
+  \bottomrule
+  \end{tabular}
+
+\par\vspace{5pt}\begin{minipage}{\linewidth}\footnotesize COCO counts exclude the initial fixation and retain correct search trials. Neural inner validation is a subset of outer training.\end{minipage}
+\end{table*}
+
+\subsection{Established prediction methods adapted to representation comparison}
+\label{app:readouts}
+
+The behavioral assay follows probabilistic fixation evaluation: held-out information gain (IG) measures improvement over an image-independent spatial prior \citep{supp-kummerer2015information}. Our adaptation constrains image-dependent prediction to a local linear readout shared across positions, exposing fixation information accessible at each representation depth. Search changes the category-conditioned readout and prior while keeping the visual representation fixed. Common spatial geometry and a primary 128-component channel basis make the comparison consistent across systems; native preprocessing and alternative ranks test its dependence on those choices. Table~\ref{tab:s2} specifies the four ordered depths for every system.
+
+Behavioral PCA uses at most 131,072 local channel vectors sampled at 32 fixed normalized positions per image. Readout-capacity sensitivities use 32, 64, or 256 components, or the full standardized channel field. Prior bandwidth is selected from $\{1.5,3,6\}$ pixels and uniform mixture from $\{10^{-5},10^{-4}\}$. Readout smoothing uses $\{0,1.5,3\}$ pixels and the $L_2$ penalty uses $\alpha\in\{10^{-3},10^{-2},10^{-1},1\}$. Prior and readout tuning uses validation likelihood under the main-text fitting protocol.
+
+The finite-observer reference predicts each eligible observer from the other observers viewing that image, requiring at least two observers. Its Gaussian bandwidth and uniform mixture are selected on validation images; its magnitude depends on observer sampling and calibration.
+
+The neural assay uses linear encoding of held-out cortical responses, following the established representation-to-brain approach \citep{supp-yamins2014performance,supp-gifford2023algonauts}. Training-fitted PCA and validation-selected ridge regression permit spatial integration across the feature field. Pearson correlation is the primary regional score; the noise-ceiling-normalized squared-correlation score follows the Algonauts evaluation criterion \citep{supp-gifford2023algonauts}. The two readouts thus test local fixation prediction and distributed cortical prediction. Figure~\ref{fig:s2} tests whether their shared depth organization survives changes in capacity, preprocessing and scoring. Neural PCA ranks $\{32,64,128,256,512\}$ and multi-target ridge coefficients $\{10^{-3},10^{-2},\ldots,10^{6}\}$ are jointly selected by mean target-wise validation correlation.
+
+\begin{table*}[t]
+\centering
+  \caption{Systems, representation depths, and spatial sampling.}
+\label{tab:s2}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.16\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.14\linewidth}r@{}}
+  \toprule
+  System & Checkpoint / training identity & Ordered depths $\ell_1$--$\ell_4$ & Grid side $\ell_1$--$\ell_4$ & C / N \\
+  \midrule
+  ResNet-50 & ImageNet-1k, A1 recipe & Residual stages 1--4 & 56, 28, 14, 7 & 224 / 224 \\
+  \addlinespace[4pt]
+  ConvNeXt-T & ImageNet-12k; ImageNet-1k fine-tuning & Stages 0--3 & 56, 28, 14, 7 & 224 / 224 \\
+  \addlinespace[4pt]
+  ViT-B/16 & AugReg; ImageNet-21k/1k & Blocks 2, 5, 8, 11 & 14, 14, 14, 14 & 224 / 224 \\
+  \addlinespace[4pt]
+  DeiT-S & DeiT ImageNet-1k & Blocks 2, 5, 8, 11 & 14, 14, 14, 14 & 224 / 224 \\
+  \addlinespace[4pt]
+  DINOv2-S/14 & Self-supervised LVD-142M & Blocks 2, 5, 8, 11 & 16, 16, 16, 16 & 224 / 518 \\
+  \addlinespace[4pt]
+  DINOv3-S/16 & Self-supervised LVD-1689M & Blocks 2, 5, 8, 11 & 14, 14, 14, 14 & 224 / 224 \\
+  \addlinespace[4pt]
+  OpenCLIP & LAION initialization; ImageNet-12k/1k fine-tuning & Blocks 2, 5, 8, 11 & 14, 14, 14, 14 & 224 / 224 \\
+  \addlinespace[4pt]
+  SigLIP & SigLIP vision--language checkpoint & Encoder layers 2, 5, 8, 11 & 14, 14, 14, 14 & 224 / 224 \\
+  \addlinespace[4pt]
+  MambaVision-T & ImageNet-1k & Levels 0--3 & 56, 28, 14, 7 & 224 / 224 \\
+  \addlinespace[4pt]
+  Hiera-T & MAE on ImageNet-1k; supervised fine-tuning & Blocks 0, 2, 9, 11 & 56, 28, 14, 7 & 224 / 224 \\
+  \addlinespace[4pt]
+  Swin-T & ImageNet-1k & Stages 0--3 & 56, 28, 14, 7 & 224 / 224 \\
+  \addlinespace[4pt]
+  SwinV2-T & ImageNet-1k & Stages 0--3 & 56, 28, 14, 7 & 224 / 256 \\
+  \addlinespace[4pt]
+  DynamicViT & DeiT-S; learned pruning, keep ratio 0.7 & Blocks 2, 5, 8, 11 & 14, 14, 14, 14\textsuperscript{*} & 224 / 224 \\
+  \addlinespace[4pt]
+  ToMe & DeiT-S; token merging, reduction rate 13 & Blocks 2, 5, 8, 11 & 14, 14, 14, 14\textsuperscript{*} & 224 / 224 \\
+  \addlinespace[4pt]
+  AdaptiveNN & DeiT-S; four-glimpse policy & States after 0, 1, 2, 4 updates & 7, 7, 7, 7 & 288 / 288 \\
+  \addlinespace[4pt]
+  \bottomrule
+  \end{tabular}
+
+\par\vspace{5pt}\begin{minipage}{\linewidth}\footnotesize C / N: input-canvas width in pixels under common / checkpoint-native preprocessing. Grid side gives the number of spatial samples along each dimension under the common input profile, before resampling to $14\times14$; all listed grids are square. \textsuperscript{*}DynamicViT and ToMe map retained or merged tokens back to the original patch lattice. AdaptiveNN maintains a $7\times7$ state from its 112-pixel glance representation. Indices are zero-based; $\ell_1$--$\ell_4$ follow computation order.\end{minipage}
+\end{table*}
+
+\subsection{Model-specific extraction and spatial mapping}
+\label{app:model-details}
+
+Table~\ref{tab:checkpoints} identifies the frozen checkpoints and the exact extraction sites. The two input profiles use the same sites and spatial mapping. ResNet and ConvNeXt expose the outputs of their four spatial stages. Swin and SwinV2 expose the four hierarchical stage outputs, transposed from height--width--channel to channel--height--width layout. MambaVision exposes each hierarchical map before its stage downsampling. Hiera uses the official intermediate-output operation to reroll its unrolled tokens onto the four stage grids after blocks 0, 2, 9, and 11.
+
+For ViT, DeiT, DINOv2, and the ImageNet-fine-tuned OpenCLIP checkpoint, features are extracted after transformer blocks 2, 5, 8, and 11, before the final model normalization, with the class token removed. DINOv3 uses the corresponding direct post-block outputs and removes its class token and four register tokens. SigLIP uses the outputs of encoder layers 2, 5, 8, and 11, which already contain only spatial patch tokens. Patch sequences are rasterized in their original image-grid order. The static DeiT control uses the same ToMe implementation with the merging rate set to zero.
+
+DynamicViT retains the original patch index of every surviving token. Its features are scattered back to the original $14\times14$ lattice, dropped positions receive zero feature values, and an additional retention-mask channel identifies the surviving positions. ToMe traces the original members of each merged token and broadcasts its embedding to every contributing patch location. Thus pruning and merging preserve their distinct spatial support rules before the common readout. AdaptiveNN uses its patch-only state before the first glimpse and after one, two, and four actual glimpse updates; the four-glimpse trajectory is deterministic and does not introduce synthetic stopping states. Its common canvas is $288\times288$, compared with $224\times224$ for the other models. All spatial fields are bilinearly resampled to $14\times14$ with corner alignment disabled after these model-specific operations.
+
+Native input geometry follows each checkpoint: DINOv2 uses its $518\times518$ input; SwinV2 uses $256\times256$; AdaptiveNN resizes the short side to 311 and center-crops to 288; the remaining native canvases are $224\times224$. The crop fractions are 0.95 for ResNet, ConvNeXt, and OpenCLIP; 0.90 for ViT, Hiera, Swin, and SwinV2; and 0.875 for the static and adaptive-token DeiT variants. MambaVision uses crop fraction 1.0. DINOv3 and SigLIP use their released direct-resize processors, with bilinear and bicubic interpolation, respectively. The native sensitivity uses the corresponding coordinate transform for fixations, while the primary full-field profile retains the complete field of view.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\def\UrlBreaks{\do\/\do\-\do\_\do\.}
+  \caption{Checkpoint identities and extraction sites. Sites are listed in depth order $\ell_1$--$\ell_4$; block indices are zero-based.}\label{tab:checkpoints}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.41\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}@{}}
+  \toprule Model & Checkpoint & Extraction sites \\ \midrule
+  ResNet-50 & \nolinkurl{resnet50.a1_in1k} & \nolinkurl{layer1, layer2, layer3, layer4} \\
+  ConvNeXt-T & \nolinkurl{convnext_tiny.in12k_ft_in1k} & \nolinkurl{stages.0, stages.1, stages.2, stages.3} \\
+  ViT-B/16 & \nolinkurl{vit_base_patch16_224.augreg2_in21k_ft_in1k} & \nolinkurl{blocks.2, blocks.5, blocks.8, blocks.11} \\
+  DeiT-S & \nolinkurl{deit_small_patch16_224-cd65a155.pth} & \nolinkurl{blocks.2, blocks.5, blocks.8, blocks.11} \\
+  DINOv2-S/14 & \nolinkurl{vit_small_patch14_dinov2.lvd142m} & \nolinkurl{blocks.2, blocks.5, blocks.8, blocks.11} \\
+  DINOv3-S/16 & \nolinkurl{facebook/dinov3-vits16-pretrain-lvd1689m} & \nolinkurl{blocks.2, blocks.5, blocks.8, blocks.11} \\
+  OpenCLIP & \nolinkurl{vit_base_patch16_clip_224.laion2b_ft_in12k_in1k} & \nolinkurl{blocks.2, blocks.5, blocks.8, blocks.11} \\
+  SigLIP & \nolinkurl{google/siglip-base-patch16-224} & \nolinkurl{encoder.layers.2, encoder.layers.5, encoder.layers.8, encoder.layers.11} \\
+  MambaVision-T & \nolinkurl{nvidia/MambaVision-T-1K} & \nolinkurl{levels.0, levels.1, levels.2, levels.3} \\
+  Hiera-T & \nolinkurl{hiera_tiny_224.mae_in1k_ft_in1k} & \nolinkurl{blocks.0, blocks.2, blocks.9, blocks.11} \\
+  Swin-T & \nolinkurl{swin_tiny_patch4_window7_224.ms_in1k} & \nolinkurl{layers.0, layers.1, layers.2, layers.3} \\
+  SwinV2-T & \nolinkurl{swinv2_tiny_window8_256.ms_in1k} & \nolinkurl{layers.0, layers.1, layers.2, layers.3} \\
+  DynamicViT & \nolinkurl{dynamicvit_deit_small_ratio0.7.pth} & \nolinkurl{blocks.2, blocks.5, blocks.8, blocks.11} \\
+  ToMe & \nolinkurl{tome_deit_small_r13.pth} & \nolinkurl{blocks.2, blocks.5, blocks.8, blocks.11} \\
+  AdaptiveNN & \nolinkurl{adaptivenn_deit_small_checkpoint} & \nolinkurl{state_after_0, state_after_1, state_after_2, state_after_4} \\
+  \bottomrule
+  \end{tabular}
+\end{table*}
+
+\subsection{Readout optimization and observer reference}
+\label{app:optimization}
+
+The behavioral optimizer minimizes mean negative log likelihood in natural-log units plus $\alpha\sum_j w_j^2$. We use double-precision L-BFGS, initialize the weights to zero, and allow 75 iterations with gradient and objective-change tolerances of $10^{-7}$, a history of 20 updates, and a strong-Wolfe line search. Image batches of 64 accumulate the full objective; they do not define stochastic updates. The prior-only candidate is retained alongside fitted candidates during validation selection.
+
+The finite-observer reference is a discrete Gaussian kernel-density estimator on the evaluation grid. For each held-out observer, the other observers provide the same-image fixation sample. Gaussian filtering uses constant boundaries, and the uniform component spans the complete grid. Validation searches 21 log-spaced bandwidths between 0.25 and 16 grid pixels, followed by refinement with log-bandwidth tolerance $10^{-4}$ and at most 48 iterations. The uniform mixture is optimized over $[0,0.25]$ with tolerance $10^{-8}$ and at most 96 iterations. Images with fewer than two observers are excluded from this reference. Fixation weighting is used within a condition, and search additionally weights target categories equally.
+
+\subsection{Neural targets and regional construction}
+\label{app:neural-targets}
+
+The neural targets are the released NSD/Algonauts image-level response vectors in each participant's cortical challenge space. The released responses are standardized within scan session and averaged across repeated presentations of each image \citep{supp-gifford2023algonauts}. Left- and right-hemisphere vertices belonging to an ROI are concatenated and remain separate regression targets; responses are not averaged across vertices before encoding. V1, V2, V3, and hV4 follow the released population-receptive-field visual-area masks. The seven visual-stream labels use the released stream parcellation. Category ROIs pool the available localizer labels within each family: face includes OFA, FFA-1, FFA-2, mTL-faces, and aTL-faces; place includes OPA, PPA, and RSC; body includes EBA, FBA-1, FBA-2, and mTL-bodies; and word includes OWFA, VWFA-1, VWFA-2, mfs-words, and mTL-words. All fifteen ROI definitions are available for each of the four participants. The visual-area and visual-stream parcellations overlap: hV4 shares substantial cortical territory with midventral cortex, and the early stream overlaps V1--V3. Table~\ref{tab:roi-overlap} quantifies their anatomical overlap and the task contrast under alternative composite definitions.
+
+Both the primary raw-correlation analysis and the normalized sensitivity retain only targets with finite, positive noise ceilings. The primary score averages target-wise held-out Pearson correlations. The normalized score averages each target's squared correlation divided by its noise ceiling, multiplied by 100 for percentage reporting. The ceiling uses released NSD signal-to-noise ratios under the three-repeat convention. These are correlation-based estimates of explainable response variance; normalization is applied before averaging. Averaging then proceeds equally across ROIs within a composite and equally across participants. The cortical surface displays use the same saved prediction scores and released surface geometry; they introduce no new fitting or spatial significance threshold.
+
+\subsection{Uncertainty and dependence}
+\label{app:inference}
+
+Joint 95\% intervals resample behavioral images and neural participants. Task resampling preserves free/search pairs within target category, using the same neural draw for both tasks. Repeated images across categories are not jointly clustered. These intervals describe sampling uncertainty for the fixed model panel. Main-text permutation and sign-flip tests retain their specified model dependencies. Benjamini--Hochberg correction is applied separately within each condition and null construction to the four composites, fifteen ROIs or three planned contrasts. Tables retain both model-wise and dependence-group task tests. Participant-specific correlations describe each individual neural profile; the primary correlations use participant-averaged neural scores.
+
+The six prespecified dependence groups are: (1) ResNet and ConvNeXt; (2) ViT, DeiT, DynamicViT, and ToMe; (3) DINOv2 and DINOv3; (4) OpenCLIP and SigLIP; (5) MambaVision, Hiera, Swin, and SwinV2; and (6) AdaptiveNN\@. AdaptiveNN forms the sequential-computation group despite its DeiT-S ancestry. Combining it with the ViT/DeiT group provides an additional five-group sensitivity: the estimated changes are unchanged, and the four composite tests yield $p=q=0.0625$; the omnibus and early-minus-higher contrast also yield $p=0.0625$. With 32 assignments, $2/32=0.0625$ is the smallest attainable two-sided sign-flip probability.
+
+The prespecified robustness grid varies full-field versus checkpoint-native preprocessing, fixation versus image weighting, behavioral PCA rank, raw versus noise-normalized neural scores, target presence, scanpath horizon, and behavioral dataset.
+
+\section{Behavioral validity and generalization}
+\label{app:behavior}
+
+Image-label and spatial shuffling yield approximately zero free-viewing IG, whereas the fixed low-level bank yields 0.145 bits per fixation (95\% CI [0.127, 0.163]) on the 623-image free-viewing test set. The nested prior-only model gives exactly zero IG by definition. These controls support image-dependent prediction; the calibrated other-observer predictor provides finite-observer context. Table~\ref{tab:controls} reports the saved estimates and intervals explicitly.
+
+\begin{table*}[t]
+\centering\small
+  \caption{Primary free-viewing assay controls. All controls use 623 held-out images and 89,737 post-initial fixations. Intervals are the saved 95\% image-bootstrap intervals. Numerical values at the $10^{-16}$ scale represent zero to floating-point precision.}
+\label{tab:controls}
+\begin{tabular}{@{}lcc@{}}\toprule
+  Control & IG (bits/fixation) & 95\% CI\\\midrule
+  Prior only & 0 & Exact by definition\\
+  Fixed low-level bank & 0.145 & [0.127, 0.163] \\
+  Image-label shuffle & $-1.17\times10^{-16}$ & $[-1.72,-0.63]\times10^{-16}$ \\
+  Spatial shuffle & $-1.17\times10^{-16}$ & $[-1.72,-0.63]\times10^{-16}$ \\
+  \bottomrule\end{tabular}
+\end{table*}
+
+The individual ranks in Figure~\ref{fig:s1} show broad agreement across eye-tracking datasets and mouse-contingent SALICON, with model-specific variation under native preprocessing. Table~\ref{tab:s3} supplies complete primary model means. DINOv2 ranks first in 95.24\% of paired image-bootstrap samples. The validation-calibrated finite-observer reference is 0.7608 bits per fixation (95\% CI [0.7250, 0.7968]). Parameter count's Spearman correlation with the COCO model ranking is $\rho=-0.182$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/figure_S1_behavioral_generalization.pdf}
+  \caption{Model ordering generalizes across behavioral datasets and preprocessing profiles. (a) Each column ranks fifteen models by fixation prediction averaged over four depths; rank 1 indicates the highest score. COCO-FreeView and CAT2000 contain eye-tracking measurements, and SALICON contains mouse-contingent attention measurements. Common preprocessing preserves the complete image on a shared input canvas; native preprocessing follows each checkpoint's released image transform. (b) Each cell gives Spearman's correlation between two complete model rankings. The strong correlations show broad agreement across datasets and preprocessing profiles, alongside model-specific changes such as AdaptiveNN's improved rank under native preprocessing.}
+\label{fig:s1}
+\end{figure*}
+\begin{table*}[t]
+\centering
+  \caption{Complete primary model means.}
+\label{tab:s3}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+  \toprule
+  & \multicolumn{2}{c}{Fixation prediction} & \multicolumn{4}{c}{Cortical prediction: Pearson $r$} \\
+  \cmidrule(lr){2-3}\cmidrule(l){4-7}
+  System & IG & 95\% CI & Early & DLP & Ventral & Category \\
+  \midrule
+  DINOv2-S/14 & 0.520 & [0.495, 0.546] & 0.441 & 0.378 & 0.402 & 0.395 \\
+  OpenCLIP & 0.513 & [0.489, 0.537] & 0.432 & 0.375 & 0.398 & 0.394 \\
+  SigLIP & 0.508 & [0.484, 0.532] & 0.443 & 0.394 & 0.418 & 0.417 \\
+  DINOv3-S/16 & 0.508 & [0.483, 0.532] & 0.439 & 0.363 & 0.389 & 0.379 \\
+  DeiT-S & 0.504 & [0.478, 0.530] & 0.432 & 0.374 & 0.397 & 0.392 \\
+  ViT-B/16 & 0.503 & [0.478, 0.528] & 0.421 & 0.367 & 0.390 & 0.387 \\
+  ToMe & 0.491 & [0.465, 0.517] & 0.435 & 0.377 & 0.401 & 0.396 \\
+  DynamicViT & 0.488 & [0.463, 0.514] & 0.415 & 0.365 & 0.389 & 0.386 \\
+  ConvNeXt-T & 0.384 & [0.363, 0.405] & 0.380 & 0.331 & 0.353 & 0.350 \\
+  SwinV2-T & 0.379 & [0.358, 0.401] & 0.414 & 0.347 & 0.374 & 0.365 \\
+  ResNet-50 & 0.379 & [0.359, 0.399] & 0.423 & 0.360 & 0.385 & 0.378 \\
+  MambaVision-T & 0.379 & [0.359, 0.399] & 0.420 & 0.353 & 0.379 & 0.370 \\
+  Swin-T & 0.368 & [0.347, 0.388] & 0.414 & 0.344 & 0.371 & 0.361 \\
+  Hiera-T & 0.343 & [0.324, 0.362] & 0.398 & 0.326 & 0.353 & 0.344 \\
+  AdaptiveNN & 0.272 & [0.253, 0.292] & 0.406 & 0.393 & 0.408 & 0.416 \\
+  \bottomrule
+  \end{tabular}
+
+\par\vspace{5pt}\begin{minipage}{\linewidth}\footnotesize Means across four depths under the primary COCO-FreeView condition. IG: bits per fixation above the spatial prior, with image-bootstrap 95\% intervals. DLP: dorsal/lateral/parietal. Cortical scores use equal ROI and participant weighting.\end{minipage}
+\end{table*}
+
+\section{Shared depth organization across assays and cortical regions}
+\label{app:depth}
+
+Shared depth correspondence remains positive across all 32 settings in Figure~\ref{fig:s2}, spanning datasets, preprocessing, behavioral weighting, neural scoring and readout capacity. Its direction also persists in each participant and after deleting any one model or dependence group. These extensions support a pattern distributed across the model panel and assay choices. Table~\ref{tab:robustness} gives the complete deletion ranges for the four composites in both the baseline and task comparisons.
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+  \caption{Influence of individual models and dependence groups. Ranges span all fifteen model deletions or all six dependence-group deletions. Baseline values are free-viewing depth correlations; task values are search-minus-free-viewing changes under the primary matched condition. These are deletion ranges, not confidence intervals.}
+\label{tab:robustness}
+\begin{tabular}{@{}lcccc@{}}\toprule
+  &\multicolumn{2}{c}{Baseline depth $\rho$}&\multicolumn{2}{c}{Task change $\Delta\rho$}\\
+  \cmidrule(lr){2-3}\cmidrule(l){4-5}
+  Composite & Model deletion & Group deletion & Model deletion & Group deletion\\\midrule
+  Early retinotopic & [0.672, 0.734] & [0.559, 0.756] & [-0.260, -0.213] & [-0.294, -0.192] \\
+  Dorsal/lateral/parietal & [0.359, 0.444] & [0.327, 0.488] & [0.187, 0.220] & [0.151, 0.235] \\
+  Ventral semantic & [0.546, 0.621] & [0.515, 0.718] & [0.120, 0.157] & [0.065, 0.172] \\
+  Category-selective & [0.299, 0.384] & [0.265, 0.403] & [0.205, 0.242] & [0.189, 0.249] \\
+  \bottomrule\end{tabular}
+\end{table*}
+
+Table~\ref{tab:s4} reports absolute cortical prediction alongside gaze--cortex depth correspondence, distinguishing ease of prediction from shared depth organization for region groups and individual ROIs. Across $15\times4\times4\times15=3{,}600$ model--depth--participant--ROI measurements, mean Pearson correlation is 0.3906 (range 0.1494--0.6029).
+
+V1 has the highest mean raw cortical correlation, whereas hV4 and midventral cortex show the strongest shared depth ordering. The anatomical correspondence therefore identifies where representations supporting fixation prediction organize most similarly to cortical prediction, beyond which region is easiest to predict overall.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.88\linewidth]{figures/figure_S2_depth_sensitivity.pdf}
+  \caption{Shared gaze--cortex depth organization persists across analysis settings, with assay-dependent regional strength. Each cell gives Spearman's correlation between fixation and cortical prediction across sixty model--depth pairs after subtracting each model's mean across four depths. Rows vary dataset, common (C) or checkpoint-native (N) preprocessing, fixation-count (fix) or equal-image (image) weighting, raw cortical Pearson $r$ or noise-normalized squared correlation (norm), and behavioral PCA rank. Full uses all standardized feature channels. The asterisk marks the primary setting. All correlations remain positive. Native preprocessing and larger readout capacity increase correspondence with higher-region composites, while CAT2000 shows especially strong early-retinotopic correspondence. The matrix reveals how the shared depth relationship is expressed under different ways of accessing visual information.}
+\label{fig:s2}
+\end{figure*}
+\begin{table*}[t]
+\centering
+  \caption{Absolute cortical prediction and shared depth organization.}
+\label{tab:s4}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccc@{}}
+  \toprule
+  Cortical composite & Mean neural $r$ & Depth $\rho$ & 95\% CI & $q$ \\
+  \midrule
+  Early retinotopic & 0.4209 & 0.701 & [0.586, 0.811] & $<0.001$ \\
+  Dorsal/lateral/parietal & 0.3631 & 0.414 & [0.350, 0.517] & 0.019 \\
+  Ventral semantic & 0.3870 & 0.588 & [0.424, 0.712] & $<0.001$ \\
+  Category-selective & 0.3820 & 0.360 & [0.310, 0.423] & 0.035 \\
+  \bottomrule
+  \end{tabular}
+\par\vspace{12pt}
+\begin{tabular}{@{}lrrrr@{}}
+  \toprule
+  ROI & Mean neural $r$ & Depth $\rho$ & Joint 95\% CI & Depth-permutation $q$ \\
+  \midrule
+  V1 & 0.477 & 0.338 & [0.254, 0.459] & 0.047 \\
+  V2 & 0.435 & 0.618 & [0.516, 0.744] & $<0.001$ \\
+  V3 & 0.417 & 0.802 & [0.715, 0.867] & $<0.001$ \\
+  hV4 & 0.400 & 0.889 & [0.799, 0.913] & $<0.001$ \\
+  early & 0.376 & 0.632 & [0.505, 0.777] & $<0.001$ \\
+  lateral & 0.402 & 0.269 & [0.234, 0.321] & 0.121 \\
+  midlateral & 0.374 & 0.716 & [0.421, 0.897] & $<0.001$ \\
+  midparietal & 0.359 & 0.607 & [0.551, 0.729] & $<0.001$ \\
+  parietal & 0.317 & 0.330 & [0.262, 0.399] & 0.067 \\
+  midventral & 0.386 & 0.892 & [0.744, 0.917] & $<0.001$ \\
+  ventral & 0.388 & 0.320 & [0.287, 0.379] & 0.073 \\
+  face & 0.383 & 0.427 & [0.349, 0.602] & 0.021 \\
+  place & 0.414 & 0.358 & [0.305, 0.413] & 0.048 \\
+  body & 0.408 & 0.279 & [0.244, 0.326] & 0.114 \\
+  word & 0.322 & 0.416 & [0.353, 0.505] & 0.022 \\
+  \bottomrule
+  \end{tabular}
+\par\vspace{12pt}
+\begin{tabular}{@{}lrrrr@{}}
+  \toprule
+  & \multicolumn{3}{c}{Between-model association} & Depth sensitivity \\
+  \cmidrule(lr){2-4}
+  Composite & $\rho$ & Joint 95\% CI & Group-restricted $q$ & $\rho$ range (32 settings) \\
+  \midrule
+  Early retinotopic & 0.821 & [0.714, 0.857] & 0.455 & 0.387--0.869 \\
+  Dorsal/lateral/parietal & 0.546 & [0.436, 0.571] & 0.337 & 0.188--0.769 \\
+  Ventral semantic & 0.561 & [0.461, 0.600] & 0.337 & 0.383--0.859 \\
+  Category-selective & 0.525 & [0.414, 0.561] & 0.337 & 0.128--0.731 \\
+  \bottomrule
+  \end{tabular}
+
+\par\vspace{5pt}\begin{minipage}{\linewidth}\footnotesize Neural $r$ averages 60 representations and four participants; depth $\rho$ uses the 60 within-model-centered pairs. The first block averages ROIs equally within each region group. Its $q$ values use within-model depth-label permutations with correction across four groups; ROI $q$ controls fifteen tests. The lower block compares fifteen model means, with group-restricted $q$ across four composites. Intervals jointly resample images and participants; sensitivity ranges summarize the 32 settings in Figure~\ref{fig:s2}.\end{minipage}
+\end{table*}
+
+\subsection{Reliability-adjusted prediction and anatomical sensitivity}
+\label{app:normalized-anatomy}
+
+Table~\ref{tab:normalized-cortex} supplies the complete model-level normalized scores reported in the main text. Means across equally weighted depths range from 34.4\% to 47.8\% across models. Normalization changes the relative prediction strength of some regions: the place ROI averages 50.8\% and V1 47.1\%, whereas V1 has the highest raw correlation. These measures are calculated target by target before regional and participant aggregation, so a mean raw correlation cannot be converted into the normalized score using a single group-level ceiling.
+
+\begin{table*}[t]
+\centering\small
+  \caption{Noise-ceiling-normalized cortical prediction across models.}
+\label{tab:normalized-cortex}
+\begin{tabular}{@{}lrrrrr@{}}
+  \toprule
+  System & Early & DLP & Ventral & Category & Mean\\
+  \midrule
+  SigLIP & 47.2 & 45.2 & 50.1 & 48.8 & 47.8 \\
+  DINOv2-S/14 & 46.9 & 42.1 & 46.7 & 44.4 & 45.0 \\
+  AdaptiveNN & 39.8 & 44.6 & 46.6 & 47.8 & 44.7 \\
+  ToMe & 45.3 & 41.6 & 45.5 & 43.7 & 44.0 \\
+  OpenCLIP & 44.9 & 40.9 & 44.8 & 43.3 & 43.5 \\
+  DeiT-S & 44.6 & 40.8 & 44.7 & 42.9 & 43.2 \\
+  DINOv3-S/16 & 46.2 & 39.1 & 43.7 & 41.0 & 42.5 \\
+  ViT-B/16 & 42.8 & 39.2 & 43.6 & 42.1 & 41.9 \\
+  ResNet-50 & 43.5 & 38.5 & 42.8 & 40.9 & 41.4 \\
+  DynamicViT & 41.3 & 38.8 & 43.2 & 41.7 & 41.3 \\
+  MambaVision-T & 42.7 & 37.1 & 41.5 & 39.3 & 40.1 \\
+  SwinV2-T & 41.5 & 35.8 & 40.2 & 37.9 & 38.9 \\
+  Swin-T & 41.5 & 35.4 & 39.6 & 37.4 & 38.5 \\
+  Hiera-T & 38.6 & 32.1 & 36.5 & 34.4 & 35.4 \\
+  ConvNeXt-T & 35.4 & 32.1 & 35.4 & 34.5 & 34.4 \\
+  \bottomrule
+  \end{tabular}
+\par\vspace{5pt}\begin{minipage}{\linewidth}\footnotesize
+Values are percentages of estimated explainable response variance under the correlation-based normalization, $100r_v^2/NC_v$. Normalization precedes aggregation: targets are averaged within ROI, ROIs equally within composite, and the four participants and four depths equally. The last column equally weights the four composites. These descriptive means average the four sampled depths under common full-field preprocessing within the examined cortical regions. DLP: dorsal/lateral/parietal.\end{minipage}
+\end{table*}
+
+The broad positive depth correspondence in Figure~\ref{fig:s2} is robust in direction; its magnitude and the ordering of cortical composites vary with the assay. The saved individual-ROI comparison additionally resolves the effect of input preprocessing (Table~\ref{tab:roi-native}). hV4 changes from $\rho=0.889$ under common full-field preprocessing to $0.918$ under native preprocessing, and midventral cortex from $0.892$ to $0.920$. These two regions remain the strongest correspondences in both profiles. V1 changes from $0.338$ to $0.139$, while midlateral cortex changes from $0.716$ to $0.819$. This supports the intermediate anatomical pattern while retaining the observed sensitivity of regional magnitudes. The early-region task decrease also persists when the overlapping early-stream mask is omitted ($\Delta\rho=-0.227$) or the composite contains only V1--V3 ($-0.268$); ventral cortex alone retains an increase of $+0.232$ (Table~\ref{tab:roi-overlap}).
+
+\begin{table*}[t]
+\centering\small
+  \caption{Anatomical depth correspondence under common and native preprocessing.}
+\label{tab:roi-native}
+\begin{tabular}{@{}lrrrr@{}}
+  \toprule
+  &\multicolumn{2}{c}{Common full-field}&\multicolumn{2}{c}{Checkpoint-native}\\
+  \cmidrule(lr){2-3}\cmidrule(l){4-5}
+  ROI & Depth $\rho$ & $q$ & Depth $\rho$ & $q$\\
+  \midrule
+  V1 & 0.338 & 0.047 & 0.139 & 0.373 \\
+  V2 & 0.618 & $<0.001$ & 0.492 & 0.001 \\
+  V3 & 0.802 & $<0.001$ & 0.717 & $<0.001$ \\
+  hV4 & 0.889 & $<0.001$ & 0.918 & $<0.001$ \\
+  early & 0.632 & $<0.001$ & 0.503 & 0.001 \\
+  lateral & 0.269 & 0.121 & 0.483 & 0.003 \\
+  midlateral & 0.716 & $<0.001$ & 0.819 & $<0.001$ \\
+  midparietal & 0.607 & $<0.001$ & 0.760 & $<0.001$ \\
+  parietal & 0.330 & 0.067 & 0.541 & 0.001 \\
+  midventral & 0.892 & $<0.001$ & 0.920 & $<0.001$ \\
+  ventral & 0.320 & 0.073 & 0.541 & 0.001 \\
+  face & 0.427 & 0.021 & 0.618 & $<0.001$ \\
+  place & 0.358 & 0.048 & 0.559 & $<0.001$ \\
+  body & 0.279 & 0.114 & 0.498 & 0.002 \\
+  word & 0.416 & 0.022 & 0.614 & $<0.001$ \\
+  \bottomrule
+  \end{tabular}
+\par\vspace{5pt}\begin{minipage}{\linewidth}\footnotesize
+Both profiles use COCO-FreeView, the rank-128 fixation-weighted readout, raw cortical Pearson $r$, and within-model-centered correlations across sixty representations. Values come from the saved individual-ROI sensitivity analysis. Each profile controls fifteen tests using the same within-model depth-permutation procedure. Native preprocessing changes magnitudes while hV4 and midventral cortex remain the strongest correspondences.
+\end{minipage}
+\end{table*}
+
+\section{Task-dependent redistribution across depth and cortex}
+\label{app:task}
+
+\subsection{Relative depth position and information magnitude}
+\label{app:task-metric}
+
+The relative profile in \mainfigref{fig:task-redistribution}{4}b centers raw IG within each model, ranks all sixty centered values separately in each task, standardizes those ranks, and averages by depth. This dimensionless coordinate describes depth ordering independently of a task-wide positive rescaling. Raw IG supplies the complementary information scale. For model $m$ and task $t$, the late-versus-early advantage and its task change are
+\begin{equation}
+  L_m^t=B_{m,\ell_4}^t-B_{m,\ell_1}^t,\qquad
+  \Delta L_m=L_m^{\rm search}-L_m^{\rm free},
+  \label{eq:s-late}
+  \end{equation}
+where $B$ is IG in bits per fixation. The common prior cancels from the within-task difference, which measures the likelihood advantage of the terminal over the earliest readout. Table~\ref{tab:s6} supplies all four scores and peak locations for every model. Together these quantities distinguish increased relative usefulness of later representations from a universal terminal-depth optimum. The task profile and inference use raw IG without a human-reference denominator.
+
+The primary depth statistic retains the depth profile shared across models. Table~\ref{tab:depth-diagnostic} describes the contribution of this shared profile by additionally removing each depth's across-model mean, either before ranking the model-centered scores or after ranking them. Both diagnostics retain the directions of the four task changes, with smaller magnitudes, especially when the shared rank profile is removed. The task-related redistribution thus substantially involves depth organization shared across the model panel.
+
+\subsection{Generalization across conditions and participants}
+
+The search-related decrease in early correspondence and increase in the other three composites recur across all eight settings (Figure~\ref{fig:s3}). Target-absent effects are smaller while preserving the direction. Because target-present and target-absent conditions use different scene subsets, this comparison describes condition dependence rather than isolating target presence. Figure~\ref{fig:s4} resolves the primary anatomical pattern across participants: V1--V3 decreases and increases in lateral, parietal, midparietal, ventral, and category-selective correspondence recur across individuals, while intermediate-region magnitudes and task changes vary. Model and dependence-group deletions preserve the four composite directions (Table~\ref{tab:robustness}). Table~\ref{tab:s5} gives condition-specific uncertainty, ROI localization and planned contrasts.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/figure_S3_task_conditions.pdf}
+  \caption{Search redistributes cortical correspondence across target presence, scanpath horizon, and preprocessing. Rows combine common or checkpoint-native preprocessing, complete scanpaths (full) or the first nine fixations, and target-present or target-absent search. Each cell gives the search-minus-free-viewing change in gaze--cortex depth correlation for one cortical composite. Blue indicates decreased correspondence during search and red indicates increased correspondence. The early-retinotopic decrease and higher-region increases recur across all eight conditions, with smaller changes during target-absent search. The asterisk marks the primary condition; Table~\ref{tab:s5} reports confidence intervals and corrected tests.}
+\label{fig:s3}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/figure_S4_task_participants.pdf}
+  \caption{Participant-specific cortical profiles reveal recurring task redistribution and individual variation. Each row uses one participant's cortical-prediction scores together with the common behavioral scores; columns identify fifteen cortical regions. Cells show the correlation across sixty within-model-centered representations during (a) free viewing and (b) target search, and (c) the search-minus-free-viewing change. V1--V3 correspondence decreases in every participant, while lateral, parietal, midparietal, ventral, and category-selective correspondence increases. The strength and task change of intermediate-region correspondence vary across participants, revealing individual differences within the shared anatomical progression.}
+\label{fig:s4}
+\end{figure*}
+\begin{table*}[t]
+\centering
+  \caption{Task-dependent depth correspondence across all eight conditions.}
+\label{tab:s5}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+  \toprule
+  Condition & Composite & Free $\rho$ & Search $\rho$ & $\Delta\rho$ & Joint 95\% CI & $q_{\rm model}$ & $q_{\rm group}$ \\
+  \midrule
+  \textbf{C/F/P} & Early & 0.659 & 0.426 & $-$0.233 & [$-$0.321, $-$0.163] & $<0.001$ & 0.042 \\
+  & DLP & 0.448 & 0.651 & +0.203 & [0.153, 0.270] & $<0.001$ & 0.042 \\
+  & Ventral & 0.616 & 0.758 & +0.143 & [0.089, 0.230] & $<0.001$ & 0.062 \\
+  & Category & 0.397 & 0.618 & +0.221 & [0.176, 0.288] & $<0.001$ & 0.042 \\
+  \addlinespace[4pt]
+  C/9/P & Early & 0.642 & 0.431 & $-$0.211 & [$-$0.301, $-$0.144] & 0.002 & 0.042 \\
+  & DLP & 0.464 & 0.654 & +0.190 & [0.132, 0.251] & $<0.001$ & 0.042 \\
+  & Ventral & 0.629 & 0.763 & +0.134 & [0.077, 0.211] & 0.002 & 0.062 \\
+  & Category & 0.413 & 0.621 & +0.208 & [0.154, 0.268] & $<0.001$ & 0.042 \\
+  \addlinespace[4pt]
+  C/F/A & Early & 0.707 & 0.614 & $-$0.093 & [$-$0.160, $-$0.029] & 0.042 & 0.042 \\
+  & DLP & 0.404 & 0.513 & +0.109 & [0.049, 0.169] & $<0.001$ & 0.042 \\
+  & Ventral & 0.580 & 0.664 & +0.084 & [0.031, 0.144] & 0.002 & 0.062 \\
+  & Category & 0.348 & 0.461 & +0.113 & [0.052, 0.174] & $<0.001$ & 0.042 \\
+  \addlinespace[4pt]
+  C/9/A & Early & 0.666 & 0.590 & $-$0.076 & [$-$0.155, $-$0.015] & 0.128 & 0.042 \\
+  & DLP & 0.444 & 0.534 & +0.090 & [0.031, 0.157] & 0.002 & 0.042 \\
+  & Ventral & 0.613 & 0.682 & +0.069 & [0.017, 0.132] & 0.010 & 0.062 \\
+  & Category & 0.391 & 0.482 & +0.092 & [0.032, 0.161] & 0.002 & 0.042 \\
+  \addlinespace[4pt]
+  N/F/P & Early & 0.555 & 0.205 & $-$0.350 & [$-$0.449, $-$0.258] & 0.001 & 0.042 \\
+  & DLP & 0.634 & 0.859 & +0.225 & [0.159, 0.288] & 0.002 & 0.042 \\
+  & Ventral & 0.758 & 0.898 & +0.140 & [0.066, 0.233] & 0.039 & 0.219 \\
+  & Category & 0.589 & 0.838 & +0.249 & [0.187, 0.314] & 0.001 & 0.042 \\
+  \addlinespace[4pt]
+  N/9/P & Early & 0.534 & 0.204 & $-$0.330 & [$-$0.423, $-$0.228] & $<0.001$ & 0.042 \\
+  & DLP & 0.650 & 0.861 & +0.211 & [0.133, 0.270] & 0.001 & 0.042 \\
+  & Ventral & 0.770 & 0.900 & +0.130 & [0.051, 0.216] & 0.039 & 0.219 \\
+  & Category & 0.606 & 0.841 & +0.234 & [0.159, 0.295] & $<0.001$ & 0.042 \\
+  \addlinespace[4pt]
+  N/F/A & Early & 0.589 & 0.460 & $-$0.129 & [$-$0.225, $-$0.041] & 0.005 & 0.083 \\
+  & DLP & 0.596 & 0.721 & +0.125 & [0.057, 0.203] & $<0.001$ & 0.083 \\
+  & Ventral & 0.727 & 0.821 & +0.093 & [0.038, 0.170] & 0.004 & 0.125 \\
+  & Category & 0.549 & 0.679 & +0.130 & [0.060, 0.211] & $<0.001$ & 0.083 \\
+  \addlinespace[4pt]
+  N/9/A & Early & 0.543 & 0.434 & $-$0.109 & [$-$0.207, $-$0.019] & 0.025 & 0.062 \\
+  & DLP & 0.635 & 0.740 & +0.106 & [0.041, 0.178] & 0.002 & 0.062 \\
+  & Ventral & 0.758 & 0.836 & +0.078 & [0.026, 0.144] & 0.009 & 0.062 \\
+  & Category & 0.590 & 0.699 & +0.109 & [0.041, 0.186] & 0.002 & 0.062 \\
+  \addlinespace[4pt]
+  \bottomrule
+  \end{tabular}
+
+\par\vspace{5pt}\begin{minipage}{\linewidth}\footnotesize C/N: common/native; F/9: full/first-nine horizon; P/A: target present/absent; bold: primary.
+DLP: dorsal/lateral/parietal. Intervals jointly resample paired image--target units and participants. The $q$ columns use model and dependence-group sign flips, correcting each condition's four composite changes separately.\end{minipage}
+\end{table*}
+\begin{table*}[t]
+\centering
+\parbox{\linewidth}{Table~\ref{tab:s5} (continued): ROI localization and primary composite contrasts.}\par\vspace{8pt}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+  \toprule
+  \multicolumn{2}{l}{Region / contrast} & Free $\rho$ & Search $\rho$ & Change & Joint 95\% CI & $q_{\rm model}$ & $q_{\rm group}$ \\
+  \midrule
+  \multicolumn{8}{@{}l}{\textit{Secondary fifteen-ROI localization in the primary task condition}}\\
+  \addlinespace
+  \multicolumn{2}{@{}l}{V1} & 0.283 & $-$0.007 & $-$0.290 & [$-$0.383, $-$0.225] & $<0.001$ & 0.043 \\
+  \multicolumn{2}{@{}l}{V2} & 0.572 & 0.313 & $-$0.259 & [$-$0.348, $-$0.186] & $<0.001$ & 0.043 \\
+  \multicolumn{2}{@{}l}{V3} & 0.769 & 0.568 & $-$0.201 & [$-$0.284, $-$0.136] & 0.002 & 0.043 \\
+  \multicolumn{2}{@{}l}{hV4} & 0.890 & 0.864 & $-$0.026 & [$-$0.089, 0.047] & 0.473 & 0.125 \\
+  \multicolumn{2}{@{}l}{early} & 0.586 & 0.337 & $-$0.249 & [$-$0.345, $-$0.175] & $<0.001$ & 0.043 \\
+  \multicolumn{2}{@{}l}{lateral} & 0.309 & 0.556 & +0.247 & [0.200, 0.316] & $<0.001$ & 0.043 \\
+  \multicolumn{2}{@{}l}{midlateral} & 0.737 & 0.823 & +0.086 & [$-$0.046, 0.222] & 0.023 & 0.100 \\
+  \multicolumn{2}{@{}l}{midparietal} & 0.632 & 0.766 & +0.134 & [0.084, 0.188] & 0.002 & 0.072 \\
+  \multicolumn{2}{@{}l}{parietal} & 0.369 & 0.603 & +0.234 & [0.186, 0.302] & $<0.001$ & 0.043 \\
+  \multicolumn{2}{@{}l}{midventral} & 0.893 & 0.860 & $-$0.033 & [$-$0.129, 0.092] & 0.388 & 0.072 \\
+  \multicolumn{2}{@{}l}{ventral} & 0.358 & 0.591 & +0.232 & [0.187, 0.300] & $<0.001$ & 0.043 \\
+  \multicolumn{2}{@{}l}{face} & 0.459 & 0.658 & +0.198 & [0.128, 0.269] & $<0.001$ & 0.043 \\
+  \multicolumn{2}{@{}l}{place} & 0.396 & 0.619 & +0.224 & [0.178, 0.290] & $<0.001$ & 0.043 \\
+  \multicolumn{2}{@{}l}{body} & 0.319 & 0.562 & +0.244 & [0.198, 0.314] & $<0.001$ & 0.043 \\
+  \multicolumn{2}{@{}l}{word} & 0.450 & 0.653 & +0.203 & [0.154, 0.271] & $<0.001$ & 0.043 \\
+  \midrule
+  \multicolumn{8}{@{}l}{\textit{Primary composite interaction and planned contrasts}}\\
+  \addlinespace
+  \multicolumn{2}{@{}l}{Omnibus$^{*}$} & --- & --- & 0.137 & [0.082, 0.236] & $<0.001$ & 0.031 \\
+  \multicolumn{2}{@{}l}{Early $-$ mean higher} & --- & --- & $-$0.422 & [$-$0.554, $-$0.326] & $<0.001$ & 0.031 \\
+  \multicolumn{2}{@{}l}{DLP $-$ ventral} & --- & --- & +0.060 & [0.021, 0.092] & 0.002 & 0.031 \\
+  \multicolumn{2}{@{}l}{DLP $-$ category} & --- & --- & $-$0.018 & [$-$0.040, $-$0.008] & 0.007 & 0.031 \\
+  \bottomrule
+  \end{tabular}
+
+\par\vspace{5pt}\begin{minipage}{\linewidth}\footnotesize ROI correlations use participant-averaged neural scores and the same neural reference in both tasks.
+The fifteen ROI changes and three planned contrasts form separate correction families. $^{*}$Omnibus: sum of squared composite changes about their mean; its last two entries are unadjusted $p$ values.\end{minipage}
+\end{table*}
+\begin{table*}[t]
+\centering\small
+  \caption{Contribution of the shared depth profile to task-dependent correspondence.}
+\label{tab:depth-diagnostic}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrr@{}}
+  \toprule
+  & Primary & Remove means at each depth, & Rank, then remove\\
+  Composite & $\Delta\rho$ & then rank & means at each depth\\
+  \midrule
+  Early retinotopic & $-$0.233 & $-$0.031 & $-$0.053\\
+  Dorsal/lateral/parietal & +0.203 & +0.122 & +0.016\\
+  Ventral semantic & +0.143 & +0.100 & +0.005\\
+  Category-selective & +0.221 & +0.127 & +0.016\\
+  \bottomrule
+  \end{tabular}
+\par\vspace{5pt}\begin{minipage}{\linewidth}\footnotesize
+All entries are search-minus-free-viewing changes under the primary matched condition, calculated from the saved unrounded scores. Each analysis first subtracts each model's mean across four depths from both behavioral and cortical scores. The first diagnostic additionally subtracts the across-model mean at each depth on both axes before computing Spearman correlation. The second ranks each model-centered axis across all sixty representations, subtracts each depth's mean rank, and computes Pearson correlation between the residual ranks. The diagnostic columns describe agreement beyond the common depth profile.
+\end{minipage}
+\end{table*}
+\begin{table*}[t]
+\centering
+  \caption{Raw task information and model-specific depth contrasts.}
+\label{tab:s6}
+\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+  \toprule
+  System & Task & $\ell_1$ & $\ell_2$ & $\ell_3$ & $\ell_4$ & Mean & $\ell_4-\ell_1$ & Task change & Peak \\
+  \midrule
+  DINOv2-S/14 & Free & 0.384 & 0.585 & 0.615 & 0.554 & 0.535 & +0.170 & --- & $\ell_3$ \\
+  & Search & 1.331 & 1.951 & 2.121 & 2.174 & 1.894 & +0.842 & +0.672 & $\ell_4$ \\
+  \addlinespace[3pt]
+  OpenCLIP & Free & 0.464 & 0.628 & 0.552 & 0.481 & 0.531 & +0.017 & --- & $\ell_2$ \\
+  & Search & 1.484 & 2.037 & 2.009 & 1.918 & 1.862 & +0.435 & +0.418 & $\ell_2$ \\
+  \addlinespace[3pt]
+  SigLIP & Free & 0.526 & 0.590 & 0.552 & 0.442 & 0.527 & $-$0.084 & --- & $\ell_2$ \\
+  & Search & 1.685 & 2.019 & 2.006 & 1.865 & 1.894 & +0.180 & +0.264 & $\ell_2$ \\
+  \addlinespace[3pt]
+  DINOv3-S/16 & Free & 0.333 & 0.548 & 0.604 & 0.579 & 0.516 & +0.246 & --- & $\ell_3$ \\
+  & Search & 1.132 & 1.849 & 2.123 & 2.159 & 1.816 & +1.027 & +0.781 & $\ell_4$ \\
+  \addlinespace[3pt]
+  DeiT-S & Free & 0.483 & 0.559 & 0.526 & 0.515 & 0.521 & +0.032 & --- & $\ell_2$ \\
+  & Search & 1.706 & 1.896 & 1.883 & 1.831 & 1.829 & +0.126 & +0.094 & $\ell_2$ \\
+  \addlinespace[3pt]
+  ViT-B/16 & Free & 0.464 & 0.594 & 0.559 & 0.463 & 0.520 & $-$0.001 & --- & $\ell_2$ \\
+  & Search & 1.566 & 1.902 & 1.980 & 1.855 & 1.826 & +0.290 & +0.290 & $\ell_3$ \\
+  \addlinespace[3pt]
+  ToMe & Free & 0.506 & 0.547 & 0.505 & 0.454 & 0.503 & $-$0.053 & --- & $\ell_2$ \\
+  & Search & 1.716 & 1.883 & 1.832 & 1.681 & 1.778 & $-$0.034 & +0.018 & $\ell_2$ \\
+  \addlinespace[3pt]
+  DynamicViT & Free & 0.486 & 0.563 & 0.515 & 0.455 & 0.504 & $-$0.031 & --- & $\ell_2$ \\
+  & Search & 1.714 & 1.914 & 1.765 & 1.578 & 1.743 & $-$0.136 & $-$0.106 & $\ell_2$ \\
+  \addlinespace[3pt]
+  ConvNeXt-T & Free & 0.301 & 0.498 & 0.579 & 0.189 & 0.392 & $-$0.112 & --- & $\ell_3$ \\
+  & Search & 1.136 & 1.791 & 2.094 & 1.361 & 1.596 & +0.225 & +0.337 & $\ell_3$ \\
+  \addlinespace[3pt]
+  SwinV2-T & Free & 0.302 & 0.442 & 0.578 & 0.227 & 0.387 & $-$0.075 & --- & $\ell_3$ \\
+  & Search & 1.135 & 1.609 & 1.958 & 1.375 & 1.519 & +0.239 & +0.314 & $\ell_3$ \\
+  \addlinespace[3pt]
+  ResNet-50 & Free & 0.318 & 0.516 & 0.570 & 0.132 & 0.384 & $-$0.186 & --- & $\ell_3$ \\
+  & Search & 1.195 & 1.783 & 1.987 & 0.839 & 1.451 & $-$0.356 & $-$0.170 & $\ell_3$ \\
+  \addlinespace[3pt]
+  MambaVision-T & Free & 0.264 & 0.494 & 0.575 & 0.211 & 0.386 & $-$0.053 & --- & $\ell_3$ \\
+  & Search & 1.003 & 1.757 & 1.966 & 1.350 & 1.519 & +0.347 & +0.400 & $\ell_3$ \\
+  \addlinespace[3pt]
+  Swin-T & Free & 0.286 & 0.448 & 0.536 & 0.218 & 0.372 & $-$0.068 & --- & $\ell_3$ \\
+  & Search & 1.083 & 1.648 & 1.917 & 1.400 & 1.512 & +0.317 & +0.385 & $\ell_3$ \\
+  \addlinespace[3pt]
+  Hiera-T & Free & 0.235 & 0.364 & 0.581 & 0.206 & 0.347 & $-$0.029 & --- & $\ell_3$ \\
+  & Search & 0.801 & 1.449 & 2.027 & 1.335 & 1.403 & +0.534 & +0.563 & $\ell_3$ \\
+  \addlinespace[3pt]
+  AdaptiveNN & Free & 0.309 & 0.273 & 0.261 & 0.245 & 0.272 & $-$0.064 & --- & $\ell_1$ \\
+  & Search & 1.279 & 1.230 & 1.273 & 1.315 & 1.275 & +0.036 & +0.100 & $\ell_4$ \\
+  \addlinespace[3pt]
+  \midrule
+  Panel mean & Free & 0.377 & 0.510 & 0.541 & 0.358 & 0.447 & $-$0.019 & --- & $\ell_3$ \\
+  & Search & 1.331 & 1.781 & 1.929 & 1.603 & 1.661 & +0.271 & +0.291 & $\ell_3$ \\
+  \bottomrule
+  \end{tabular}
+
+\par\vspace{5pt}\begin{minipage}{\linewidth}\footnotesize Primary matched target-present condition. Scores and contrasts are raw IG in bits per fixation. Task change: $(\ell_4-\ell_1)_{\rm search}-(\ell_4-\ell_1)_{\rm free}$. Peak: maximum-IG depth; panel rows use the mean raw profile. Contrasts are calculated before rounding.\end{minipage}
+\end{table*}
+
+\section{Spatial interpretation}
+\label{app:spatial}
+
+Figure~\ref{fig:s5} illustrates how depth and viewing goal alter the spatial priority field. Figure~\ref{fig:s6} complements the main centered cortical maps by showing the absolute prediction retained at each depth on a common scale.
+
+Qualitative examples in \mainfigref{fig:task-redistribution}{4}a, \mainfigref{fig:depth-profiles}{5}a, and Figure~\ref{fig:s5} are selected post hoc for visual clarity from held-out images. Numerical screening favors human target-fixation shifts and later depth preferences during search, or contrasting preservation of spatial fixation patterns across models; final selection uses visual inspection. All four depths and the frozen readout settings are retained. Displayed IG values come from local reconstruction and differ from archived values by less than 0.001 bits per fixation for these examples; aggregate analyses retain the archived results.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/figure_S5_fixation_examples.pdf}
+  \caption{Spatial examples show how depth and viewing goals change fixation prediction. Human densities and four DINOv2 depths are shown for three held-out scenes. (a) The terminal prediction concentrates on wall decoration and loses the human distribution over bathroom features. (b,c) During microwave and cup search, later representations increasingly concentrate prediction on the named target; intermediate depths better capture free-viewing fixations. Brighter colors indicate higher density, green boxes identify targets, and values give information gain in bits per fixation. Within each scene, model maps share a scale, with a separate scale for human densities.}
+\label{fig:s5}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/figure_S6_absolute_cortical_maps.pdf}
+  \caption{Substantial absolute cortical prediction accompanies changing regional depth preferences. Held-out Pearson $r$ from four DINOv2 depths is mapped onto the left (LH) and right (RH) hemispheres of NSD participant 1. Brighter colors indicate stronger prediction on a shared scale; gray cortex lies outside the scored locations. Prediction remains substantial across depths, while its regional distribution changes. These absolute scores provide the basis for the centered maps in \mainfigref{fig:depth-organization}{3}a, which display each depth's performance relative to the local average across four depths.}
+\label{fig:s6}
+\end{figure*}
+
+\section{Model-specific task shifts}
+\label{app:task-models}
+
+Figure~\ref{fig:s7} displays the per-model terminal-versus-earliest contrasts reported in Table~\ref{tab:s6}. The search contrast exceeds the free-viewing contrast in thirteen of fifteen systems. The figure retains the two models with the opposite change and the magnitude of every individual transition.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.92\linewidth]{figures/figure_S7_task_model_shifts.pdf}
+  \caption{Search increases the terminal-versus-earliest fixation advantage in thirteen of fifteen models. Points show fixation information gain at $\ell_4$ minus that at $\ell_1$, in bits per fixation, during free viewing (blue circles) and target search (orange squares). Positive values favor the terminal depth; an orange point above its paired blue point indicates that search increases this advantage. DINOv2 and DINOv3 show the largest increases, while DynamicViT and ResNet-50 decrease. Connecting segments pair each model's two task estimates. The comparison uses 332 matched image--target pairs from 313 distinct images and weights eighteen target categories equally.}
+\label{fig:s7}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Anatomical overlap and task correspondence under alternative regional definitions.}
+\label{tab:roi-overlap}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Participant & ROI pair (A / B) & A & B & Shared & Shared / A (\%) \\
+\midrule
+P1 & hV4 / midventral & 1296 & 1917 & 985 & 76.0 \\
+P1 & V1--V3 union / early & 8362 & 10473 & 7646 & 91.4 \\
+P2 & hV4 / midventral & 1262 & 1913 & 944 & 74.8 \\
+P2 & V1--V3 union / early & 8131 & 10471 & 7597 & 93.4 \\
+P3 & hV4 / midventral & 887 & 1916 & 722 & 81.4 \\
+P3 & V1--V3 union / early & 8085 & 10470 & 7133 & 88.2 \\
+P4 & hV4 / midventral & 1190 & 1918 & 939 & 78.9 \\
+P4 & V1--V3 union / early & 6948 & 10474 & 6611 & 95.1 \\
+\bottomrule
+\end{tabular}
+\par\vspace{10pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Regional definition & Free $\rho$ & Search $\rho$ & $\Delta\rho$ \\
+\midrule
+Original early-retinotopic composite & 0.659 & 0.426 & $-$0.233 \\
+V1, V2, V3, and hV4 & 0.673 & 0.445 & $-$0.227 \\
+V1, V2, and V3 & 0.517 & 0.249 & $-$0.268 \\
+Original ventral-semantic composite & 0.616 & 0.758 & +0.143 \\
+Ventral ROI alone & 0.358 & 0.591 & +0.232 \\
+\bottomrule
+\end{tabular}
+\par\vspace{5pt}\begin{minipage}{\linewidth}\footnotesize Anatomical counts concatenate left and right challenge-space masks before noise-ceiling filtering. A and B give vertex counts in each mask; Shared gives their intersection. The lower block recomputes the primary matched target-present correlations from saved model--depth scores, with equal weighting of the listed ROIs and four participants. Entries are point estimates; $\Delta\rho$ is search minus free viewing. The original early composite comprises V1, V2, V3, hV4, and early; the original ventral composite comprises midventral and ventral.\end{minipage}
+\end{table*}
+
+\clearpage
+\onecolumn
+
+\begin{thebibliography}{3}
+
+\bibitem[K{\"u}mmerer et~al.(2015)K{\"u}mmerer, Wallis, and Bethge]{supp-kummerer2015information} Matthias K{\"u}mmerer, Thomas S.~A. Wallis, and Matthias Bethge. \newblock Information-theoretic model comparison unifies saliency metrics. \newblock \emph{Proceedings of the National Academy of Sciences}, 112\penalty0 (52):\penalty0 16054--16059, 2015. \newblock \doi{10.1073/pnas.1510393112}.
+
+\bibitem[Yamins et~al.(2014)Yamins, Hong, Cadieu, Solomon, Seibert, and DiCarlo]{supp-yamins2014performance} Daniel L.~K. Yamins, Ha~Hong, Charles~F. Cadieu, Ethan~A. Solomon, Darren Seibert, and James~J. DiCarlo. \newblock Performance-optimized hierarchical models predict neural responses in higher visual cortex. \newblock \emph{Proceedings of the National Academy of Sciences}, 111\penalty0 (23):\penalty0 8619--8624, 2014. \newblock \doi{10.1073/pnas.1403112111}.
+
+\bibitem[Gifford et~al.(2023)Gifford, Lahner, Saba-Sadiya, Vilas, Lascelles, Oliva, Kay, Roig, and Cichy]{supp-gifford2023algonauts} Alessandro~T. Gifford, Benjamin Lahner, Sari Saba-Sadiya, Martina~G. Vilas, Alex Lascelles, Aude Oliva, Kendrick Kay, Gemma Roig, and Radoslaw~M. Cichy. \newblock The {Algonauts Project 2023 Challenge}: How the human brain makes sense of natural scenes. \newblock \emph{arXiv preprint arXiv:2301.03198}, 2023. \newblock \doi{10.48550/arXiv.2301.03198}.
+
+\end{thebibliography}
+
+\end{document}

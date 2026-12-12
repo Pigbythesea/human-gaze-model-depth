@@ -1,0 +1,49 @@
+block,row,column,displayed_value_latex
+1,1,1,Model
+1,1,2,Checkpoint
+1,1,3,Extraction sites
+1,2,1,ResNet-50
+1,2,2,\nolinkurl{resnet50.a1_in1k}
+1,2,3,"\nolinkurl{layer1, layer2, layer3, layer4}"
+1,3,1,ConvNeXt-T
+1,3,2,\nolinkurl{convnext_tiny.in12k_ft_in1k}
+1,3,3,"\nolinkurl{stages.0, stages.1, stages.2, stages.3}"
+1,4,1,ViT-B/16
+1,4,2,\nolinkurl{vit_base_patch16_224.augreg2_in21k_ft_in1k}
+1,4,3,"\nolinkurl{blocks.2, blocks.5, blocks.8, blocks.11}"
+1,5,1,DeiT-S
+1,5,2,\nolinkurl{deit_small_patch16_224-cd65a155.pth}
+1,5,3,"\nolinkurl{blocks.2, blocks.5, blocks.8, blocks.11}"
+1,6,1,DINOv2-S/14
+1,6,2,\nolinkurl{vit_small_patch14_dinov2.lvd142m}
+1,6,3,"\nolinkurl{blocks.2, blocks.5, blocks.8, blocks.11}"
+1,7,1,DINOv3-S/16
+1,7,2,\nolinkurl{facebook/dinov3-vits16-pretrain-lvd1689m}
+1,7,3,"\nolinkurl{blocks.2, blocks.5, blocks.8, blocks.11}"
+1,8,1,OpenCLIP
+1,8,2,\nolinkurl{vit_base_patch16_clip_224.laion2b_ft_in12k_in1k}
+1,8,3,"\nolinkurl{blocks.2, blocks.5, blocks.8, blocks.11}"
+1,9,1,SigLIP
+1,9,2,\nolinkurl{google/siglip-base-patch16-224}
+1,9,3,"\nolinkurl{encoder.layers.2, encoder.layers.5, encoder.layers.8, encoder.layers.11}"
+1,10,1,MambaVision-T
+1,10,2,\nolinkurl{nvidia/MambaVision-T-1K}
+1,10,3,"\nolinkurl{levels.0, levels.1, levels.2, levels.3}"
+1,11,1,Hiera-T
+1,11,2,\nolinkurl{hiera_tiny_224.mae_in1k_ft_in1k}
+1,11,3,"\nolinkurl{blocks.0, blocks.2, blocks.9, blocks.11}"
+1,12,1,Swin-T
+1,12,2,\nolinkurl{swin_tiny_patch4_window7_224.ms_in1k}
+1,12,3,"\nolinkurl{layers.0, layers.1, layers.2, layers.3}"
+1,13,1,SwinV2-T
+1,13,2,\nolinkurl{swinv2_tiny_window8_256.ms_in1k}
+1,13,3,"\nolinkurl{layers.0, layers.1, layers.2, layers.3}"
+1,14,1,DynamicViT
+1,14,2,\nolinkurl{dynamicvit_deit_small_ratio0.7.pth}
+1,14,3,"\nolinkurl{blocks.2, blocks.5, blocks.8, blocks.11}"
+1,15,1,ToMe
+1,15,2,\nolinkurl{tome_deit_small_r13.pth}
+1,15,3,"\nolinkurl{blocks.2, blocks.5, blocks.8, blocks.11}"
+1,16,1,AdaptiveNN
+1,16,2,\nolinkurl{adaptivenn_deit_small_checkpoint}
+1,16,3,"\nolinkurl{state_after_0, state_after_1, state_after_2, state_after_4}"

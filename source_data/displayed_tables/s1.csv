@@ -1,0 +1,51 @@
+block,row,column,displayed_value_latex
+1,1,1,Behavioral data
+1,1,2,Train / validation / test images
+1,1,3,Evaluation scope
+1,2,1,COCO-FreeView
+1,2,2,"2,966 / 728 / 623"
+1,2,3,"623 images; 89,737 fixations"
+1,3,1,\addlinespace COCO-Search18
+1,3,2,Shared COCO image split
+1,3,3,Present: 332 pairs / 313 images. Absent: 336 pairs / 308 images.
+1,4,1,\addlinespace CAT2000
+1,4,2,"1,280 / 320 / 400 per fold"
+1,4,3,"2,000 images across five folds"
+1,5,1,\addlinespace SALICON
+1,5,2,"8,044 / 1,956 / 5,000"
+1,5,3,"5,000 mouse-contingent maps"
+2,1,1,NSD participant
+2,1,2,Response-bearing images
+2,1,3,Outer train
+2,1,4,Inner validation
+2,1,5,Outer test
+2,2,1,P1
+2,2,2,"9,841"
+2,2,3,"7,873"
+2,2,4,"1,575"
+2,2,5,"1,968"
+2,3,1,P2
+2,3,2,"9,841"
+2,3,3,"7,873"
+2,3,4,"1,575"
+2,3,5,"1,968"
+2,4,1,P3
+2,4,2,"9,082"
+2,4,3,"7,266"
+2,4,4,"1,453"
+2,4,5,"1,816"
+2,5,1,P4
+2,5,2,"8,779"
+2,5,3,"7,023"
+2,5,4,"1,405"
+2,5,5,"1,756"
+3,1,1,Cortical composite
+3,1,2,Equally weighted constituent ROIs
+3,2,1,Early retinotopic
+3,2,2,"V1, V2, V3, hV4, early"
+3,3,1,Dorsal/lateral/parietal
+3,3,2,"lateral, midlateral, midparietal, parietal"
+3,4,1,Ventral semantic
+3,4,2,"midventral, ventral"
+3,5,1,Category-selective
+3,5,2,"face, place, body, word"

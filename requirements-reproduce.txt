@@ -1,0 +1,11 @@
+numpy==2.4.4
+pandas==3.0.3
+scipy==1.17.1
+scikit-learn==1.8.0
+matplotlib==3.10.9
+Pillow==12.2.0
+PyYAML==6.0.3
+pypdf==6.16.2
+pypdfium2==5.13.0
+fonttools==4.62.1
+pytest==9.0.3

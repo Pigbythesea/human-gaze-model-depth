@@ -1,0 +1,41 @@
+{
+  "figure3": {
+    "image_id": "000000538963",
+    "target_category": "laptop",
+    "description": "goal-driven shift to the laptop"
+  },
+  "figure5": {
+    "image_id": "000000174206",
+    "description": "coffee and sandwich: two spatially separated fixation hotspots"
+  },
+  "appendix_free": {
+    "image_id": "000000556633",
+    "description": "Free viewing: terminal concentration loses the broader fixation pattern"
+  },
+  "appendix_task": [
+    {
+      "image_id": "000000523373",
+      "target_category": "microwave",
+      "description": "Background microwave despite salient foreground objects"
+    },
+    {
+      "image_id": "000000318174",
+      "target_category": "cup",
+      "description": "Desk cup: strong shift toward the final search anchor"
+    }
+  ],
+  "appendix_architecture": [
+    {
+      "image_id": "000000127141",
+      "description": "Spoon: a single, unambiguous fixation target"
+    },
+    {
+      "image_id": "000000044520",
+      "description": "Railway signs: retention of multiple fixation locations"
+    },
+    {
+      "image_id": "000000054464",
+      "description": "Bedroom: terminal concentration misses distributed human gaze"
+    }
+  ]
+}

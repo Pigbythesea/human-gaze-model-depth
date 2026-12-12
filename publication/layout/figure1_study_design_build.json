@@ -1,0 +1,25 @@
+{
+  "canvas_inches": [
+    12,
+    5.2
+  ],
+  "original_AC_artwork_and_positions_restored": true,
+  "B_oblique_field_geometry_restored": true,
+  "B_visible_faces": [
+    "front",
+    "left",
+    "top"
+  ],
+  "B_geometry_reference": "revision_2026-09-26_v19/figures/figure1_study_design.pdf",
+  "conceptual_manifolds_retained": true,
+  "ICLR_colored_score_strips_restored": true,
+  "model_example_removed": true,
+  "conceptual_pairs": 60,
+  "stage_labels": "ell_1 through ell_4",
+  "printed_label_points": 7,
+  "printed_panel_letter_points": 9,
+  "task_colors": {
+    "free": "#0072B2",
+    "search": "#D55E00"
+  }
+}

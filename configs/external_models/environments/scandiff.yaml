@@ -1,0 +1,19 @@
+name: hma-scandiff
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch=2.3.1
+  - torchvision=0.18.1
+  - pytorch-cuda=12.1
+  - numpy<2
+  - pillow
+  - pyyaml
+  - pip:
+      - hydra-core
+      - omegaconf
+      - huggingface-hub
+      - timm==1.0.9

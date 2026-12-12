@@ -1,0 +1,5 @@
+region,min_depth_rho,max_depth_rho,settings,settings_with_joint_interval
+category_selective,0.1282022784106696,0.7308696860238956,32,24
+dorsal_lateral_parietal,0.1880522367324257,0.768991386496249,32,24
+early_retinotopic,0.387329813837177,0.8689636010002778,32,24
+ventral_semantic,0.3828285634898583,0.8593498193942762,32,24

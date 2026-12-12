@@ -1,0 +1,72 @@
+[
+  {
+    "image_id": "000000538963",
+    "image_path": "images/laptop/000000538963.jpg",
+    "image_shape": [
+      1050,
+      1680,
+      3
+    ],
+    "target_category": "laptop",
+    "bbox": [
+      672,
+      718,
+      210,
+      141
+    ]
+  },
+  {
+    "image_id": "000000174206",
+    "image_path": "images/cup/000000174206.jpg",
+    "image_shape": [
+      1050,
+      1680,
+      3
+    ],
+    "target_category": null,
+    "bbox": null
+  },
+  {
+    "image_id": "000000556633",
+    "image_path": "coco_search18_images_TA/chair/000000556633.jpg",
+    "image_shape": [
+      1050,
+      1680,
+      3
+    ],
+    "target_category": null,
+    "bbox": null
+  },
+  {
+    "image_id": "000000523373",
+    "image_path": "coco_search18_images_TA/sink/000000523373.jpg",
+    "image_shape": [
+      1050,
+      1680,
+      3
+    ],
+    "target_category": "microwave",
+    "bbox": [
+      367,
+      180,
+      400,
+      200
+    ]
+  },
+  {
+    "image_id": "000000318174",
+    "image_path": "images/cup/000000318174.jpg",
+    "image_shape": [
+      1050,
+      1680,
+      3
+    ],
+    "target_category": "cup",
+    "bbox": [
+      1194,
+      292,
+      144,
+      252
+    ]
+  }
+]

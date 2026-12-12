@@ -1,0 +1,17 @@
+{
+  "analyzable_axes": 12,
+  "bootstrap_rows": 192,
+  "individual_roi_rows": 30,
+  "interaction_rows": 384,
+  "schema_version": "hma.paper1.analysis_v2.task_audit.v1",
+  "status": "pass",
+  "task_manifest_sha256": "c9497e54feef2a36fac02451e85e2e428cf2d3a783731058dafa5d0b9c774724",
+  "unavailable_axes": [
+    "native__first9__target_absent__feig",
+    "native__first9__target_present__feig",
+    "native__full__target_absent__feig",
+    "native__full__target_present__feig"
+  ],
+  "verified_outputs": 8,
+  "verified_replicate_files": 59
+}

@@ -1,0 +1,90 @@
+{
+  "canvas_inches": [
+    12.0,
+    3.8
+  ],
+  "font_family": "Arial",
+  "stage_colors": {
+    "a1": "#2868B2",
+    "a2": "#26A5A2",
+    "a3": "#E2A51A",
+    "a4": "#D94A3D"
+  },
+  "freeview": "#0072B2",
+  "search": "#D55E00",
+  "axis_count": 1,
+  "text": [
+    "DINOv3-S/16",
+    "DINOv3-S/16",
+    "DINOv2-S/14",
+    "DINOv2-S/14",
+    "Hiera-T",
+    "Hiera-T",
+    "OpenCLIP",
+    "OpenCLIP",
+    "MambaVision-T",
+    "MambaVision-T",
+    "Swin-T",
+    "Swin-T",
+    "ConvNeXt-T",
+    "ConvNeXt-T",
+    "SwinV2-T",
+    "SwinV2-T",
+    "ViT-B/16",
+    "ViT-B/16",
+    "SigLIP",
+    "SigLIP",
+    "AdaptiveNN",
+    "AdaptiveNN",
+    "DeiT-S",
+    "DeiT-S",
+    "ToMe",
+    "ToMe",
+    "DynamicViT",
+    "DynamicViT",
+    "ResNet-50",
+    "ResNet-50",
+    "Terminal-minus-earliest IG\n(bits/fixation)",
+    "-0.4",
+    "-0.4",
+    "0.0",
+    "0.0",
+    "0.4",
+    "0.4",
+    "0.8",
+    "0.8",
+    "1.0",
+    "1.0",
+    "Free viewing",
+    "Target search"
+  ],
+  "existing_data_only": true,
+  "models": 15,
+  "orientation": "models on x, information gain on y",
+  "chart_style": {
+    "printed_width_inches": 6.325,
+    "axis_label_points": 7.0,
+    "tick_points": 6.5,
+    "panel_letter_points": 9.0,
+    "grid_points": 0.35,
+    "axis_points": 0.5,
+    "primary_line_points": 1.0,
+    "max_axis_geometry_change_pixels": 0.0,
+    "axis_boxes_before": [
+      [
+        75.70208333333333,
+        83.83179686921007,
+        1122.0479166666667,
+        293.9182031307899
+      ]
+    ],
+    "axis_boxes_after": [
+      [
+        75.70208333333333,
+        83.83179686921007,
+        1122.0479166666667,
+        293.9182031307899
+      ]
+    ]
+  }
+}

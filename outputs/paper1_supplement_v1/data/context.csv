@@ -1,0 +1,3 @@
+quantity,scientific_question,information_gain_bits_per_fixation,ci_low,ci_high,fraction_of_finite_observer_reference,paper_role
+Finite-observer human reference,Other observers predict one held-out observer,0.7607839954766069,0.7249682166634468,0.7967797245290178,1.0,primary_context_reference_not_ceiling
+DINOv2 four-depth mean,Shared linear access to gaze information,0.5204358565015255,0.4951829379600794,0.5457891366225616,0.684078344965037,strongest_representation_in_fixed_panel

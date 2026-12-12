@@ -1,0 +1,76 @@
+schema_version: hma.paper1.behavioral_linear_fixation.v1
+frozen_on: 2026-07-29
+seed: 123
+execution_authorized: true
+publication_root: outputs/paper1_publication_v1
+representation_contract: configs/paper1_representation_contract.yaml
+
+datasets:
+  coco:
+    image_root: data/raw/COCO-Search18
+    export_manifest: data/manifests/paper1_behavioral_v1/coco_shared_images.csv
+    freeview_observations: data/manifests/paper1_behavioral_v1/coco_freeview_observations.csv
+    search_observations: data/manifests/paper1_behavioral_v1/coco_search18_observations.csv
+    horizons: [full, first9]
+    primary: true
+    exclude_initial_center: true
+    correct_only: true
+  cat2000:
+    image_root: data/raw/CAT2000
+    export_manifest: data/manifests/paper1_behavioral_v1/cat2000_images.csv
+    observation_pattern: data/manifests/paper1_behavioral_v1/cat2000_fold_{fold}_observations.csv
+    folds: 5
+    horizons: [full]
+    external_replication: true
+    exclude_initial_center: false
+    correct_only: false
+  salicon:
+    image_root: data/raw/SALICON
+    export_manifest: data/manifests/salicon_manifest.csv
+    observations: data/manifests/paper1_behavioral_v1/salicon_observations.csv
+    horizons: [full]
+    supplementary: true
+    exclude_initial_center: false
+    correct_only: false
+
+probe:
+  target_size: [64, 64]
+  primary_rank: 128
+  rank_sensitivities: [32, 64, 128, 256, full]
+  pca_max_components: 256
+  pca_max_samples: 131072
+  pca_locations_per_image: 32
+  pca_batch_size: 32
+  prior_sigma_grid: [1.5, 3.0, 6.0]
+  prior_uniform_floor_grid: [0.00001, 0.0001]
+  readout_blur_grid: [0.0, 1.5, 3.0]
+  readout_alpha_grid: [0.001, 0.01, 0.1, 1.0]
+  optimizer_max_iter: 75
+  optimizer_tolerance: 0.0000001
+  analysis_batch_size: 64
+  bootstrap_replicates: 2000
+  device: cuda
+  exact_prior_candidate: true
+  no_spatial_intercept: true
+  point_likelihood: true
+  pca_local_channel_vectors_only: true
+
+controls:
+  mathematical_acceptance_required: true
+  image_label_shuffle: true
+  spatial_shuffle: true
+  low_level_fixed_baseline: paper1_fixed_gabor
+  linear_positive_controls: [deepgaze_iie, deepgaze_iii]
+  nonlinear_final_controls: [deepgaze_iie]
+  outcome_independent_execution: true
+
+cross_axis:
+  neural_root: outputs/paper1_completed_run_import/1945602
+  primary_behavior_dataset: coco_freeview
+  primary_behavior_horizon: full
+  primary_behavior_rank: 128
+  cortical_streams:
+    - early_retinotopic
+    - dorsal_lateral_parietal
+    - ventral_semantic
+    - category_selective

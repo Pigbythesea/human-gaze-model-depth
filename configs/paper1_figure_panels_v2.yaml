@@ -1,0 +1,39 @@
+schema_version: hma.paper1.figure_panels.v2
+version: 2.0.0
+specified_on: 2026-08-24
+
+output_root: outputs/paper1_figure_panels_v2
+
+publication_materials:
+  root: outputs/paper1_publication_materials/c6ff4565906b3d15_amended_v2
+
+neural_inputs:
+  subject_roi: outputs/paper1_analysis_v2/neural/neural_subject_roi_v2.csv
+
+behavioral_replay:
+  preliminary_panel_root: outputs/paper1_preliminary_subfigures_local_v1
+  parent_layout_config: configs/paper1_preliminary_figures_local_v1.yaml
+  selected_candidate: 1
+  selection_status: locked_for_panel_review
+  selection_criterion: >-
+    Candidate p1 was selected by visual inspection, without using a result
+    score: the chair target is immediately recognizable, the human task
+    redistribution is legible, and the DINOv2 a3/a4 contrast remains clear at
+    manuscript panel size. The contact sheet retains all ten frozen candidates
+    for audit and reviewer-facing supplementary use.
+
+reusable_figure1_motifs:
+  figure01_source_freeview_fixations: figure1_a_example_freeview_fixations
+  figure01_source_search_fixations: figure1_b_example_search_fixations
+  figure01_source_predicted_cortical_response: figure1_c_predicted_cortical_response
+  figure01_source_measured_cortical_response: figure1_d_measured_cortical_response
+
+display:
+  png_dpi: 300
+  output_formats:
+    - png
+    - pdf
+  background: white
+  embedded_panel_letters: false
+  compose_numbered_figures: false
+

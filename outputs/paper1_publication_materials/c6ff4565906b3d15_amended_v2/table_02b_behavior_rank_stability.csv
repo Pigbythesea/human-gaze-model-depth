@@ -1,0 +1,16 @@
+axis_left,axis_right,spearman_rho_across_15_models
+cat2000__canonical,cat2000__native,0.914285714285714
+cat2000__canonical,coco__canonical,0.9642857142857141
+cat2000__canonical,coco__native,0.9249999999999998
+cat2000__canonical,salicon__canonical,0.8714285714285712
+cat2000__canonical,salicon__native,0.8428571428571429
+cat2000__native,coco__canonical,0.8964285714285712
+cat2000__native,coco__native,0.9892857142857142
+cat2000__native,salicon__canonical,0.8035714285714284
+cat2000__native,salicon__native,0.9357142857142854
+coco__canonical,coco__native,0.907142857142857
+coco__canonical,salicon__canonical,0.8999999999999999
+coco__canonical,salicon__native,0.825
+coco__native,salicon__canonical,0.8178571428571428
+coco__native,salicon__native,0.9535714285714283
+salicon__canonical,salicon__native,0.7607142857142856

@@ -1,0 +1,217 @@
+schema_version: hma.paper1.publication_contract.v1
+contract_version: 1.1.0
+frozen_on: 2026-07-15
+execution_authorized: true
+method_position: controlled_benchmark_method
+claim:
+  primary: >-
+    Test whether the same pretrained visual representations that linearly
+    predict human free-viewing fixation behavior also predict fMRI responses,
+    and whether that relationship differs across cortical streams and model
+    classes.
+  prohibited:
+    - sota_fmri_prediction_claim
+    - sota_saliency_claim
+    - causal_attention_claim
+    - fixation_causes_neural_alignment
+    - output_map_replaces_latent_feature_encoding
+evidence:
+  publication_root: outputs/paper1_publication_v0
+  scope_reset_root: outputs/paper1_scope_reset
+  legacy_default: excluded
+  legacy_admission_rule: explicit_equivalence_audit_only
+  primary_behavioral_lane: primary_behavioral_latent_to_fixation_encoding
+  legacy_behavioral_pipeline_status: legacy_behavioral_pipeline_excluded_from_v0
+  output_map_neural_label: output_map_neural_control
+  latent_neural_label: latent_feature_neural_encoding
+  representation_contract: configs/paper1_representation_contract.yaml
+  estimand_unit: exact_representation_id
+  confirmatory_stratum: non_gaze_supervised_emergent_alignment
+  positive_control_stratum: gaze_supervised_or_task_conditioned_mechanisms
+behavioral_encoding:
+  primary_method: training_prior_residual_log_density_ridge_spatial_logsoftmax
+  primary_score: information_gain_bits_per_fixation
+  primary_output: outputs/paper1_publication_v0/behavioral_latent_fixation/fixation_encoding_scores.csv
+  image_output: outputs/paper1_publication_v0/behavioral_latent_fixation/fixation_image_scores.csv
+  legacy_map_saliency_scanpath_lane: legacy_behavioral_pipeline_excluded_from_v0
+behavioral_regimes:
+  free_viewing:
+    datasets: [salicon, cat2000]
+    must_not_merge_with: [task_search, scanpath_sequence]
+  task_search:
+    datasets: [coco_search18]
+    split_conditions: [target_present, target_absent]
+    must_not_merge_with: [free_viewing, scanpath_sequence]
+  scanpath_sequence:
+    report_by_source_regime: true
+    must_not_collapse_to_map_metrics: true
+behavioral_objects:
+  primary:
+    - latent_encoded_human_fixation_density
+  controls:
+    - center_prior
+    - random_baseline
+    - empirical_spatial_prior
+    - task_prior
+  diagnostic_only:
+    - human_gaze_density
+    - conditional_next_fixation_distribution
+    - generated_scanpath
+    - posthoc_attribution_map
+    - token_retention_map
+    - token_merge_map
+    - selected_glimpse_map
+neural_encoding:
+  primary_method: fixed_representation_train_only_pca_nested_prefix_ridge
+  ridge_path_solver: shared_centered_sufficient_statistics_exact_solve
+  primary_score: raw_targetwise_pearson_r
+  secondary_score: noise_ceiling_normalized_score
+  noise_ceiling_mask_rule: finite_positive_noise_ceiling_targets
+  noise_ceiling_min_valid_targets: 100
+  noise_ceiling_min_valid_fraction: 0.9
+  score_aggregation_rule: never_mix_raw_and_noise_normalized_rows
+  hyperparameter_selection:
+    outer_test_held_out: true
+    representation_fixed_and_identical_across_axes: true
+    jointly_select_within_representation: [pca_rank, ridge_alpha]
+    pca_rank_candidates: [32, 64, 128, 256, 512]
+    ridge_alphas: [0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0]
+    pca_fit_on_training_only: true
+  sensitivity:
+    required: voxel_specific_learned_spatial_readout
+    status: implemented_required_sensitivity
+  output_map_to_fmri:
+    allowed: true
+    status: diagnostic_only
+geometry:
+  primary:
+    - debiased_linear_cka
+    - subset_rsa_spearman
+  secondary:
+    - biased_linear_cka
+  controls:
+    - paired_response_permutation
+    - subset_seed_stability
+    - aggregate_method_agreement
+  rule: geometry_never_sole_neural_alignment_evidence
+  uncertainty_rule: per_cell_image_bootstrap_deferred_aggregate_stability_required
+roi_streams:
+  primary_nonoverlapping:
+    early_retinotopic: [V1, V2, V3, hV4, early]
+    dorsal_lateral_parietal: [lateral, midlateral, midparietal, parietal]
+    ventral_semantic: [midventral, ventral]
+    category_selective: [face, place, body, word]
+  sensitivity_overlapping:
+    ventral_extended: [hV4, midventral, ventral]
+    floc_category_rois: [face, place, body, word]
+  subject_scope:
+    prf_visual_rois: [subj01, subj02, subj03, subj04]
+    stream_rois: [subj01, subj02, subj03, subj04]
+    floc_category_rois: [subj01, subj02, subj03, subj04]
+efficiency:
+  matched_measurement_required:
+    - image_resolution
+    - batch_size
+    - hardware
+    - precision
+    - preprocessing
+  static_metrics:
+    - parameters
+    - theoretical_flops_or_macs
+    - profiler_realized_flops_or_macs
+    - latency_ms_per_image
+    - peak_memory_bytes
+  allocation_metrics:
+    - token_count
+    - retained_token_fraction
+    - merge_statistics
+    - selected_glimpse_count
+    - fixation_or_scanpath_length
+    - stopping_behavior
+    - foveated_high_resolution_area
+  sequential_cost_rule: total_cost_per_image_or_task_through_termination
+  timing_protocol:
+    name: true_batch_one_precision_targeted_latency_v1
+    hardware: cluster_l40s
+    batch_size: 1
+    fixed_image_sample_size: 16
+    warmup_runs: 5
+    measured_runs_per_repeat: 10
+    minimum_repeats: 3
+    maximum_repeats: 5
+    target_relative_95ci_half_width: 0.05
+    failure_policy: fail_closed_no_publication_row_from_failed_profile
+    task_search_routing: coco_search18_real_target_category_rows_only
+cluster_storage_and_submission:
+  neural_export_manifest_template: outputs/paper1_publication_v0/preflight/manifests/nsd_algonauts_{subject_id}_unique_stimuli_full_manifest.csv
+  neural_export_shard_scope: one_per_model_preprocessing_profile_seed_subject
+  neural_export_deduplication_key: image_id
+  canonical_stimulus_identity_key: stimulus_id
+  raw_feature_cache_scope: one_per_model_preprocessing_profile_seed_subject
+  pca_cache_scope: content_keyed_by_artifact_image_ids_split_representation_and_seed
+  max_shared_feature_cache_bytes: 274877906944
+  min_free_bytes_after_cache: 2199023255552
+  gpu_concurrency_envelope: 7
+  behavior_export_concurrency: 2
+  behavior_analysis_concurrency: 6
+  neural_export_concurrency: 5
+  neural_analysis_concurrency: 8
+  neural_cache_warmup_concurrency: 3
+  neural_cache_hit_concurrency: 8
+  efficiency_concurrency: 5
+  efficiency_start_rule: standalone_ancillary_lane_not_primary_wave_gate
+  efficiency_admission_marker: outputs/paper1_publication_v0/preflight/cluster_submissions/full_manual_waves/efficiency_corrected.completed.json
+  neural_cache_warmup_rule: one_consumer_per_subject_model_profile_seed_before_cache_hit_consumers
+  neural_cache_warmup_backend: torch_cuda_lowrank_v1
+  neural_cache_warmup_partitions: [nvl, h100]
+  neural_cache_warmup_gpu_type: h100
+  neural_cache_warmup_min_device_memory_bytes: 80530636800
+  neural_cache_warmup_admission_marker: outputs/paper1_publication_v0/preflight/cluster_submissions/full_manual_waves/gpu_pca_benchmark.completed.json
+  neural_cache_hit_execution: cpu_exact_cache_only_fail_closed_on_miss
+  behavior_groups_per_manual_wave: 6
+  neural_groups_per_manual_wave: 8
+  all_at_once_full_submission: forbidden
+  recovery_pilot_before_wave_00: salicon_deepgaze_iii_canonical_plus_resnet50_canonical_subj01_V1_then_V2_cache_hit
+  next_wave_gate: prior_wave_accounting_outputs_cleanup_and_storage_audit_pass
+cross_axis:
+  join_key_requirements:
+    - representation_id
+    - model_id
+    - model_role
+    - behavioral_regime
+    - behavioral_object
+    - roi
+    - stream
+    - subject_id
+    - evidence_status
+    - preprocessing_profile
+    - condition
+    - source_digest
+    - checkpoint_digest
+  required_sensitivity:
+    - leave_one_family
+    - family_blocked_permutation
+    - subject_image_bootstrap
+    - fdr_four_preregistered_stream_composites
+  model_summary: mean_held_out_score_across_exactly_four_confirmatory_anchors
+  free_viewing_combination: within_dataset_standardized_salicon_and_cat2000
+  correlation: stream_specific_spearman
+  quadrant_status: descriptive_only
+  causality_language_allowed: false
+method_gates:
+  behavioral_evaluation: accepted_with_limitations
+  latent_feature_neural_encoding: accepted_with_limitations
+  representational_geometry: accepted_for_publication_rerun
+  model_adapter_comparability: accepted_with_limitations
+  efficiency_resource_allocation: accepted_with_limitations
+  cross_axis_inference: accepted_with_limitations
+execution_rule: >-
+  No publication-root full run may start for an axis until its gate is
+  accepted_for_publication_rerun or accepted_with_limitations, the frozen
+  representation contract passes static validation, and source/checkpoint
+  digests agree. Prior full-cluster executions—not local model smoke tests—are
+  the operational qualification basis for retained models.
+precluster_stop_rule: >-
+  Produce and checksum the local cluster bundle and CMD handoff, then stop.
+  Cluster sync, cluster inspection, cluster verification, submission, and result
+  acquisition are explicitly outside this implementation authorization.

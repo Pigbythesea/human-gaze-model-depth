@@ -1,0 +1,195 @@
+{
+  "behavioral_aggregate": {
+    "bytes": 4339212,
+    "path": "outputs/paper1_analysis_v2/behavioral/behavioral_aggregate_v2.csv",
+    "sha256": "6d349f5bca27f35289ae0d4790961c1fd6402e73523750449121bd218251deb3"
+  },
+  "behavioral_contract": {
+    "bytes": 2489,
+    "path": "configs/paper1_behavioral_linear_fixation_v1.yaml",
+    "sha256": "f2160a8103bd8e870c911df8ee80dc3d5bb98ebba095e80d1536573c1840b28a"
+  },
+  "conditions": [
+    {
+      "calibration_excluded_images": 0,
+      "calibration_human_eligible_fixations": 105005,
+      "calibration_human_eligible_images": 728,
+      "calibration_role": "validation",
+      "calibration_total_fixations": 105005,
+      "calibration_total_images": 728,
+      "condition": "coco_freeview__full",
+      "eligibility_minimum_observers": 2,
+      "human_parameters_selected_independently": true,
+      "schema_version": "hma.paper1.human_reference.amendment.v1",
+      "sigma_canvas_fraction": 0.02952288338276236,
+      "sigma_pixels": 1.889464536496791,
+      "spatial_prior_sigma": 1.5,
+      "spatial_prior_uniform_floor": 1e-05,
+      "uniform_mixture": 0.026238129898400363,
+      "validation_human_information_gain_bits_per_fixation": 0.7958102426775646,
+      "validation_human_log_likelihood_bits_per_fixation": -9.636058688905301
+    },
+    {
+      "calibration_excluded_images": 0,
+      "calibration_human_eligible_fixations": 64471,
+      "calibration_human_eligible_images": 728,
+      "calibration_role": "validation",
+      "calibration_total_fixations": 64471,
+      "calibration_total_images": 728,
+      "condition": "coco_freeview__first9",
+      "eligibility_minimum_observers": 2,
+      "human_parameters_selected_independently": true,
+      "schema_version": "hma.paper1.human_reference.amendment.v1",
+      "sigma_canvas_fraction": 0.03152865190354918,
+      "sigma_pixels": 2.0178337218271474,
+      "spatial_prior_sigma": 1.5,
+      "spatial_prior_uniform_floor": 1e-05,
+      "uniform_mixture": 0.035896171074973476,
+      "validation_human_information_gain_bits_per_fixation": 0.8566518889145573,
+      "validation_human_log_likelihood_bits_per_fixation": -9.537842026052116
+    },
+    {
+      "calibration_excluded_images": 9,
+      "calibration_human_eligible_fixations": 28113,
+      "calibration_human_eligible_images": 827,
+      "calibration_role": "validation",
+      "calibration_total_fixations": 28147,
+      "calibration_total_images": 836,
+      "condition": "coco_search__full",
+      "eligibility_minimum_observers": 2,
+      "human_parameters_selected_independently": true,
+      "schema_version": "hma.paper1.human_reference.amendment.v1",
+      "sigma_canvas_fraction": 0.03105684037924758,
+      "sigma_pixels": 1.9876377842718451,
+      "spatial_prior_sigma": 3.0,
+      "spatial_prior_uniform_floor": 0.0001,
+      "uniform_mixture": 0.08308232603231745,
+      "validation_human_information_gain_bits_per_fixation": 1.4914933989860604,
+      "validation_human_log_likelihood_bits_per_fixation": -9.182623626279334
+    },
+    {
+      "calibration_excluded_images": 9,
+      "calibration_human_eligible_fixations": 26073,
+      "calibration_human_eligible_images": 827,
+      "calibration_role": "validation",
+      "calibration_total_fixations": 26107,
+      "calibration_total_images": 836,
+      "condition": "coco_search__first9",
+      "eligibility_minimum_observers": 2,
+      "human_parameters_selected_independently": true,
+      "schema_version": "hma.paper1.human_reference.amendment.v1",
+      "sigma_canvas_fraction": 0.031025263105494024,
+      "sigma_pixels": 1.9856168387516175,
+      "spatial_prior_sigma": 3.0,
+      "spatial_prior_uniform_floor": 0.0001,
+      "uniform_mixture": 0.08050578185131718,
+      "validation_human_information_gain_bits_per_fixation": 1.5710000874849293,
+      "validation_human_log_likelihood_bits_per_fixation": -9.078875915226316
+    }
+  ],
+  "config": {
+    "bytes": 3547,
+    "path": "configs/paper1_human_reference_v1.yaml",
+    "sha256": "055dab4411cc02a5a9c7ad12ae5b6a1ac8a69924df3af7c3e02b0d02d6691597"
+  },
+  "controlling_analysis_bundle_id": "c6ff4565906b3d15eb454daead97efeac54c2aa548b06817ad2dd031360abb75",
+  "controlling_manifest": {
+    "bytes": 44832,
+    "path": "outputs/paper1_analysis_v2/freeze/manifest.json",
+    "sha256": "13de28c29224e8c0a7bd444ac5b55ab2175b531b6002b84595e37a8b4ad9a928"
+  },
+  "frozen_bundle_mutated": false,
+  "generated_at": "2026-08-08T10:51:26.981304+00:00",
+  "inputs": [
+    {
+      "bytes": 22366473,
+      "path": "data/manifests/paper1_behavioral_v1/coco_freeview_observations.csv",
+      "sha256": "ff5196f6946e59bf8f31f82927aa36cd32ae85c8c075a2c12ebf555529e6244f"
+    },
+    {
+      "bytes": 17603500,
+      "path": "data/manifests/paper1_behavioral_v1/coco_search18_observations.csv",
+      "sha256": "16461a82dbd01460856873e264f6e95bacf918de38fdbb5ef3c70666e5346c12"
+    }
+  ],
+  "outputs": [
+    {
+      "bytes": 1299,
+      "path": "calibration.csv",
+      "rows": 4,
+      "sha256": "e96bc720df054a566460bb9b9f704463d3d54db24d69d9015b260df953205ce0"
+    },
+    {
+      "bytes": 8473,
+      "path": "calibration_trace.csv",
+      "rows": 113,
+      "sha256": "4206d546a7566481e55d4b75b26c741d0b59752bb61f7b3a22ed73ff565d313f"
+    },
+    {
+      "bytes": 687962,
+      "path": "human_reference_per_image.csv",
+      "rows": 2568,
+      "sha256": "277adabe93164db375236b714cd6cf5332e874594269fc6153f7b637f9a4932e"
+    },
+    {
+      "bytes": 3031,
+      "path": "human_reference_aggregate.csv",
+      "rows": 6,
+      "sha256": "246827423f0288b2088b9c3aab732c42cf3b6bda6e5d3a1be8dd717942d9afb8"
+    },
+    {
+      "bytes": 5037291,
+      "path": "behavioral_points_human_adjusted_v1.csv",
+      "rows": 7535,
+      "sha256": "739eaa70c4b60d0887c712e91c68edeec73a32f7efe3d2075b8b8a11c886eec0"
+    },
+    {
+      "bytes": 3155,
+      "path": "claim_impact.json",
+      "sha256": "1492c031dc06b9f15bdb2772628ef75074db843e377140bd300416c2ae75ebfe"
+    },
+    {
+      "bytes": 216843,
+      "path": "bootstrap_replicates/coco_freeview__full__coco_freeview__full.npz",
+      "sha256": "9d8061f549ac310b98818da0555c00abf0649ea1b16fad3b2d38b0cc9aec640b"
+    },
+    {
+      "bytes": 219218,
+      "path": "bootstrap_replicates/coco_freeview__first9__coco_freeview__first9.npz",
+      "sha256": "aedc75512f8699fa7a16c37d93e64fa59a2be8a0b66cc48001720a08e5820d93"
+    },
+    {
+      "bytes": 215181,
+      "path": "bootstrap_replicates/coco_search__full__target_present.npz",
+      "sha256": "b92509e7dc8d185bc56734c6ac7e5dadf5d827d9e1de21a9428da0e0bf3bcf27"
+    },
+    {
+      "bytes": 219315,
+      "path": "bootstrap_replicates/coco_search__full__target_absent.npz",
+      "sha256": "0891b4c612dba282d68686394def95e60ff5aaf7f6c0b5be0d98d5fb44092fce"
+    },
+    {
+      "bytes": 214821,
+      "path": "bootstrap_replicates/coco_search__first9__target_present.npz",
+      "sha256": "bb67d36211f3ece489f06e40ff0d850c7c83923324c639331f76696d1299403b"
+    },
+    {
+      "bytes": 218808,
+      "path": "bootstrap_replicates/coco_search__first9__target_absent.npz",
+      "sha256": "762dd1bebb0a3a85e732ec294faff1b7e2ba063c402c905fde86baf86d3c5350"
+    }
+  ],
+  "runner": {
+    "bytes": 32163,
+    "path": "scripts/analyze_paper1_human_reference_v1.py",
+    "sha256": "9c4a0ef631d596878f401a21dc89f87c583c10d2b3e669945904470f5ad28a02"
+  },
+  "schema_version": "hma.paper1.human_reference.amendment.v1",
+  "source_module": {
+    "bytes": 13439,
+    "path": "src/hma/behavioral/human_reference.py",
+    "sha256": "d467e9297feb44e1ee9120d4be00c18e1ead88397b663f804344a3fa18a38d05"
+  },
+  "status": "complete",
+  "test_fixations_used_for_parameter_selection": false
+}

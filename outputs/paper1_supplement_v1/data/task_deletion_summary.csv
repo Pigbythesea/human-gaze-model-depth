@@ -1,0 +1,11 @@
+region,deletion_type,min_change,max_change
+category_selective,leave_one_dependence_block_out,0.1885835095137421,0.2490486257928117
+category_selective,leave_one_model_out,0.2051948051948052,0.2417634996582364
+dorsal_lateral_parietal,leave_one_dependence_block_out,0.151092318534179,0.2345313601127553
+dorsal_lateral_parietal,leave_one_model_out,0.1866028708133971,0.2203007518796991
+early_retinotopic,leave_one_dependence_block_out,-0.2935870331219168,-0.1920942542474175
+early_retinotopic,leave_one_model_out,-0.2602870813397129,-0.2126452494873546
+early_vs_mean_higher,leave_one_dependence_block_out,-0.4697060246449812,-0.3693047610916646
+early_vs_mean_higher,leave_one_model_out,-0.4650717703349282,-0.3900205058099794
+ventral_semantic,leave_one_dependence_block_out,0.0645525017618042,0.1722339675828048
+ventral_semantic,leave_one_model_out,0.1195488721804511,0.1568694463431305
