@@ -1,4 +1,4 @@
-# Human Gaze Reveals a Task-Dependent Link Between Vision Model Depth and Human Visual Cortex
+# Human Gaze Reveals Task-Dependent Alignment Between Vision Model Depth and Human Visual Cortex
 
 Zihuan Zhang, Zehao Wen, Tianmin Shu, and Ernst Niebur — Johns Hopkins University.
 

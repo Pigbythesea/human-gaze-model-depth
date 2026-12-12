@@ -13,8 +13,8 @@
     },
     {
       "path": "CITATION.cff",
-      "bytes": 849,
-      "sha256": "169482b5f2222c09ec6137e870c377993a9404f9e5a0043df9035ca84e1dfb2b"
+      "bytes": 852,
+      "sha256": "f1875c045064729a632a887c74d6f05d1708bf988e9d33d69c3953c9e88aa23c"
     },
     {
       "path": "configs/analysis.yaml",
@@ -763,8 +763,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7462,
-      "sha256": "76316c858014531bf70aba1534ab9648b75475ed54d902ac92c4cacc23bc6a19"
+      "bytes": 7465,
+      "sha256": "200e356cc21a7e0f7ab42a32ed6d7548ab642e23a54a1c121341da4437ae6095"
     },
     {
       "path": "requirements-reproduce.txt",

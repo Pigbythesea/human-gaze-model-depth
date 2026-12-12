@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the article and the versioned software/data archive when using this work."
-title: "Human Gaze Reveals a Task-Dependent Link Between Vision Model Depth and Human Visual Cortex"
+title: "Human Gaze Reveals Task-Dependent Alignment Between Vision Model Depth and Human Visual Cortex"
 type: software
 version: 1.0.1
 repository-code: "https://github.com/Pigbythesea/human-gaze-model-depth"
