@@ -1,30 +1,42 @@
-"""Approved Figure 4 with a shorter color bar; preserves frozen data and cortical windows."""
-from pathlib import Path
-import sys
-import json
-import os
-import argparse
-os.environ.setdefault("OMP_NUM_THREADS", "2")
-HERE = Path(__file__).resolve().parent.parent
-ROOT = HERE.parent
-sys.path.insert(0, str(ROOT))
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import matplotlib as mpl
-from matplotlib import font_manager
-from matplotlib.patches import Rectangle, Patch
-from matplotlib.collections import PolyCollection
-from matplotlib.backends.backend_pdf import PdfPages
-import numpy as np
-import pandas as pd
-from scripts import generate_paper1_full_figures_v1 as full
-from scripts.paper1_cortical_rendering import _flat_face_mask
+"""Cortical surface viewport renderer."""
 
-OUT = HERE / "proposals"
-REVIEW = HERE / "review"
+from pathlib import Path
+
+import sys
+
+import json
+
+import os
+
+os.environ.setdefault("OMP_NUM_THREADS", "2")
+
+HERE = Path(__file__).resolve().parent.parent
+
+ROOT = HERE.parent
+
+sys.path.insert(0, str(ROOT))
+
+import matplotlib
+
+matplotlib.use("Agg")
+
+import matplotlib as mpl
+
+from matplotlib import font_manager
+
+from matplotlib.patches import Rectangle, Patch
+
+from matplotlib.collections import PolyCollection
+
+import numpy as np
+
+from publication import figure_components as full
+
+from publication.cortical_surface import _flat_face_mask
+
 for name in ["PT_Serif-Web-Regular.ttf", "PT_Serif-Web-Bold.ttf"]:
     font_manager.fontManager.addfont(str(HERE/"fonts"/name))
+
 mpl.rcParams.update({"font.family":"PT Serif", "font.size":11, "mathtext.fontset":"custom",
     "mathtext.rm":"PT Serif", "mathtext.it":"PT Serif", "mathtext.bf":"PT Serif:weight=bold",
     "mathtext.cal":"Cambria", "mathtext.fallback":None, "pdf.fonttype":42, "axes.unicode_minus":False})
@@ -62,7 +74,6 @@ def stage_legend(ax):
         ncol=4, loc="center", frameon=False, fontsize=9,
         handlelength=.8, handletextpad=.3, columnspacing=.65)
 
-
 def cortical_band(sub, data):
     centered, bound = full.centered_cortical_surfaces(data.surface_scores)
     norm = mpl.colors.TwoSlopeNorm(vmin=-bound, vcenter=0, vmax=bound)
@@ -94,7 +105,7 @@ def cortical_band(sub, data):
                 crop_surface(ax,data,h,viewports[h],scores=centered[full.ANCHORS[group]][h],norm=norm)
             else:
                 rgba,_,_ = full.preferred_depth_rgba([np.asarray(data.surface_scores[a][h]) for a in full.ANCHORS],
-                    minimum_accuracy=0., maximum_accuracy=full.panels.surface_source.SCORE_MAX)
+                    minimum_accuracy=0., maximum_accuracy=full.panels.SCORE_MAX)
                 crop_surface(ax,data,h,viewports[h],rgba=rgba)
             view=viewports[h]
             ax.set_xlim(view["low"][0],view["high"][0]);ax.set_ylim(view["low"][1],view["high"][1])
@@ -154,27 +165,3 @@ def scatter_panel(sub, data, ncols):
     plot.text(.002,.99,"C",fontsize=14,weight="bold",va="top")
     centered.to_csv(HERE/"review/figure4_centered_source.csv",index=False)
     return axes
-
-def build(data,ncols):
-    height=5.5 if ncols==4 else 10.2
-    fig=plt.figure(figsize=(12,height),layout="constrained")
-    fig.set_layout_engine("constrained",w_pad=.025,h_pad=.025,wspace=.02,hspace=.04)
-    grid=fig.add_gridspec(2,1,height_ratios=[2.6,height-2.6])
-    band=fig.add_subfigure(grid[0]); bottom=fig.add_subfigure(grid[1])
-    maps=cortical_band(band,data);axes=scatter_panel(bottom,data,ncols)
-    fig.canvas.draw()
-    geometry={"canvas_inches":list(fig.get_size_inches()),"layout":f"{4//ncols}x{ncols}",
-        "scatter_axes_inches":[[ax.bbox.width/fig.dpi,ax.bbox.height/fig.dpi] for ax in axes.flat],
-        "map_axes_inches":[[ax.bbox.width/fig.dpi,ax.bbox.height/fig.dpi] for ax in maps],
-        "all_scatter_points":60,"same_viewports_as_approved_v2":True,"all_four_anchors":True}
-    stem=f"figure4_approved_{4//ncols}x{ncols}_short_bar"
-    fig.savefig(OUT/(stem+".pdf"),dpi=250,bbox_inches="tight",pad_inches=.025)
-    fig.savefig(OUT/(stem+".png"),dpi=200,bbox_inches="tight",pad_inches=.025)
-    (REVIEW/(stem+"_geometry.json")).write_text(json.dumps(geometry,indent=2)+"\n")
-    plt.close(fig)
-    print(stem,flush=True)
-
-if __name__=="__main__":
-    parser=argparse.ArgumentParser();parser.add_argument("--columns",type=int,choices=[2,4]);args=parser.parse_args()
-    data=full.load_source_data(full.DEFAULT_CONFIG,OUT)
-    for cols in ([args.columns] if args.columns else [4,2]):build(data,cols)

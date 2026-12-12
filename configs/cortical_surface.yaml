@@ -1,0 +1,25 @@
+schema_version: hma.paper1.fsaverage_surface_asset.v1
+version: 1.0.0
+specified_on: 2026-08-08
+
+source:
+  provider: FreeSurfer
+  subject: fsaverage
+  documentation_url: https://surfer.nmr.mgh.harvard.edu/fswiki/FsAverage
+  directory_url: https://ftp.nmr.mgh.harvard.edu/pub/dist/freesurfer/tutorial_packages_centos6/OSX/freesurfer/subjects/fsaverage/surf/
+  files:
+    - lh.inflated
+    - rh.inflated
+    - lh.pial
+    - rh.pial
+    - lh.sulc
+    - rh.sulc
+
+validation:
+  expected_vertices_per_hemisphere: 163842
+  expected_faces_per_hemisphere: 327680
+  require_identical_topology_across_surface_types: true
+  maximum_download_bytes_per_file: 20000000
+
+output_root: results/cortical_surface
+refuse_overwrite: true

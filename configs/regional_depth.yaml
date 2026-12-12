@@ -1,0 +1,101 @@
+schema_version: hma.paper1.task_individual_roi_layer.v1
+version: 1.0.0
+specified_on: 2026-08-08
+
+controlling_analysis_bundle:
+  manifest: results/analysis/freeze/manifest.json
+  analysis_bundle_id: c6ff4565906b3d15eb454daead97efeac54c2aa548b06817ad2dd031360abb75
+
+frozen_inputs:
+  task_representation_axis:
+    component: task_analysis
+    path: task_representation_axis.csv
+  task_bootstrap:
+    component: task_analysis
+    path: bootstrap_replicates/canonical_letterbox_14x14__full__target_present.npz
+  neural_representation_composite:
+    component: neural
+    path: neural_representation_composite.csv
+  neural_subject_roi:
+    component: neural
+    path: neural_subject_roi.csv
+  subject_resample_indices:
+    component: cross_axis
+    path: bootstrap_replicates/subject_resample_indices.npy
+
+frozen_code:
+  core_contract: configs/analysis.yaml
+  task_contract: configs/task_effects.yaml
+  cross_axis_analysis: scripts/depth_alignment.py
+  task_analysis: scripts/task_effects.py
+
+output_root: results/references/regional_depth
+
+estimand:
+  preprocessing_profile: canonical_letterbox_14x14
+  horizon: full
+  target_status: target_present
+  behavioral_metric: raw_information_gain
+  neural_metric: mean_raw_pearson_r
+  association: spearman_rho
+  analysis_level: within_model_layer
+  layer_operation: subtract_equal_four_anchor_mean_within_model
+  task_change: search_rho_minus_freeview_rho
+
+regions:
+  - V1
+  - V2
+  - V3
+  - hV4
+  - early
+  - lateral
+  - midlateral
+  - midparietal
+  - parietal
+  - midventral
+  - ventral
+  - face
+  - place
+  - body
+  - word
+
+inference:
+  primary_null: paired_model_rank_sign_flip
+  sensitivity_null: dependence_block_synchronized_rank_sign_flip
+  multiplicity: benjamini_hochberg_within_null_across_15_rois
+  fdr_alpha: 0.05
+  bootstrap_replicates: 10000
+  bootstrap_interval_level: 0.95
+  bootstrap_unit: target_category_stratified_paired_images_x_neural_subjects
+  save_all_replicates: true
+
+interpretation:
+  primary_scope: >-
+    Secondary localization of the predeclared four-composite task-by-layer result.
+    The four cortical composites remain the primary regional analysis.
+  neural_boundary: >-
+    Neural predictivity was measured in the existing image-viewing fMRI dataset.
+    The result describes which image-viewing ROIs track the model-depth ordering
+    associated with each behavioral regime; it is not an fMRI contrast measured
+    while participants performed visual search.
+  dependence_blocks_role: >-
+    Sensitivity analysis for shared model lineage only. The blocks are not a
+    scientific taxonomy and do not define the biological interpretation.
+  metric_rule: >-
+    Raw information gain is used because the corrected human reference changes
+    fraction-explainable values. Within either behavioral regime, division by a
+    single positive human-reference scalar cannot change Spearman ranks. Exact
+    point and bootstrap equivalence to the frozen fraction-explainable ranks must
+    nevertheless be demonstrated before results are emitted.
+
+fail_closed:
+  expected_models: 15
+  expected_anchors_per_model: 4
+  expected_representations: 60
+  expected_subjects: 4
+  expected_rois: 15
+  expected_bootstrap_replicates: 10000
+  expected_model_sign_flip_support: 32768
+  expected_dependence_block_sign_flip_support: 64
+  rank_equivalence_tolerance: 0.0
+  refuse_overwrite: true

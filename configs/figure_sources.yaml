@@ -1,0 +1,50 @@
+schema_version: hma.paper1.preliminary_figures_local.v1
+version: 1.0.0
+specified_on: 2026-08-08
+
+controlling_analysis_bundle:
+  manifest: results/analysis/freeze/manifest.json
+  analysis_bundle_id: c6ff4565906b3d15eb454daead97efeac54c2aa548b06817ad2dd031360abb75
+
+publication_materials:
+  root: results/publication_tables/final
+  manifest: results/publication_tables/final/manifest.json
+
+figure_asset_audit:
+  root: results/references/figure_materials_v1
+  manifest: results/references/figure_materials_v1/manifest.json
+  matched_images: results/references/figure_materials_v1/matched_image_candidates.csv
+
+behavioral_inputs:
+  image_root: data/raw/COCO-Search18
+  freeview_observations: data/manifests/paper1_behavioral_v1/coco_freeview_observations.csv
+  search_observations: data/manifests/paper1_behavioral_v1/coco_search18_observations.csv
+  exclude_initial_center_fixation: true
+  search_correct_only: true
+
+neural_inputs:
+  subject_roi: results/analysis/neural/neural_subject_roi.csv
+
+representative_behavior_example:
+  image_id: "000000104326"
+  target_status: target_present
+  target_category: oven
+  selection_role: provisional_layout_example
+  selection_policy: >-
+    Model-independent visual-clarity choice among exact free-view/search test
+    overlaps: target present, ten usable search observers, complete target box,
+    recognizable uncluttered landscape scene, and adequate fixations in both
+    regimes. The image was not selected using any model prediction or score.
+  expected_search_observers: 10
+  expected_freeview_observers: 10
+  expected_search_post_initial_fixations: 40
+  expected_freeview_post_initial_fixations: 143
+
+display:
+  density_grid_short_axis: 180
+  density_gaussian_sigma_fraction_short_axis: 0.025
+  png_dpi: 220
+  preliminary_label: PRELIMINARY - LOCAL MATERIAL ONLY
+
+output_root: results/figure_sources
+refuse_overwrite: true

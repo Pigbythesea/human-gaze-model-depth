@@ -19,7 +19,7 @@ def main():
     data=loaders.load_source_data()
     selections=json.loads((ROOT/'publication/data/selected_examples.json').read_text())
     if args.part in ['all','numeric','1']:
-        from build_study_design_compact import build
+        from study_design import build
         build(data)
     if args.part in ['all','numeric','2']:renderer.figure2(data)
     if args.part in ['all','numeric','3']:renderer.figure3(data)
@@ -28,7 +28,7 @@ def main():
     if args.part in ['all','5']:renderer.figure5(db,selections)
     if args.part in ['all','supp']:renderer.supplementary(db,selections)
     if args.part in ['numeric','6']:
-        from scripts import generate_paper1_supplement_v1 as supp
+        from scripts import supplementary_figures as supp
         frame=supp.load_data()
         supp.OUT=ROOT/'publication/review/supplement';(supp.OUT/'data').mkdir(parents=True,exist_ok=True)
         supp.display_helpers();supp.FREE=renderer.FREE;supp.SEARCH=renderer.SEARCH;supp.TEXT=renderer.INK

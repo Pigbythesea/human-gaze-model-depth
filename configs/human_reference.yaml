@@ -1,0 +1,94 @@
+schema_version: hma.paper1.human_reference.v1
+version: 1.0.0
+specified_on: 2026-08-08
+
+controlling_analysis_bundle:
+  manifest: results/analysis/freeze/manifest.json
+  analysis_bundle_id: c6ff4565906b3d15eb454daead97efeac54c2aa548b06817ad2dd031360abb75
+  behavioral_aggregate: results/analysis/behavioral/behavioral_aggregate.csv
+
+behavioral_contract: configs/gaze.yaml
+output_root: results/references/human_reference
+
+geometry:
+  preprocessing_profile: canonical_letterbox_14x14
+  mode: isotropic_mean_colour_letterbox
+  canvas: [224, 224]
+  target_size: [64, 64]
+
+estimator:
+  name: leave_one_observer_out_discrete_gaussian_kde
+  calibration_role: validation
+  evaluation_role: test
+  eligibility_minimum_observers: 2
+  ineligible_image_policy: exclude_and_report
+  pooling: fixation_weighted
+  search_pooling: equal_target_then_fixation_weighted
+  boundary_mode: constant
+  uniform_component: full_evaluation_grid
+  bandwidth_units: target_grid_pixels
+  bandwidth_min: 0.25
+  bandwidth_max: 16.0
+  bandwidth_coarse_points: 21
+  bandwidth_log_tolerance: 0.0001
+  bandwidth_refine_maxiter: 48
+  uniform_mixture_min: 0.0
+  uniform_mixture_max: 0.25
+  uniform_mixture_tolerance: 0.00000001
+  uniform_mixture_maxiter: 96
+
+uncertainty:
+  bootstrap_replicates: 10000
+  interval_level: 0.95
+  seed: 20260808
+  unit: image
+  paired_old_new: true
+  search_stratification: target_category
+
+conditions:
+  - condition: coco_freeview__full
+    observations: data/manifests/paper1_behavioral_v1/coco_freeview_observations.csv
+    horizon: full
+    correct_only: false
+    exclude_initial_center: true
+    result_groups: [coco_freeview__full]
+    expected_calibration_coverage: {total_images: 728, eligible_images: 728}
+    expected_evaluation_coverage:
+      coco_freeview__full: {total_images: 623, eligible_images: 623}
+  - condition: coco_freeview__first9
+    observations: data/manifests/paper1_behavioral_v1/coco_freeview_observations.csv
+    horizon: first9
+    correct_only: false
+    exclude_initial_center: true
+    result_groups: [coco_freeview__first9]
+    expected_calibration_coverage: {total_images: 728, eligible_images: 728}
+    expected_evaluation_coverage:
+      coco_freeview__first9: {total_images: 623, eligible_images: 623}
+  - condition: coco_search__full
+    observations: data/manifests/paper1_behavioral_v1/coco_search18_observations.csv
+    horizon: full
+    correct_only: true
+    exclude_initial_center: true
+    result_groups: [target_present, target_absent]
+    expected_calibration_coverage: {total_images: 836, eligible_images: 827}
+    expected_evaluation_coverage:
+      target_present: {total_images: 332, eligible_images: 331}
+      target_absent: {total_images: 336, eligible_images: 330}
+  - condition: coco_search__first9
+    observations: data/manifests/paper1_behavioral_v1/coco_search18_observations.csv
+    horizon: first9
+    correct_only: true
+    exclude_initial_center: true
+    result_groups: [target_present, target_absent]
+    expected_calibration_coverage: {total_images: 836, eligible_images: 827}
+    expected_evaluation_coverage:
+      target_present: {total_images: 332, eligible_images: 331}
+      target_absent: {total_images: 336, eligible_images: 330}
+
+fail_closed:
+  expected_freeview_test_images: 623
+  expected_search_target_present_test_images: 332
+  expected_search_target_absent_test_images: 336
+  expected_search_target_categories: 18
+  old_reference_reproduction_tolerance: 0.000000001
+  refuse_overwrite: true

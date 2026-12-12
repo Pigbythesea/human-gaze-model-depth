@@ -18,7 +18,7 @@ def main():
     if args.step=='plan-behavior':
         from scripts import behavioral_cell_plan as planner
         from hma.representations import flattened_representation_rows,load_representation_contract
-        config=yaml.safe_load((ROOT/'configs/paper1_behavioral_linear_fixation_v1.yaml').read_text())
+        config=yaml.safe_load((ROOT/'configs/gaze.yaml').read_text())
         contract=load_representation_contract(ROOT/config['representation_contract'])
         profiles={p:[r for r in flattened_representation_rows(contract,profile=p) if r['stratum']=='confirmatory'] for p in ['canonical_letterbox_14x14','checkpoint_native']}
         positive=[r for r in flattened_representation_rows(contract) if r['model_id'] in config['controls']['linear_positive_controls']]
@@ -44,15 +44,18 @@ def main():
         row=rows[args.index]
         manifest=row['manifest'] if args.step=='behavior-export' else row['export_manifest']
         if row['model_id']=='paper1_fixed_gabor':
-            cmd=['scripts/export_paper1_fixed_spatial_baseline.py','--manifest',manifest,'--image-root',row['image_root'],'--output',row['artifact_dir']]
+            cmd=['scripts/export_gabor.py','--manifest',manifest,'--image-root',row['image_root'],'--output',row['artifact_dir']]
         else:
-            cmd=['scripts/run_external_model.py','--model',row['runtime_model_id'],'--publication-model-id',row['model_id'],'--manifest',manifest,'--image-root',row['image_root'],'--output',row['artifact_dir'],'--preprocessing-profile',row['preprocessing_profile'],'--feature-layers',row['layers'],'--batch-size',row['batch_size'],'--seed',row['seed'],'--device',args.device,'--artifact-key','image_id','--skip-efficiency-profile']
+            cmd=['scripts/extract_features.py','--model',row['runtime_model_id'],'--publication-model-id',row['model_id'],'--manifest',manifest,'--image-root',row['image_root'],'--output',row['artifact_dir'],'--preprocessing-profile',row['preprocessing_profile'],'--feature-layers',row['layers'],'--batch-size',row['batch_size'],'--seed',row['seed'],'--device',args.device,'--artifact-key','image_id','--skip-efficiency-profile']
             if args.step=='neural-export':cmd+=['--subject-id',row['subject_id']]
     elif args.step=='behavior-fit':
-        cmd=['scripts/run_paper1_behavioral_linear_fixation_v1.py','--cell-table',str(directory/'behavior_analysis.csv'),'--cell-index',str(args.index)]
+        cmd=['scripts/fit_gaze.py','--cell-table',str(directory/'behavior_analysis.csv'),'--cell-index',str(args.index)]
     else:
+        from scripts.neural_config import expand
         rows=pd.read_csv(directory/'neural_cells.csv',keep_default_na=False)
-        cmd=['scripts/run_neural_alignment.py','--config',rows.iloc[args.index]['config_path']]
+        names=[c['name'] for c in __import__('json').loads((ROOT/'configs/neural_cells.json').read_text())]
+        expand(names.index(Path(rows.iloc[args.index]['config_path']).name))
+        cmd=['scripts/fit_cortical.py','--config',rows.iloc[args.index]['config_path']]
     print('Executing',args.step,'index',args.index,flush=True)
     subprocess.run([sys.executable,*cmd],cwd=ROOT,check=True)
 

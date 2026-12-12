@@ -1,0 +1,16 @@
+{
+  "bootstrap": {
+    "change_max_abs_difference": 0.0,
+    "freeview_max_abs_difference": 0.0,
+    "search_max_abs_difference": 0.0
+  },
+  "point": {
+    "change_max_abs_difference": 0.0,
+    "freeview_max_abs_difference": 0.0,
+    "search_max_abs_difference": 0.0
+  },
+  "reason": "Within each behavioral regime, every representation is divided by the same positive human-reference value. Spearman ranks therefore remain unchanged. Exact equality was also verified for every point estimate and all 10,000 joint bootstrap replicates.",
+  "schema_version": "hma.paper1.task_individual_roi_layer.amendment.v1",
+  "status": "exact",
+  "tolerance": 0.0
+}

@@ -1,77 +1,77 @@
 {
   "archive_members": [
     {
-      "path": "outputs/paper1_publication_v0/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_V1/encoding_target_scores.csv",
+      "path": "results/fits/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_V1/encoding_target_scores.csv",
       "bytes": 14832446,
       "sha256": "780371a3a39758053481c83f5275ef19b3a09792111805992f88d25da6b887aa"
     },
     {
-      "path": "outputs/paper1_publication_v0/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_V2/encoding_target_scores.csv",
+      "path": "results/fits/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_V2/encoding_target_scores.csv",
       "bytes": 14654650,
       "sha256": "6e2f97d17bce084aa3f97d9bc7471e40decd66a2431d0e939ab0a67f5c274c58"
     },
     {
-      "path": "outputs/paper1_publication_v0/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_V3/encoding_target_scores.csv",
+      "path": "results/fits/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_V3/encoding_target_scores.csv",
       "bytes": 12243323,
       "sha256": "6effc86d846e31fbd3e13ee643604fc0940b7665935d590a35f3a452abf509aa"
     },
     {
-      "path": "outputs/paper1_publication_v0/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_body/encoding_target_scores.csv",
+      "path": "results/fits/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_body/encoding_target_scores.csv",
       "bytes": 39484242,
       "sha256": "45c26f1b4f178a35170eae766eed25f329c9a2bccbd8e0f775202b59e800101e"
     },
     {
-      "path": "outputs/paper1_publication_v0/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_early/encoding_target_scores.csv",
+      "path": "results/fits/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_early/encoding_target_scores.csv",
       "bytes": 53276587,
       "sha256": "7ce5efb91c8e2e5529dc0de7919f383bdd14487c83f0c06bac84c5ccf1eb359e"
     },
     {
-      "path": "outputs/paper1_publication_v0/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_face/encoding_target_scores.csv",
+      "path": "results/fits/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_face/encoding_target_scores.csv",
       "bytes": 11273602,
       "sha256": "eb77b327a63546e6c98237efbc4687cd68ade1bd5f95e4df8b80596b7bda7594"
     },
     {
-      "path": "outputs/paper1_publication_v0/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_hV4/encoding_target_scores.csv",
+      "path": "results/fits/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_hV4/encoding_target_scores.csv",
       "bytes": 6544512,
       "sha256": "a6a67f44b0e3c76142912e3a228a7842fce232ba338ef1e200f8854972df3d3f"
     },
     {
-      "path": "outputs/paper1_publication_v0/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_lateral/encoding_target_scores.csv",
+      "path": "results/fits/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_lateral/encoding_target_scores.csv",
       "bytes": 33800237,
       "sha256": "7fc220d7fff018f88a7468cc6753120b9f257e1796573ab1f0e9e6bc344eba97"
     },
     {
-      "path": "outputs/paper1_publication_v0/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_midlateral/encoding_target_scores.csv",
+      "path": "results/fits/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_midlateral/encoding_target_scores.csv",
       "bytes": 11548946,
       "sha256": "03e7b064ca0dcb0a2452e1d8bdd6c65c871166ab5ce9076c04976c945b127a38"
     },
     {
-      "path": "outputs/paper1_publication_v0/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_midparietal/encoding_target_scores.csv",
+      "path": "results/fits/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_midparietal/encoding_target_scores.csv",
       "bytes": 10071391,
       "sha256": "b156f0790979d923285c3a496fb6d64b17f2879f22c0ddcf3e490457c94ff861"
     },
     {
-      "path": "outputs/paper1_publication_v0/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_midventral/encoding_target_scores.csv",
+      "path": "results/fits/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_midventral/encoding_target_scores.csv",
       "bytes": 9795848,
       "sha256": "a2dc350c2796d3b3acd1d17e0b2efd2f00007242114ee56134ea88cbadb6f8a0"
     },
     {
-      "path": "outputs/paper1_publication_v0/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_parietal/encoding_target_scores.csv",
+      "path": "results/fits/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_parietal/encoding_target_scores.csv",
       "bytes": 23543271,
       "sha256": "1943a8ad3c6255cd65c95715d6d2db7974d314fef8b90a99a299c7b7ca60cd6b"
     },
     {
-      "path": "outputs/paper1_publication_v0/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_place/encoding_target_scores.csv",
+      "path": "results/fits/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_place/encoding_target_scores.csv",
       "bytes": 40296348,
       "sha256": "c64d87da525db7dbb621b49285d0c4f1c8b7dbd3838eced06cb4c481c6f48bda"
     },
     {
-      "path": "outputs/paper1_publication_v0/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_ventral/encoding_target_scores.csv",
+      "path": "results/fits/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_ventral/encoding_target_scores.csv",
       "bytes": 50101968,
       "sha256": "2c2d0fc0ba7e4b5f562536d8c8ebdbd57f812d5c3f2485616eade20e82e589f5"
     },
     {
-      "path": "outputs/paper1_publication_v0/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_word/encoding_target_scores.csv",
+      "path": "results/fits/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123/subj01_word/encoding_target_scores.csv",
       "bytes": 20412059,
       "sha256": "c613b92c733b8a9e08260a3c73b2ce5f323ecc7528285f5d04b1be4daf186845"
     }
@@ -633,17 +633,17 @@
   },
   "frozen_files": {
     "neural_subject_roi_table": {
-      "path": "outputs/paper1_analysis_v2/neural/neural_subject_roi_v2.csv",
+      "path": "results/analysis/neural/neural_subject_roi.csv",
       "bytes": 16162292,
       "sha256": "fef9a9a3f263d76a783fadd086ccdbe0d674400f9119895e36b82e2cd7682d43"
     },
     "neural_target_calibration_table": {
-      "path": "outputs/paper1_analysis_v2/neural/neural_target_calibration_v2.csv",
+      "path": "results/analysis/neural/neural_target_calibration.csv",
       "bytes": 8123347,
       "sha256": "cae75bce303ee1b573127d6cc56064b5ae060c75aeee77ea4affd6b48daa6f0e"
     },
     "neural_target_file_audit": {
-      "path": "outputs/paper1_analysis_v2/neural/neural_target_file_audit_v2.csv",
+      "path": "results/analysis/neural/neural_target_file_audit.csv",
       "bytes": 522986,
       "sha256": "d05ed5851afae935e9fdee1593030d83a09a151f5069d035bbb499719bb7acba"
     }

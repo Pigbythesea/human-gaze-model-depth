@@ -1,0 +1,381 @@
+{
+  "analyzable_task_axes": 12,
+  "config_path": "D:\\Git\\saliency\\configs\\task_effects.yaml",
+  "config_sha256": "102dc162034738b7fd7feebc0649e707a38a06122ed7da4c8d179016b85e3e3e",
+  "core_contract_sha256": "8b2dd4f4cd2b06854221b55d6fd88ee84333bd0b266ab17f1d91c6ef389cfe9b",
+  "cross_axis_contract_sha256": "d4a90645a3fa0ead7246b243d7599618fe3e744da53b91abd6368cbb11eb7c95",
+  "dependence_block_synchronized_rank_sign_flip_support": 64,
+  "generated_at": "2026-08-05T19:14:10.674541+00:00",
+  "historical_task_modulation_used_as_input": false,
+  "interpretation_boundary": "This analysis relates behavioral-regime-specific model rankings to neural predictivity measured in the existing image-viewing fMRI lane. It does not measure a within-brain shift during visual search and cannot identify a search-task activation change.",
+  "joint_image_subject_bootstrap_replicates": 10000,
+  "matched_pair_rows": 160320,
+  "outputs": {
+    "matched_task_pairs": {
+      "path": "matched_task_pairs.csv",
+      "rows": 160320,
+      "sha256": "75165899cf496629886d70e40b02c9126e8113720fabcd52fe18b0b94843a89b"
+    },
+    "task_axis_availability": {
+      "path": "task_axis_availability.csv",
+      "rows": 16,
+      "sha256": "97e9bff43b01209cb9c79bdffcc882decfe38e93e05a7947015dd528b16334b7"
+    },
+    "task_bootstrap_intervals": {
+      "path": "task_bootstrap_intervals.csv",
+      "rows": 192,
+      "sha256": "ac0664883dbca53e84c1ece4d608e15d2f57e25352fbf1d6e5f93eb971a983b7"
+    },
+    "task_individual_roi_results": {
+      "path": "task_individual_roi_results.csv",
+      "rows": 30,
+      "sha256": "ac18fee74935c18602b28df9695c178d854e28a1768085db366b9b0ec73b61cf"
+    },
+    "task_influence_diagnostics": {
+      "path": "task_influence_diagnostics.csv",
+      "rows": 168,
+      "sha256": "893589755793301022026620064114734d7bb4796b3e4d857d67887ad451af7e"
+    },
+    "task_interaction_results": {
+      "path": "task_interaction_results.csv",
+      "rows": 384,
+      "sha256": "c3dd06a08a1a7993c25a1567bbf561030ac4ebeedf39848873baa5140818d715"
+    },
+    "task_model_axis": {
+      "path": "task_model_axis.csv",
+      "rows": 120,
+      "sha256": "fe1754760a00b6ee7a1202ee2c06b379d351ba36a2ae0fbf0d5d65129d319fdc"
+    },
+    "task_representation_axis": {
+      "path": "task_representation_axis.csv",
+      "rows": 480,
+      "sha256": "e266ba2e8f04dc8b25878f12e671ef0b14a50f30f7a70670b6fcc7f7a8eb7294"
+    }
+  },
+  "paired_model_rank_sign_flip_support": 32768,
+  "per_image_nonpositive_or_missing_gold": {
+    "freeview": 70496,
+    "search": 17072
+  },
+  "primary_analysis_id": "canonical__full__target_present__feig",
+  "primary_observed_stream_changes": {
+    "category_selective": 0.021428571428571352,
+    "dorsal_lateral_parietal": 0.017857142857142905,
+    "early_retinotopic": 0.017857142857142905,
+    "ventral_semantic": 0.021428571428571352
+  },
+  "rank_interaction_null": "Exact paired sign flips of the difference between independently standardized free-view and search rank scores. This targets change in Spearman association without imposing equality of the two regimes' raw score scales.",
+  "replicate_files": [
+    {
+      "bytes": 19881487,
+      "path": "bootstrap_replicates/canonical_letterbox_14x14__first9__target_absent.npz",
+      "sha256": "98eb2fc64de5913462120f562f605b64ccf029eb6f8c8601aa39d28c89a7598d"
+    },
+    {
+      "bytes": 19931578,
+      "path": "bootstrap_replicates/canonical_letterbox_14x14__first9__target_present.npz",
+      "sha256": "274e4adebe5a5129b550a397a82ac0baa2fa4292a124d6e6d56ced6d233f90be"
+    },
+    {
+      "bytes": 19902508,
+      "path": "bootstrap_replicates/canonical_letterbox_14x14__full__target_absent.npz",
+      "sha256": "6157e86a5b28a040e41d5d007d8b493054a7dec0062e76d6868a249ac49167b9"
+    },
+    {
+      "bytes": 19942394,
+      "path": "bootstrap_replicates/canonical_letterbox_14x14__full__target_present.npz",
+      "sha256": "329d664f43db4333e085250722956d6426e844a815df91bf551931aa32b522ba"
+    },
+    {
+      "bytes": 15094959,
+      "path": "bootstrap_replicates/checkpoint_native__first9__target_absent.npz",
+      "sha256": "772a2c18ff479454c6d84fdd1de49fe0fe225da40b02ff9404183ae19304fdcf"
+    },
+    {
+      "bytes": 15143170,
+      "path": "bootstrap_replicates/checkpoint_native__first9__target_present.npz",
+      "sha256": "40a4e4e42903106b25f9cdae138557991289285af2353a1bb924bd6833ae7636"
+    },
+    {
+      "bytes": 15105473,
+      "path": "bootstrap_replicates/checkpoint_native__full__target_absent.npz",
+      "sha256": "5e254af3c3127bf15a74257aec22df8662f3f8be55edb18a5acb341754bdf71d"
+    },
+    {
+      "bytes": 15180643,
+      "path": "bootstrap_replicates/checkpoint_native__full__target_present.npz",
+      "sha256": "871e2912211eda062e41d2aa906106d84d1d1de7b95d88af8f6d08c3839a38c7"
+    },
+    {
+      "bytes": 615910,
+      "path": "bootstrap_replicates/primary_individual_roi.npz",
+      "sha256": "3ea09073753414284197fec0ed567a34b4dabbbd55ab05c9d6c1816a252a3643"
+    },
+    {
+      "bytes": 2243,
+      "path": "null_replicates/canonical__first9__target_absent__feig__model__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "7a6da0c879328ab9ab63e9c2f6e4449a2615ab7ca5258023ff2fbc3128fb168e"
+    },
+    {
+      "bytes": 113736,
+      "path": "null_replicates/canonical__first9__target_absent__feig__model__paired_model_rank_sign_flip.npz",
+      "sha256": "48619ec5776f450068defd753d606c23b55041f3b44641229f5b9ce54557efe7"
+    },
+    {
+      "bytes": 4129,
+      "path": "null_replicates/canonical__first9__target_absent__feig__within_model_layer__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "525883a4f517d65fb7750cc957c5a14c89e4fa3c1141d20ba87fdec67b515e5d"
+    },
+    {
+      "bytes": 1004560,
+      "path": "null_replicates/canonical__first9__target_absent__feig__within_model_layer__paired_model_rank_sign_flip.npz",
+      "sha256": "ceeac83999b184c0beac67ce7bf9259d2d3e7454a10794372e1de797f3ca2772"
+    },
+    {
+      "bytes": 2243,
+      "path": "null_replicates/canonical__first9__target_absent__raw_ig__model__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "7a6da0c879328ab9ab63e9c2f6e4449a2615ab7ca5258023ff2fbc3128fb168e"
+    },
+    {
+      "bytes": 113736,
+      "path": "null_replicates/canonical__first9__target_absent__raw_ig__model__paired_model_rank_sign_flip.npz",
+      "sha256": "48619ec5776f450068defd753d606c23b55041f3b44641229f5b9ce54557efe7"
+    },
+    {
+      "bytes": 4129,
+      "path": "null_replicates/canonical__first9__target_absent__raw_ig__within_model_layer__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "525883a4f517d65fb7750cc957c5a14c89e4fa3c1141d20ba87fdec67b515e5d"
+    },
+    {
+      "bytes": 1004560,
+      "path": "null_replicates/canonical__first9__target_absent__raw_ig__within_model_layer__paired_model_rank_sign_flip.npz",
+      "sha256": "ceeac83999b184c0beac67ce7bf9259d2d3e7454a10794372e1de797f3ca2772"
+    },
+    {
+      "bytes": 1782,
+      "path": "null_replicates/canonical__first9__target_present__feig__model__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "e5570bbf670d991685f7fead3277c0431e818f16966f016d867c522b64234392"
+    },
+    {
+      "bytes": 73515,
+      "path": "null_replicates/canonical__first9__target_present__feig__model__paired_model_rank_sign_flip.npz",
+      "sha256": "cacd6695094150cfa470fe94c8a281baa3bad6ac91c0aee4e8b0ab920ea45658"
+    },
+    {
+      "bytes": 4222,
+      "path": "null_replicates/canonical__first9__target_present__feig__within_model_layer__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "c1117d904f5c85af7db54d54ec91a6937f828ad1c575c17a2de48a8fca660f2b"
+    },
+    {
+      "bytes": 1110913,
+      "path": "null_replicates/canonical__first9__target_present__feig__within_model_layer__paired_model_rank_sign_flip.npz",
+      "sha256": "d38a9861aae44dcac193e48d4287ff22420c379cd9d7d4430702e4bacee287bd"
+    },
+    {
+      "bytes": 1782,
+      "path": "null_replicates/canonical__first9__target_present__raw_ig__model__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "e5570bbf670d991685f7fead3277c0431e818f16966f016d867c522b64234392"
+    },
+    {
+      "bytes": 73515,
+      "path": "null_replicates/canonical__first9__target_present__raw_ig__model__paired_model_rank_sign_flip.npz",
+      "sha256": "cacd6695094150cfa470fe94c8a281baa3bad6ac91c0aee4e8b0ab920ea45658"
+    },
+    {
+      "bytes": 4222,
+      "path": "null_replicates/canonical__first9__target_present__raw_ig__within_model_layer__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "c1117d904f5c85af7db54d54ec91a6937f828ad1c575c17a2de48a8fca660f2b"
+    },
+    {
+      "bytes": 1110913,
+      "path": "null_replicates/canonical__first9__target_present__raw_ig__within_model_layer__paired_model_rank_sign_flip.npz",
+      "sha256": "d38a9861aae44dcac193e48d4287ff22420c379cd9d7d4430702e4bacee287bd"
+    },
+    {
+      "bytes": 2174,
+      "path": "null_replicates/canonical__full__target_absent__feig__model__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "c25e2535956888277f52abfc670b1a21fdbeadea1ca89b2adf4d5110166af944"
+    },
+    {
+      "bytes": 122677,
+      "path": "null_replicates/canonical__full__target_absent__feig__model__paired_model_rank_sign_flip.npz",
+      "sha256": "c3b20f6bec7830a6b41a26d81d0773212f8aaedc5fef3dfef8e62b6f87e2076e"
+    },
+    {
+      "bytes": 4157,
+      "path": "null_replicates/canonical__full__target_absent__feig__within_model_layer__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "8a78023539df5d7a43266afdd5f481aa54b627f8bb1e7d05e5e0f3691e16f8c7"
+    },
+    {
+      "bytes": 1025093,
+      "path": "null_replicates/canonical__full__target_absent__feig__within_model_layer__paired_model_rank_sign_flip.npz",
+      "sha256": "3a33dd41ea04687446fcdf64ac5e28ee3fc33b47a091a23b192f11247af532dd"
+    },
+    {
+      "bytes": 2174,
+      "path": "null_replicates/canonical__full__target_absent__raw_ig__model__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "c25e2535956888277f52abfc670b1a21fdbeadea1ca89b2adf4d5110166af944"
+    },
+    {
+      "bytes": 122677,
+      "path": "null_replicates/canonical__full__target_absent__raw_ig__model__paired_model_rank_sign_flip.npz",
+      "sha256": "c3b20f6bec7830a6b41a26d81d0773212f8aaedc5fef3dfef8e62b6f87e2076e"
+    },
+    {
+      "bytes": 4157,
+      "path": "null_replicates/canonical__full__target_absent__raw_ig__within_model_layer__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "8a78023539df5d7a43266afdd5f481aa54b627f8bb1e7d05e5e0f3691e16f8c7"
+    },
+    {
+      "bytes": 1025093,
+      "path": "null_replicates/canonical__full__target_absent__raw_ig__within_model_layer__paired_model_rank_sign_flip.npz",
+      "sha256": "3a33dd41ea04687446fcdf64ac5e28ee3fc33b47a091a23b192f11247af532dd"
+    },
+    {
+      "bytes": 1928,
+      "path": "null_replicates/canonical__full__target_present__feig__model__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "f9dd2035153e374f67b1720b56f6eb315e8a8aeb79bc6f70d051bed6569ca0f0"
+    },
+    {
+      "bytes": 75829,
+      "path": "null_replicates/canonical__full__target_present__feig__model__paired_model_rank_sign_flip.npz",
+      "sha256": "510ab63b10fcfc011ecb576ad6db24b95e9ca11569d664c60eaa02c070dceaa0"
+    },
+    {
+      "bytes": 4232,
+      "path": "null_replicates/canonical__full__target_present__feig__within_model_layer__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "110c731040170d3f680241d001d7a5f5871c601593242bcff0c7dddd00cf1523"
+    },
+    {
+      "bytes": 1138998,
+      "path": "null_replicates/canonical__full__target_present__feig__within_model_layer__paired_model_rank_sign_flip.npz",
+      "sha256": "8bd1ce25c6ab81108a5d17915b5cd8eed9dcea2a8722bca298d181d80c2cf75f"
+    },
+    {
+      "bytes": 1928,
+      "path": "null_replicates/canonical__full__target_present__raw_ig__model__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "f9dd2035153e374f67b1720b56f6eb315e8a8aeb79bc6f70d051bed6569ca0f0"
+    },
+    {
+      "bytes": 75829,
+      "path": "null_replicates/canonical__full__target_present__raw_ig__model__paired_model_rank_sign_flip.npz",
+      "sha256": "510ab63b10fcfc011ecb576ad6db24b95e9ca11569d664c60eaa02c070dceaa0"
+    },
+    {
+      "bytes": 4232,
+      "path": "null_replicates/canonical__full__target_present__raw_ig__within_model_layer__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "110c731040170d3f680241d001d7a5f5871c601593242bcff0c7dddd00cf1523"
+    },
+    {
+      "bytes": 1138998,
+      "path": "null_replicates/canonical__full__target_present__raw_ig__within_model_layer__paired_model_rank_sign_flip.npz",
+      "sha256": "8bd1ce25c6ab81108a5d17915b5cd8eed9dcea2a8722bca298d181d80c2cf75f"
+    },
+    {
+      "bytes": 3183,
+      "path": "null_replicates/native__first9__target_absent__raw_ig__model__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "f7105acfa3a9cf6c108948048d2c7576f5d5bc7ae243a61c7161855a4b1ea525"
+    },
+    {
+      "bytes": 125973,
+      "path": "null_replicates/native__first9__target_absent__raw_ig__model__paired_model_rank_sign_flip.npz",
+      "sha256": "5db6837c801a60909ffacdd839e131e94fce75894de209a0770e42cb798201e1"
+    },
+    {
+      "bytes": 4155,
+      "path": "null_replicates/native__first9__target_absent__raw_ig__within_model_layer__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "8510d5740179ad64fdcac47da924ec9a04953fe34091c2ce6b5418e84c4547b2"
+    },
+    {
+      "bytes": 1012070,
+      "path": "null_replicates/native__first9__target_absent__raw_ig__within_model_layer__paired_model_rank_sign_flip.npz",
+      "sha256": "6ce2cf58be986b00148683cb97af5e6517210f523650087e399f5bbb2ee3ace7"
+    },
+    {
+      "bytes": 3100,
+      "path": "null_replicates/native__first9__target_present__raw_ig__model__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "351890ccc706d8a0eec7191bc33979151c329dfe07a31bfdbbf1d967320695f9"
+    },
+    {
+      "bytes": 80706,
+      "path": "null_replicates/native__first9__target_present__raw_ig__model__paired_model_rank_sign_flip.npz",
+      "sha256": "b9b551344a647fd9f870b35e800b077cebaa3fcfcc1935259edd369de768eede"
+    },
+    {
+      "bytes": 4255,
+      "path": "null_replicates/native__first9__target_present__raw_ig__within_model_layer__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "fb80e60bd8d579ad143ce0dc75719f7e61bb1ad862acd688b7ef4b51b151b212"
+    },
+    {
+      "bytes": 1186098,
+      "path": "null_replicates/native__first9__target_present__raw_ig__within_model_layer__paired_model_rank_sign_flip.npz",
+      "sha256": "ca8927f155344a62cf43e82853d0f1c5e0fbdc30e4879587ace87ed744f9318a"
+    },
+    {
+      "bytes": 2338,
+      "path": "null_replicates/native__full__target_absent__raw_ig__model__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "f6f66566a7ac524a340fa84d2cc4237e397441c50418e3010e9179db769d8f0f"
+    },
+    {
+      "bytes": 80503,
+      "path": "null_replicates/native__full__target_absent__raw_ig__model__paired_model_rank_sign_flip.npz",
+      "sha256": "c7d43f9ea8a0d566b87eacfcde9293097510f17e711758cc3dc4c711549aab5f"
+    },
+    {
+      "bytes": 4141,
+      "path": "null_replicates/native__full__target_absent__raw_ig__within_model_layer__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "a1e1c53066bd1614e363d12852e0af57576da16329012d5389711574a3978a9c"
+    },
+    {
+      "bytes": 1048633,
+      "path": "null_replicates/native__full__target_absent__raw_ig__within_model_layer__paired_model_rank_sign_flip.npz",
+      "sha256": "420f6de072e9f3aba08a09f6fa035c341b5e0ebdfcd9867dfeea55b83bce612b"
+    },
+    {
+      "bytes": 2573,
+      "path": "null_replicates/native__full__target_present__raw_ig__model__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "60716c12b55ed10697bb024c7c663a6d15b8cc51261e000ad51e2b2d2835ebd6"
+    },
+    {
+      "bytes": 78705,
+      "path": "null_replicates/native__full__target_present__raw_ig__model__paired_model_rank_sign_flip.npz",
+      "sha256": "6b3a7b0b7835f5131c4f0b7cec337fa463f8c9a518baca5b27e75e64c45a137c"
+    },
+    {
+      "bytes": 4228,
+      "path": "null_replicates/native__full__target_present__raw_ig__within_model_layer__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "7757bc517b46b62f959eb68b21a925431e2838abb6e2a08a8ad179d4d09d18af"
+    },
+    {
+      "bytes": 1168095,
+      "path": "null_replicates/native__full__target_present__raw_ig__within_model_layer__paired_model_rank_sign_flip.npz",
+      "sha256": "0a6c029d4d10b609b66cdc72ce47a88e9368bc56dc00b6df409516e1b89a35f4"
+    },
+    {
+      "bytes": 1532,
+      "path": "null_replicates/primary__individual_roi__dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "cb0458a078f193ae8fe9bedab62071678b4a793c0ccd2c9e4b92a3632f7e22fb"
+    },
+    {
+      "bytes": 94497,
+      "path": "null_replicates/primary__individual_roi__paired_model_rank_sign_flip.npz",
+      "sha256": "656b195c4327d378f79b931ce3a6e9b3c7870e4a3126b93d8695ffccd1039a51"
+    }
+  ],
+  "run_kind": "frozen",
+  "schema_version": "hma.paper1.analysis_v2.task_analysis.v1",
+  "status": "complete",
+  "task_model_rows": 120,
+  "task_representation_rows": 480,
+  "unavailable_task_axes": [
+    "native__first9__target_absent__feig",
+    "native__first9__target_present__feig",
+    "native__full__target_absent__feig",
+    "native__full__target_present__feig"
+  ],
+  "upstream_manifests": {
+    "behavioral": "1e29bd1470cf08711b0f60ce4b7784c52189165b51eb7239002e0130dd6c80bf",
+    "cross_axis": "e2e8d45cf4790a53895a4e73f0d352c81767d63d472cd3a64be35d423d6ed79c",
+    "neural": "ca17a04955318d62ee75cf755ecd3f76cdf11d9290fea7be751b5ff2b73f73fe"
+  }
+}

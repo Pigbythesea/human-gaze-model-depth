@@ -3,7 +3,7 @@ import json, os
 import numpy as np
 import pandas as pd
 from PIL import Image
-from scripts import generate_paper1_full_figures_v1 as full
+from publication import figure_components as full
 
 HERE=Path(__file__).resolve().parent
 DATA=HERE/'data/render_inputs'
@@ -20,7 +20,7 @@ class ExampleData:
         image_root=Path(os.environ.get('PAPER1_IMAGE_ROOT',HERE.parent/'data/raw/COCO-Search18'))
         path=image_root/info['image_path']
         if not path.is_file():
-            raise FileNotFoundError(f'Original image required: {path}. Set PAPER1_IMAGE_ROOT to the official COCO-Search18 image directory. See docs/data.md.')
+            raise FileNotFoundError(f'Original image required: {path}. Set PAPER1_IMAGE_ROOT to the official COCO-Search18 image directory. See README.md.')
         image=np.asarray(Image.open(path).convert('RGB'))
         if list(image.shape)!=info['image_shape']:raise ValueError(f'Image geometry mismatch: {path}')
         material={'image_id':iid,'image':image,'free_density':self.arrays[f'{iid}__human__free_density']}

@@ -18,7 +18,7 @@ from hma.utils.paths import resolve_path
 
 
 REPRESENTATION_SCHEMA = "hma.paper1.representation_contract.v1"
-DEFAULT_CONTRACT = "configs/paper1_representation_contract.yaml"
+DEFAULT_CONTRACT = "configs/representations.yaml"
 PRIMARY_PROFILE = "canonical_letterbox_14x14"
 NATIVE_PROFILE = "checkpoint_native"
 REQUIRED_CONFIRMATORY_MODELS = {
@@ -44,6 +44,7 @@ REQUIRED_CONTROL_MODELS = {
     "hat",
     "scandiff_freeview",
 }
+PUBLICATION_MODELS = REQUIRED_CONFIRMATORY_MODELS | {"deepgaze_iie", "deepgaze_iii"}
 FORBIDDEN_PAPER1_MODELS = {"deepgaze_msdb"}
 FORBIDDEN_CONFIRMATORY_KEYS = {
     "selected_layer",
@@ -223,6 +224,8 @@ def flattened_representation_rows(
     digest = representation_contract_digest(contract)
     rows: list[dict[str, Any]] = []
     for model_id, model_value in contract["models"].items():
+        if model_id not in PUBLICATION_MODELS:
+            continue
         model = dict(model_value)
         model_axes = [str(value) for value in model["axes"]]
         if axis_filter and not axis_filter.intersection(model_axes):

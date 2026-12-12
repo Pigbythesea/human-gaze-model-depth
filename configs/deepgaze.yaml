@@ -1,0 +1,79 @@
+schema_version: hma.paper1.deepgaze_native_v2.contract.v1
+contract_version: 1.0.0
+frozen_on: 2026-08-05
+
+behavior_contract: configs/gaze.yaml
+behavior_contract_sha256: f2160a8103bd8e870c911df8ee80dc3d5bb98ebba095e80d1536573c1840b28a
+checkpoint_lock: configs/external_models/checkpoint_locks/deepgaze_iie.json
+checkpoint_lock_sha256: c53197d2f5f8940222233270a8ae8654d71a5d5afa33e2772e1e634cc0d6b07d
+centerbias_path: data/precomputed/deepgaze/centerbias_mit1003.npy
+centerbias_sha256: 051645b7da47884c138e81f28a4afbadd99b6c3262eaf086434a9626e3578be9
+deepgaze_package: deepgaze-pytorch
+deepgaze_package_version: 1.2.1
+model_class: DeepGazeIIE
+
+image_manifest: data/manifests/deepgaze_images.csv
+inference_output_root: results/deepgaze_inference
+analysis_output_root: results/analysis/deepgaze_native_control
+historical_control_root: E:/paper1_analysis_evidence/20260805_no_activations/snapshot/results/gaze_fits/behavioral_linear_fixation/nonlinear_controls
+
+datasets:
+  cat2000:
+    image_manifest: data/manifests/paper1_behavioral_v1/cat2000_images.csv
+    image_root: data/raw/CAT2000
+    observation_pattern: data/manifests/paper1_behavioral_v1/cat2000_fold_{fold}_observations.csv
+    folds: 5
+    expected_images: 2000
+    legacy_source_map_root: data/precomputed/deepgaze/cat2000_static2000
+    legacy_map_lookup: absolute_path_precomputed_key
+  coco:
+    image_manifest: data/manifests/paper1_behavioral_v1/coco_shared_images.csv
+    image_root: data/raw/COCO-Search18
+    observations: data/manifests/paper1_behavioral_v1/coco_freeview_observations.csv
+    required_outer_role: test
+    expected_images: 623
+    legacy_source_map_root: data/precomputed/deepgaze/coco_search18_static2000
+    legacy_map_lookup: image_id
+
+geometry:
+  evaluation_profile: canonical_letterbox_14x14
+  canvas: [224, 224]
+  target_size: [64, 64]
+  direct_density_interpolation: bilinear_then_normalize
+  residual_interpolation: bilinear
+  residual_padding_value: 0.0
+  outside_support_semantics: matched_prior
+
+outputs:
+  official_native_density_transfer: >-
+    Official DeepGaze IIE density predicted from the source-resolution RGB image
+    with the official source-resolution center bias, then transformed to the
+    frozen evaluation canvas and normalized.
+  native_residual_matched_prior: >-
+    Source-resolution DeepGaze log density minus its exact official center-bias
+    log density, transformed through the frozen affine with zero residual in
+    padding, then added to the train-only dataset prior and normalized.
+  historical_224_letterbox_matched_prior: >-
+    Frozen historical diagnostic in which DeepGaze inference received the
+    canonical 224 letterboxed image. Retained only to quantify geometry damage.
+
+inference:
+  seed: 20260805
+  image_bootstrap_replicates: 10000
+  interval_level: 0.95
+  save_all_replicates: true
+  cat2000_bootstrap_strata: target_category
+  coco_bootstrap_strata: none
+
+fail_closed:
+  expected_total_images: 2623
+  expected_new_methods: 2
+  expected_all_methods: 3
+  expected_cat2000_test_images_per_fold: 400
+  expected_coco_test_images: 623
+  maximum_probability_sum_error: 0.000001
+  maximum_padding_residual_error: 0.000001
+  maximum_source_log_density_logsumexp_error: 0.00001
+  maximum_centerbias_logsumexp_error: 0.0000001
+  source_image_shape_must_match_manifest: true
+  test_fixations_forbidden_in_inference_stage: true

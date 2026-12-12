@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
-from scripts import generate_paper1_full_figures_v1 as full
+from publication import figure_components as full
 
 HERE=Path(__file__).resolve().parent
 DATA=HERE/'data/render_inputs'
@@ -24,7 +24,7 @@ def surface_inputs(config=None):
 def load_source_data(config_path=None,output_root=None):
     frames={p.stem:pd.read_csv(p,low_memory=False) for p in DATA.glob('*.csv') if p.stem not in ['task_examples','architecture_examples']}
     meta=json.loads((DATA/'metadata.json').read_text())
-    return full.SourceData(config={},publication_root=HERE.parent/'outputs/paper1_publication_materials/c6ff4565906b3d15_amended_v2',
+    return full.SourceData(config={},publication_root=HERE.parent/'results/publication_tables/final',
         output_root=Path(output_root or HERE/'figures'),preliminary_root=DATA,
         **frames,task_material={},task_arrays={},task_score_spec={},
         surface_geometry=arrays('surface_geometry'),surface_scores=arrays('surface_scores',True),surface_audit=meta['surface_audit'],

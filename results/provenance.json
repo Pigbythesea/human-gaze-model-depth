@@ -1,0 +1,9 @@
+{
+  "release": "1.0.1",
+  "original_analysis_id": "c6ff4565906b3d15eb454daead97efeac54c2aa548b06817ad2dd031360abb75",
+  "original_code_release_commit": "d85cbd3d2d56ce660c10aacfcfb8e05caead06a4",
+  "numerical_changes": false,
+  "configuration_cells": 1920,
+  "configuration_templates": 32,
+  "description": "Final scientific results, with compact fitting configurations and publication-specific code. Original model, representation and statistical identifiers are retained for traceability."
+}

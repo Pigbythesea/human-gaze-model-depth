@@ -4,7 +4,7 @@ workspace:
   sources: external/sources
   environments: external/environments
   checkpoints: external/checkpoints
-  reports: outputs/paper1_matrix_v2/installations
+  reports: results/paper1_matrix_v2/installations
 artifact_schema: hma.external.artifact.v1
 models:
   resnet50:
@@ -21,17 +21,29 @@ models:
       model_name: resnet50.a1_in1k
       pretrained: true
     checkpoint:
-      url:
+      url: null
       filename: timm_pretrained_cache_snapshot
-      sha256:
+      sha256: null
       hash_policy: snapshot_revision_and_hash_before_evidence
     preprocessing:
-      input_size: [224, 224]
+      input_size:
+      - 224
+      - 224
       interpolation: bicubic
       crop_pct: 0.95
-      mean: [0.485, 0.456, 0.406]
-      std: [0.229, 0.224, 0.225]
-    feature_layers: [layer1, layer2, layer3, layer4]
+      mean:
+      - 0.485
+      - 0.456
+      - 0.406
+      std:
+      - 0.229
+      - 0.224
+      - 0.225
+    feature_layers:
+    - layer1
+    - layer2
+    - layer3
+    - layer4
     mechanism_outputs: []
   convnext_tiny:
     track: publication_local_anchors
@@ -47,17 +59,29 @@ models:
       model_name: convnext_tiny.in12k_ft_in1k
       pretrained: true
     checkpoint:
-      url:
+      url: null
       filename: timm_pretrained_cache_snapshot
-      sha256:
+      sha256: null
       hash_policy: snapshot_revision_and_hash_before_evidence
     preprocessing:
-      input_size: [224, 224]
+      input_size:
+      - 224
+      - 224
       interpolation: bicubic
       crop_pct: 0.95
-      mean: [0.485, 0.456, 0.406]
-      std: [0.229, 0.224, 0.225]
-    feature_layers: [stages.0, stages.1, stages.2, stages.3]
+      mean:
+      - 0.485
+      - 0.456
+      - 0.406
+      std:
+      - 0.229
+      - 0.224
+      - 0.225
+    feature_layers:
+    - stages.0
+    - stages.1
+    - stages.2
+    - stages.3
     mechanism_outputs: []
   vit_base_patch16_224:
     track: publication_local_anchors
@@ -73,17 +97,29 @@ models:
       model_name: vit_base_patch16_224.augreg2_in21k_ft_in1k
       pretrained: true
     checkpoint:
-      url:
+      url: null
       filename: timm_pretrained_cache_snapshot
-      sha256:
+      sha256: null
       hash_policy: snapshot_revision_and_hash_before_evidence
     preprocessing:
-      input_size: [224, 224]
+      input_size:
+      - 224
+      - 224
       interpolation: bicubic
       crop_pct: 0.9
-      mean: [0.5, 0.5, 0.5]
-      std: [0.5, 0.5, 0.5]
-    feature_layers: [blocks.2, blocks.5, blocks.8, blocks.11]
+      mean:
+      - 0.5
+      - 0.5
+      - 0.5
+      std:
+      - 0.5
+      - 0.5
+      - 0.5
+    feature_layers:
+    - blocks.2
+    - blocks.5
+    - blocks.8
+    - blocks.11
     mechanism_outputs: []
   vit_small_patch14_dinov2:
     track: publication_local_anchors
@@ -98,19 +134,32 @@ models:
     adapter_config:
       model_name: vit_small_patch14_dinov2.lvd142m
       pretrained: true
-      canonical_model_kwargs: {img_size: 224}
+      canonical_model_kwargs:
+        img_size: 224
     checkpoint:
-      url:
+      url: null
       filename: timm_pretrained_cache_snapshot
-      sha256:
+      sha256: null
       hash_policy: snapshot_revision_and_hash_before_evidence
     preprocessing:
-      input_size: [518, 518]
+      input_size:
+      - 518
+      - 518
       interpolation: bicubic
       crop_pct: 1.0
-      mean: [0.485, 0.456, 0.406]
-      std: [0.229, 0.224, 0.225]
-    feature_layers: [blocks.2, blocks.5, blocks.8, blocks.11]
+      mean:
+      - 0.485
+      - 0.456
+      - 0.406
+      std:
+      - 0.229
+      - 0.224
+      - 0.225
+    feature_layers:
+    - blocks.2
+    - blocks.5
+    - blocks.8
+    - blocks.11
     mechanism_outputs: []
   vit_base_patch16_clip_224:
     track: publication_local_anchors
@@ -126,17 +175,29 @@ models:
       model_name: vit_base_patch16_clip_224.laion2b_ft_in12k_in1k
       pretrained: true
     checkpoint:
-      url:
+      url: null
       filename: timm_pretrained_cache_snapshot
-      sha256:
+      sha256: null
       hash_policy: snapshot_revision_and_hash_before_evidence
     preprocessing:
-      input_size: [224, 224]
+      input_size:
+      - 224
+      - 224
       interpolation: bicubic
       crop_pct: 0.95
-      mean: [0.48145466, 0.4578275, 0.40821073]
-      std: [0.26862954, 0.26130258, 0.27577711]
-    feature_layers: [blocks.2, blocks.5, blocks.8, blocks.11]
+      mean:
+      - 0.48145466
+      - 0.4578275
+      - 0.40821073
+      std:
+      - 0.26862954
+      - 0.26130258
+      - 0.27577711
+    feature_layers:
+    - blocks.2
+    - blocks.5
+    - blocks.8
+    - blocks.11
     mechanism_outputs: []
   deit_small_static:
     track: adaptive_token_computation
@@ -156,24 +217,33 @@ models:
     checkpoint:
       url: https://dl.fbaipublicfiles.com/deit/deit_small_patch16_224-cd65a155.pth
       filename: deit_small_patch16_224-cd65a155.pth
-      sha256:
+      sha256: null
       hash_policy: compute_and_lock_before_evidence
     preprocessing:
-      input_size: [224, 224]
+      input_size:
+      - 224
+      - 224
       interpolation: bicubic
       crop_pct: 0.875
-      mean: [0.485, 0.456, 0.406]
-      std: [0.229, 0.224, 0.225]
+      mean:
+      - 0.485
+      - 0.456
+      - 0.406
+      std:
+      - 0.229
+      - 0.224
+      - 0.225
     feature_layers:
-      - blocks.2
-      - blocks.5
-      - blocks.8
-      - blocks.11
+    - blocks.2
+    - blocks.5
+    - blocks.8
+    - blocks.11
     mechanism_outputs:
-      - full_token_mask
-      - realized_token_counts
+    - full_token_mask
+    - realized_token_counts
   dynamicvit_deit_small_keep_0_7:
-    aliases: [dynamicvit]
+    aliases:
+    - dynamicvit
     track: adaptive_token_computation
     role: learned_token_pruning
     source:
@@ -186,30 +256,42 @@ models:
     adapter_config:
       architecture: deit-s
       keep_ratio: 0.7
-      pruning_locations: [3, 6, 9]
+      pruning_locations:
+      - 3
+      - 6
+      - 9
       full_token_flops: 4600000000
     checkpoint:
       url: https://cloud.tsinghua.edu.cn/f/698896dfbcea430b9591/?dl=1
       filename: dynamicvit_deit_small_ratio0.7.pth
-      sha256:
+      sha256: null
       hash_policy: compute_and_lock_before_evidence
     preprocessing:
-      input_size: [224, 224]
+      input_size:
+      - 224
+      - 224
       interpolation: bicubic
       crop_pct: 0.875
-      mean: [0.485, 0.456, 0.406]
-      std: [0.229, 0.224, 0.225]
+      mean:
+      - 0.485
+      - 0.456
+      - 0.406
+      std:
+      - 0.229
+      - 0.224
+      - 0.225
     feature_layers:
-      - blocks.2
-      - blocks.5
-      - blocks.8
-      - blocks.11
+    - blocks.2
+    - blocks.5
+    - blocks.8
+    - blocks.11
     mechanism_outputs:
-      - prediction_masks
-      - retained_original_token_indices
-      - realized_token_counts
+    - prediction_masks
+    - retained_original_token_indices
+    - realized_token_counts
   tome_deit_small_r13:
-    aliases: [tome]
+    aliases:
+    - tome
     track: adaptive_token_computation
     role: token_merging
     source:
@@ -228,24 +310,33 @@ models:
     checkpoint:
       url: https://dl.fbaipublicfiles.com/tome/f367470145_deit_S_r13.pth
       filename: tome_deit_small_r13.pth
-      sha256:
+      sha256: null
       hash_policy: compute_and_lock_before_evidence
     preprocessing:
-      input_size: [224, 224]
+      input_size:
+      - 224
+      - 224
       interpolation: bicubic
       crop_pct: 0.875
-      mean: [0.485, 0.456, 0.406]
-      std: [0.229, 0.224, 0.225]
+      mean:
+      - 0.485
+      - 0.456
+      - 0.406
+      std:
+      - 0.229
+      - 0.224
+      - 0.225
     feature_layers:
-      - blocks.2
-      - blocks.5
-      - blocks.8
-      - blocks.11
+    - blocks.2
+    - blocks.5
+    - blocks.8
+    - blocks.11
     mechanism_outputs:
-      - token_source_assignments
-      - realized_token_counts
+    - token_source_assignments
+    - realized_token_counts
   dinov3_small_patch16:
-    aliases: [dinov3]
+    aliases:
+    - dinov3
     track: modern_frontier_backbones
     role: self_supervised_semantic
     source:
@@ -261,23 +352,42 @@ models:
     checkpoint:
       url: https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m
       filename: huggingface_snapshot
-      sha256:
+      sha256: null
       access: manual_gated_huggingface_contact_sharing
       expected_revision: 114c1379950215c8b35dfcd4e90a5c251dde0d32
-      expected_files: [.gitattributes, LICENSE.md, README.md, config.json, model.safetensors, preprocessor_config.json]
+      expected_files:
+      - .gitattributes
+      - LICENSE.md
+      - README.md
+      - config.json
+      - model.safetensors
+      - preprocessor_config.json
       hash_policy: snapshot_revision_and_hash_before_evidence
     preprocessing:
-      input_size: [224, 224]
+      input_size:
+      - 224
+      - 224
       source: transformers_image_processor_snapshot
       resize: direct
       crop: none
       interpolation: bilinear
-      mean: [0.485, 0.456, 0.406]
-      std: [0.229, 0.224, 0.225]
-    feature_layers: [blocks.2, blocks.5, blocks.8, blocks.11]
+      mean:
+      - 0.485
+      - 0.456
+      - 0.406
+      std:
+      - 0.229
+      - 0.224
+      - 0.225
+    feature_layers:
+    - blocks.2
+    - blocks.5
+    - blocks.8
+    - blocks.11
     mechanism_outputs: []
   siglip_base_patch16:
-    aliases: [siglip]
+    aliases:
+    - siglip
     track: modern_frontier_backbones
     role: vision_language_semantic
     source:
@@ -292,22 +402,40 @@ models:
     checkpoint:
       url: https://huggingface.co/google/siglip-base-patch16-224
       filename: huggingface_snapshot
-      sha256:
+      sha256: null
       expected_revision: 7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed
-      expected_files: [.gitattributes, README.md, config.json, model.safetensors, preprocessor_config.json]
+      expected_files:
+      - .gitattributes
+      - README.md
+      - config.json
+      - model.safetensors
+      - preprocessor_config.json
       hash_policy: snapshot_revision_and_hash_before_evidence
     preprocessing:
-      input_size: [224, 224]
+      input_size:
+      - 224
+      - 224
       source: transformers_image_processor_snapshot
       resize: direct
       crop: none
       interpolation: bicubic
-      mean: [0.5, 0.5, 0.5]
-      std: [0.5, 0.5, 0.5]
-    feature_layers: [encoder.layers.2, encoder.layers.5, encoder.layers.8, encoder.layers.11]
+      mean:
+      - 0.5
+      - 0.5
+      - 0.5
+      std:
+      - 0.5
+      - 0.5
+      - 0.5
+    feature_layers:
+    - encoder.layers.2
+    - encoder.layers.5
+    - encoder.layers.8
+    - encoder.layers.11
     mechanism_outputs: []
   mambavision_t:
-    aliases: [mambavision]
+    aliases:
+    - mambavision
     track: modern_frontier_backbones
     role: hybrid_sequence_model
     source:
@@ -322,21 +450,42 @@ models:
     checkpoint:
       url: https://huggingface.co/nvidia/MambaVision-T-1K
       filename: huggingface_snapshot
-      sha256:
+      sha256: null
       expected_revision: b1de77e17599566d98efb701c0231b1095dc3a67
-      expected_files: [.gitattributes, LICENSE, README.md, config.json, configuration_mambavision.py, mambavision_tiny_1k.pth.tar, model.safetensors, modeling_mambavision.py]
+      expected_files:
+      - .gitattributes
+      - LICENSE
+      - README.md
+      - config.json
+      - configuration_mambavision.py
+      - mambavision_tiny_1k.pth.tar
+      - model.safetensors
+      - modeling_mambavision.py
       weights_license: CC-BY-NC-SA-4.0
       hash_policy: snapshot_revision_and_hash_before_evidence
     preprocessing:
-      input_size: [224, 224]
+      input_size:
+      - 224
+      - 224
       interpolation: bicubic
       crop_pct: 1.0
-      mean: [0.485, 0.456, 0.406]
-      std: [0.229, 0.224, 0.225]
-    feature_layers: [levels.0, levels.1, levels.2, levels.3]
+      mean:
+      - 0.485
+      - 0.456
+      - 0.406
+      std:
+      - 0.229
+      - 0.224
+      - 0.225
+    feature_layers:
+    - levels.0
+    - levels.1
+    - levels.2
+    - levels.3
     mechanism_outputs: []
   hiera_tiny:
-    aliases: [hiera]
+    aliases:
+    - hiera
     track: modern_frontier_backbones
     role: hierarchical_control
     source:
@@ -350,17 +499,24 @@ models:
       model_name: hiera_tiny_224.mae_in1k_ft_in1k
       pretrained: true
     checkpoint:
-      url:
+      url: null
       filename: timm_pretrained_cache_snapshot
-      sha256:
+      sha256: null
       hash_policy: compute_and_lock_before_evidence
     preprocessing:
-      input_size: [224, 224]
+      input_size:
+      - 224
+      - 224
       source: official
-    feature_layers: [blocks.0, blocks.2, blocks.9, blocks.11]
+    feature_layers:
+    - blocks.0
+    - blocks.2
+    - blocks.9
+    - blocks.11
     mechanism_outputs: []
   swin_tiny:
-    aliases: [swin]
+    aliases:
+    - swin
     track: modern_frontier_backbones
     role: hierarchical_control
     source:
@@ -374,20 +530,33 @@ models:
       model_name: swin_tiny_patch4_window7_224.ms_in1k
       pretrained: true
     checkpoint:
-      url:
+      url: null
       filename: timm_pretrained_cache_snapshot
-      sha256:
+      sha256: null
       hash_policy: compute_and_lock_before_evidence
     preprocessing:
-      input_size: [224, 224]
+      input_size:
+      - 224
+      - 224
       interpolation: bicubic
       crop_pct: 0.9
-      mean: [0.485, 0.456, 0.406]
-      std: [0.229, 0.224, 0.225]
-    feature_layers: [layers.0, layers.1, layers.2, layers.3]
+      mean:
+      - 0.485
+      - 0.456
+      - 0.406
+      std:
+      - 0.229
+      - 0.224
+      - 0.225
+    feature_layers:
+    - layers.0
+    - layers.1
+    - layers.2
+    - layers.3
     mechanism_outputs: []
   swinv2_tiny_window8_256:
-    aliases: [swinv2]
+    aliases:
+    - swinv2
     track: modern_frontier_backbones
     role: hierarchical_control
     source:
@@ -400,116 +569,34 @@ models:
     adapter_config:
       model_name: swinv2_tiny_window8_256.ms_in1k
       pretrained: true
-      # A static shifted-window mask is undefined for the canonical 224px
-      # grid's 28x28 stage. timm's dynamic-size path pads windows internally
-      # and crops them back after attention.
-      canonical_model_kwargs: {img_size: 224, strict_img_size: false}
+      canonical_model_kwargs:
+        img_size: 224
+        strict_img_size: false
     checkpoint:
-      url:
+      url: null
       filename: timm_pretrained_cache_snapshot
-      sha256:
+      sha256: null
       hash_policy: snapshot_revision_and_hash_before_evidence
     preprocessing:
-      input_size: [256, 256]
+      input_size:
+      - 256
+      - 256
       interpolation: bicubic
       crop_pct: 0.9
-      mean: [0.485, 0.456, 0.406]
-      std: [0.229, 0.224, 0.225]
-    feature_layers: [layers.0, layers.1, layers.2, layers.3]
+      mean:
+      - 0.485
+      - 0.456
+      - 0.406
+      std:
+      - 0.229
+      - 0.224
+      - 0.225
+    feature_layers:
+    - layers.0
+    - layers.1
+    - layers.2
+    - layers.3
     mechanism_outputs: []
-  hat:
-    track: sequential_foveated_behavior
-    role: foveated_top_down_bottom_up_scanpaths
-    execution: cluster_required
-    source:
-      repository: https://github.com/cvlab-stonybrook/HAT.git
-      commit: 557205d3136a63120041c700ee717196a429e89b
-      license: MIT
-    environment: configs/external_models/environments/hat.yaml
-    adapter: hma.external.adapters:HATAdapter
-    adapter_status: implemented
-    checkpoint:
-      url: http://vision.cs.stonybrook.edu/~cvlab_download/HAT/pretrained_models/M2F_R50_MSDeformAttnPixelDecoder.pkl
-      filename: pretrained_models
-      additional_urls:
-        - http://vision.cs.stonybrook.edu/~cvlab_download/HAT/pretrained_models/M2F_R50.pkl
-        - http://vision.cs.stonybrook.edu/~cvlab_download/HAT/HAT_FV.pt
-      sha256:
-      access: official_release_assets
-      hash_policy: compute_and_lock_before_evidence
-    preprocessing:
-      source: official_demo
-      input_size: [320, 512]
-      geometry: direct_resize_stretch
-      mean: [0.485, 0.456, 0.406]
-      std: [0.229, 0.224, 0.225]
-      deterministic_condition: freeview_initial_center_greedy
-    adapter_config:
-      config_path: configs/coco_freeview_dense_SSL.json
-      hat_checkpoint: HAT_FV.pt
-      task_id: 0
-      max_fixations: 6
-      terminate_threshold: 0.75
-      fixed_horizon_probe_policy: counterfactual_after_predicted_termination_with_activity_mask
-    feature_layers:
-      - dorsal_embeddings
-      - high_res_feature_map
-      - decoder_query.step_0
-      - decoder_query.step_2
-      - decoder_query.step_4
-      - decoder_query.step_6
-      - visual_working_memory.step_0
-      - visual_working_memory.step_2
-      - visual_working_memory.step_4
-      - visual_working_memory.step_6
-    mechanism_outputs:
-      - scanpaths
-      - foveation_maps
-      - task_condition
-      - decoder_activity_mask
-      - decoder_probe_steps
-  scandiff:
-    track: sequential_foveated_behavior
-    role: stochastic_scanpath_diffusion
-    execution: linux_gpu
-    source:
-      repository: https://github.com/aimagelab/ScanDiff.git
-      commit: 9eff26cf2df140c09b868e7351f02d3797a37d1f
-      license: no_root_license_file_found_2026-06-16
-    environment: configs/external_models/environments/scandiff.yaml
-    adapter: hma.external.adapters:ScanDiffAdapter
-    adapter_status: implemented
-    adapter_config:
-      freeview_checkpoint: scandiff_freeview.pth
-      visual_search_checkpoint: scandiff_visualsearch.pth
-      condition_feature_model: vit_base_patch14_reg4_dinov2.lvd142m
-      condition_input_size: 518
-      condition_skip_tokens: 5
-      sampling_mode: official_reverse_diffusion
-      trajectory_anchors: [0.0, 0.33, 0.67, 1.0]
-      trajectory_iterations: [0, 330, 669, 999]
-      trajectory_diffusion_timesteps: [999, 669, 330, 0]
-      require_real_visual_search_target: true
-    checkpoint:
-      url: https://ailb-web.ing.unimore.it/publicfiles/ScanDiff_ICCV2025/checkpoints.zip
-      filename: checkpoints
-      additional_urls:
-        - https://github.com/aimagelab/ScanDiff/releases/download/v0.0.1/task_embeddings.npy
-      sha256:
-      hash_policy: snapshot_revision_and_hash_before_evidence
-    preprocessing:
-      source: official_hydra_config
-      image_conditioner: official_demo_dinov2_base_patch14_reg4_518
-      trajectory_sampling: official_reverse_diffusion
-    feature_layers:
-      - dit.final_block.trajectory_0pct
-      - dit.final_block.trajectory_33pct
-      - dit.final_block.trajectory_67pct
-      - dit.final_block.trajectory_100pct
-    mechanism_outputs:
-      - stochastic_scanpaths
-      - task_condition
-      - sampling_seed
   deepgaze_iie:
     track: sequential_foveated_behavior
     role: human_gaze_density
@@ -523,17 +610,18 @@ models:
     adapter_config:
       centerbias_path: data/precomputed/deepgaze/centerbias_mit1003.npy
     checkpoint:
-      url:
+      url: null
       filename: deepgaze_iie_release_checkpoint
-      sha256:
+      sha256: null
       hash_policy: compute_and_lock_before_evidence
     preprocessing:
       source: official_deepgaze
     feature_layers:
-      - ensemble_saliency_hidden
+    - ensemble_saliency_hidden
     latent_condition: image_only
     representation_construction: project_derived_stable_component_concat_not_native_ensemble_operation
-    mechanism_outputs: [human_gaze_density]
+    mechanism_outputs:
+    - human_gaze_density
   deepgaze_iii:
     track: sequential_foveated_behavior
     role: gaze_history_conditioned_scanpaths
@@ -551,57 +639,25 @@ models:
     checkpoint:
       url: https://github.com/matthias-k/DeepGaze/releases/download/v1.1.0/deepgaze3.pth
       filename: deepgaze3.pth
-      sha256:
+      sha256: null
       hash_policy: compute_and_lock_before_evidence
     preprocessing:
       source: official_deepgaze
     feature_layers:
-      - backbone_readout_input
-      - ensemble_saliency_hidden
+    - backbone_readout_input
+    - ensemble_saliency_hidden
     latent_condition: image_only_history_independent
     representation_construction: native_backbone_concat_plus_project_derived_stable_component_concat
     mechanism_outputs:
-      - conditional_next_fixation
-      - scanpaths
-      - fixation_count
-      - history_length
-      - stopping_behavior
-      - scanpath_length
-  deepgaze_msdb:
-    paper1_status: archival_excluded
-    paper1_exclusion_reason: duplicated_backbones_noncomparable_whole_model_and_disproportionate_runtime
-    track: sequential_foveated_behavior
-    role: human_gaze_density
-    source:
-      repository: https://github.com/matthias-k/DeepGaze.git
-      commit: package:deepgaze-pytorch==1.2.1
-      license: MIT
-    environment: configs/external_models/environments/deepgaze.yaml
-    adapter: hma.external.adapters:DeepGazeMSDBAdapter
-    adapter_status: implemented
-    adapter_config:
-      centerbias_path: data/precomputed/deepgaze/centerbias_mit1003.npy
-      pixel_per_dva: 21.7
-      dataset:
-    checkpoint:
-      url: https://github.com/matthias-k/DeepGaze/releases/download/v1.2.0/deepgazemsdb.pth
-      filename: deepgazemsdb.pth
-      sha256:
-      hash_policy: compute_and_lock_before_evidence
-    preprocessing:
-      source: official_deepgaze_msdb
-      pixel_range: [0, 255]
-      centerbias: data/precomputed/deepgaze/centerbias_mit1003.npy
-      pixel_per_dva: 21.7
-      dataset: averaged_unknown_dataset
-    feature_layers:
-      - features
-      - features.backbone.feature_extractors.CLIP
-      - features.backbone.feature_extractors.DINOv2
-      - saliency_network.conv4
-    mechanism_outputs: [human_gaze_density]
+    - conditional_next_fixation
+    - scanpaths
+    - fixation_count
+    - history_length
+    - stopping_behavior
+    - scanpath_length
   adaptivenn_deit_small:
-    aliases: [adaptivenn]
+    aliases:
+    - adaptivenn
     track: sequential_foveated_behavior
     role: active_foveated_policy
     source:
@@ -634,64 +690,32 @@ models:
     checkpoint:
       url: https://drive.google.com/file/d/1OIPZyTozJatdd40VZKaJHsw0ShaujQ0Y/view?usp=sharing
       filename: adaptivenn_deit_small_checkpoint
-      sha256:
+      sha256: null
       hash_policy: compute_and_lock_before_evidence
     preprocessing:
       source: official_adaptivenn
-      resize_size: [311, 311]
-      input_size: [288, 288]
+      resize_size:
+      - 311
+      - 311
+      input_size:
+      - 288
+      - 288
       crop_pct: 0.925
       interpolation: bicubic
-      mean: [0.485, 0.456, 0.406]
-      std: [0.229, 0.224, 0.225]
-    feature_layers: [state_after_0, state_after_1, state_after_2, state_after_4]
+      mean:
+      - 0.485
+      - 0.456
+      - 0.406
+      std:
+      - 0.229
+      - 0.224
+      - 0.225
+    feature_layers:
+    - state_after_0
+    - state_after_1
+    - state_after_2
+    - state_after_4
     latent_token_policy: already_patch_only_no_cls
     mechanism_outputs:
-      - selected_glimpses
-      - high_resolution_sampled_area
-  semba:
-    track: sequential_foveated_behavior
-    role: semantic_bayesian_scanpaths
-    source:
-      repository: https://github.com/vislab-tecnico-lisboa/SemBA.git
-      commit: PIN_REQUIRED
-      license: CC0-1.0
-    environment: configs/external_models/environments/source_unavailable.yaml
-    adapter: hma.external.adapters:SemBAAdapter
-    adapter_status: unavailable_no_released_model_artifact
-    checkpoint:
-      url: unavailable_no_released_model_artifact
-      filename: no_released_model_artifact
-      sha256:
-      hash_policy: compute_and_lock_before_evidence
-    preprocessing:
-      source: unresolved_official_api
-    feature_layers: [detector_features, semantic_belief_state]
-    mechanism_outputs:
-      - fixation_count
-      - selected_glimpses
-      - stopping_behavior
-      - high_resolution_sampled_area
-  semba_fast:
-    track: sequential_foveated_behavior
-    role: semantic_bayesian_foveated_scanpaths
-    source:
-      repository: https://github.com/vislab-tecnico-lisboa/SemBA.git
-      commit: PIN_REQUIRED
-      license: CC0-1.0
-    environment: configs/external_models/environments/source_unavailable.yaml
-    adapter: hma.external.adapters:SemBAFastAdapter
-    adapter_status: unavailable_no_released_model_artifact
-    checkpoint:
-      url: unavailable_no_released_model_artifact
-      filename: no_released_model_artifact
-      sha256:
-      hash_policy: compute_and_lock_before_evidence
-    preprocessing:
-      source: unresolved_official_api
-    feature_layers: [detector_features, semantic_belief_state]
-    mechanism_outputs:
-      - fixation_count
-      - selected_glimpses
-      - stopping_behavior
-      - high_resolution_sampled_area
+    - selected_glimpses
+    - high_resolution_sampled_area

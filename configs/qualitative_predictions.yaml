@@ -1,0 +1,58 @@
+schema_version: hma.paper1.preliminary_subfigures_local.v1
+version: 1.0.0
+specified_on: 2026-08-08
+
+parent_layout_config: configs/figure_sources.yaml
+
+controlling_analysis_bundle:
+  manifest: results/analysis/freeze/manifest.json
+  analysis_bundle_id: c6ff4565906b3d15eb454daead97efeac54c2aa548b06817ad2dd031360abb75
+
+decisions:
+  output_form: standalone_subfigures
+  preserve_composites_as_internal_layout_reference: true
+  embedded_panel_letters: false
+  embedded_preliminary_watermark: false
+  example_image_display_label: Example image
+  display_coco_identifier_inside_panels: false
+  figure1_predicted_measured_cortical_pair: local_ready
+  figure2_dinov2_depths:
+    early: blocks.2
+    depth2: blocks.5
+    depth3: blocks.8
+    late: blocks.11
+  figure2c_status: local_ready
+  figure2c_display: paired_freeview_search_density_shared_scale
+  figure2d_display: paired_flattened_stream_roi_task_maps_shared_scale
+  figure2e_display: single_paired_roi_dot_plot
+  figure3c_display: matched_freeview_and_search_15_roi_by_4_participant_matrices
+  figure3c_group_headers:
+    - early_visual
+    - dorsal_lateral_parietal
+    - ventral
+    - category_selective
+  figure2f_display: large_flat_preferred_depth_map
+  figure3d_status: approved_pending_local_render
+  figure3d_display: four_layerwise_accuracy_panels_with_four_inflated_views_above_flattened_pair
+  figure3e_model_panel: complete_frozen_15_model_panel
+  figure3e_adaptivenn_display: neutral_open_marker
+  figure4d_stage_display: discrete_ordered_scale
+  figure4d_highlight_model: none
+  neural_surface_displays: replace_in_place_with_smooth_shaded_3d
+  figure3_model_system_table: removed_from_figure
+  compact_export_standard:
+    retain_title: true
+    include_subtitle: false
+    embedded_panel_letters: false
+    tight_crop_padding_inches: 0.02
+    composition_role: manually_assembled_subfigure_asset
+
+display:
+  png_dpi: 300
+  output_formats:
+    - png
+    - pdf
+  background: white
+
+output_root: results/qualitative_predictions
+refuse_overwrite: true

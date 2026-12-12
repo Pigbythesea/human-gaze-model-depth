@@ -1,0 +1,80 @@
+schema_version: hma.paper1.neural_surface_targets.v1
+version: 1.0.0
+specified_on: 2026-08-08
+
+controlling_analysis_bundle:
+  manifest: results/analysis/freeze/manifest.json
+  analysis_bundle_id: c6ff4565906b3d15eb454daead97efeac54c2aa548b06817ad2dd031360abb75
+  neural_component: neural
+  neural_subject_roi_table: neural_subject_roi.csv
+  neural_target_calibration_table: neural_target_calibration.csv
+  neural_target_file_audit: neural_target_file_audit.csv
+
+source_archive:
+  path: results/paper1_figure_assets_remote_v1/dinov2_canonical_subj01_target_scores.tgz
+  sha256: c5ab0444a8513a21118b3cfc4e815cefad50dda80c606045e8739a2743a069a8
+  member_root: results/fits/neural_encoding/cells/vit_small_patch14_dinov2/canonical_letterbox_14x14/seed_123
+  expected_rois:
+    - V1
+    - V2
+    - V3
+    - body
+    - early
+    - face
+    - hV4
+    - lateral
+    - midlateral
+    - midparietal
+    - midventral
+    - parietal
+    - place
+    - ventral
+    - word
+  filename: encoding_target_scores.csv
+
+selection:
+  model_id: vit_small_patch14_dinov2
+  subject_id: subj01
+  preprocessing_profile: canonical_letterbox_14x14
+  representation_id: p1.vit_small_patch14_dinov2.canonical.a3
+  canonical_representation_id: p1.vit_small_patch14_dinov2.canonical.a3
+  anchor: a3
+  layer: blocks.8
+  split_seed: 123
+  split_id: shared_stimulus_a59b8d6b5b5dd068
+  n_train: 7873
+  n_validation: 1575
+  n_test: 1968
+  expected_representations_per_file:
+    - p1.vit_small_patch14_dinov2.canonical.a1
+    - p1.vit_small_patch14_dinov2.canonical.a2
+    - p1.vit_small_patch14_dinov2.canonical.a3
+    - p1.vit_small_patch14_dinov2.canonical.a4
+
+surface_mapping:
+  atlas: streams
+  roi_mask_root: data/raw/nsd_algonauts/subj01/roi_masks
+  mapping: mapping_streams.npy
+  hemispheres: [lh, rh]
+  challenge_mask_pattern: "{hemisphere}.streams_challenge_space.npy"
+  fsaverage_mask_pattern: "{hemisphere}.streams_fsaverage_space.npy"
+  fsaverage_inclusion_pattern: "{hemisphere}.all-vertices_fsaverage_space.npy"
+  selected_rois:
+    - early
+    - midventral
+    - midlateral
+    - midparietal
+    - ventral
+    - lateral
+    - parietal
+  response_concatenation_order: [lh, rh]
+  expected_fsaverage_vertices_per_hemisphere: 163842
+
+validation:
+  aggregate_absolute_tolerance: 0.0000005
+  require_member_hash_match_to_frozen_audit: true
+  require_challenge_fsaverage_mask_identity: true
+  require_all_valid_target_rows: true
+
+output_root: results/cortical_display
+refuse_overwrite: true

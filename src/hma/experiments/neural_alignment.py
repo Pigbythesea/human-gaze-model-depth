@@ -85,7 +85,7 @@ _FIXED_REPRESENTATION_IDENTITY_FIELDS = (
 )
 
 
-def run_neural_alignment(config_path: str | Path) -> dict[str, Any]:
+def fit_cortical(config_path: str | Path) -> dict[str, Any]:
     """Run legacy neural alignment or fixed-representation publication encoding."""
     config = load_experiment_config(config_path)
     output_dir = ensure_dir(resolve_path(config["output"]["dir"]))

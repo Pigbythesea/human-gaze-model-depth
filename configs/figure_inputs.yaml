@@ -1,0 +1,43 @@
+schema_version: hma.paper1.figure_panels.v3
+version: 3.1.0
+specified_on: 2026-08-25
+
+output_root: results/figure_inputs
+
+publication_materials:
+  root: results/publication_tables/final
+
+task_representation_axis:
+  path: results/analysis/task_analysis/task_representation_axis.csv
+
+behavioral_replay:
+  preliminary_panel_root: results/qualitative_predictions
+  parent_layout_config: configs/figure_sources.yaml
+  task_example_candidate: 10
+  freeview_depth_candidate: 7
+
+neural_inputs:
+  subject_roi: results/analysis/neural/neural_subject_roi.csv
+
+neural_surfaces:
+  archive: results/qualitative_predictions/dinov2_canonical_subj01_target_scores.tgz
+  archive_checksum: results/qualitative_predictions/dinov2_canonical_subj01_target_scores.tgz.sha256
+  config: configs/cortical_display.yaml
+  geometry: data/raw/nsd_algonauts/fsaverage_display_geometry.npz
+  geometry_manifest: data/raw/nsd_algonauts/fsaverage_display_geometry_manifest.json
+
+reusable_panels:
+  fig1_a_freeview_fixations: figure1_a_example_freeview_fixations
+  fig1_b_search_fixations: figure1_b_example_search_fixations
+  fig1_c_predicted_cortical_response: figure1_c_predicted_cortical_response
+  fig1_d_measured_cortical_response: figure1_d_measured_cortical_response
+
+display:
+  png_dpi: 300
+  output_formats:
+    - png
+    - pdf
+  background: white
+  embedded_panel_letters: false
+  compose_numbered_figures: false
+  minimum_body_font_points: 8.0

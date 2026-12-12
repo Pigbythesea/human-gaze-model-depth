@@ -14,9 +14,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-CANONICAL = ROOT / 'outputs/paper1_analysis_v2'
-ADDITIONS = ROOT / 'outputs/paper1_scientific_adjustments_v1'
-TABLES = ROOT / 'outputs/paper1_publication_materials/c6ff4565906b3d15_amended_v2'
+CANONICAL = ROOT / 'results/analysis'
+ADDITIONS = ROOT / 'results/references'
+TABLES = ROOT / 'results/publication_tables/final'
 
 
 def sha256(path):
@@ -42,7 +42,7 @@ def verify():
             if sha256(folder / item['path']) != item['sha256']:
                 raise ValueError(f'Addition checksum mismatch: {folder / item["path"]}')
             checked += 1
-    release_manifest = ROOT / 'provenance/release_files.json'
+    release_manifest = ROOT / 'checksums.json'
     if release_manifest.exists():
         for item in json.loads(release_manifest.read_text())['files']:
             if sha256(ROOT / item['path']) != item['sha256']:
@@ -87,7 +87,7 @@ def run(script, *args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('step', choices=['verify', 'tables', 'statistics', 'regional', 'compare'])
+    parser.add_argument('step', choices=['verify', 'tables', 'statistics', 'regional', 'supplement', 'compare'])
     parser.add_argument('--output', type=Path, default=ROOT / 'reproduced')
     args = parser.parse_args()
     output = args.output.resolve()
@@ -95,24 +95,27 @@ def main():
         verify()
         return
     output.mkdir(parents=True, exist_ok=True)
+    if args.step == 'supplement':
+        run('reproduce_supplement_checks.py', '--output', output / 'supplement')
+        return
     if args.step == 'tables':
-        run('generate_paper1_final_publication_materials.py', '--output-root', output / 'publication_tables')
+        run('publication_tables.py', '--output-root', output / 'publication_tables')
     elif args.step == 'statistics':
-        run('analyze_paper1_cross_axis_v2.py', '--output-root', output / 'cross_axis')
-        run('analyze_paper1_task_v2.py', '--output-root', output / 'task_analysis')
+        run('depth_alignment.py', '--output-root', output / 'cross_axis')
+        run('task_effects.py', '--output-root', output / 'task_analysis')
     elif args.step == 'regional':
-        config = yaml.safe_load((ROOT / 'configs/paper1_task_individual_roi_layer_v1.yaml').read_text())
-        target = output / 'task_individual_roi_layer_v1'
+        config = yaml.safe_load((ROOT / 'configs/regional_depth.yaml').read_text())
+        target = output / 'regional_depth'
         if target.exists():
             raise FileExistsError(f'Use a fresh output directory: {target}')
         config['output_root'] = str(target)
         temporary_config = output / 'regional_config.yaml'
         temporary_config.write_text(yaml.safe_dump(config, sort_keys=False))
-        run('analyze_paper1_task_individual_roi_layer_v1.py', '--config', temporary_config)
+        run('regional_depth.py', '--config', temporary_config)
     report = {}
     for name, reference in [('publication_tables', TABLES), ('cross_axis', CANONICAL / 'cross_axis'),
                             ('task_analysis', CANONICAL / 'task_analysis'),
-                            ('task_individual_roi_layer_v1', ADDITIONS / 'task_individual_roi_layer_v1')]:
+                            ('regional_depth', ADDITIONS / 'regional_depth')]:
         if (output / name).is_dir():
             report[name] = compare(reference, output / name)
     if not report:

@@ -1,31 +1,40 @@
 schema_version: hma.external.publication_registry.v1
-paper1_admission_policy:
-  source_of_truth: configs/paper1_representation_contract.yaml
-  operational_basis: prior_successful_cluster_execution_user_attested
-  local_certification_fields: legacy_metadata_not_an_admission_gate
 models:
   resnet50:
     family: ResNet
     model_role: general_visual_representation
     setup_kind: runtime
     runtime_model_id: resnet50
-    input_modes: [image_only]
+    input_modes:
+    - image_only
     deterministic_condition: image_only_center_crop
-    behavioral_outputs: [posthoc_attribution_map]
-    latent_outputs: [layer1, layer2, layer3, layer4]
+    behavioral_outputs:
+    - posthoc_attribution_map
+    latent_outputs:
+    - layer1
+    - layer2
+    - layer3
+    - layer4
     resource_outputs: []
     paper_evidence_status: adapter_in_progress
     setup_command: python scripts/certify_local_publication_models.py --models resnet50
-    report_command: python scripts/certify_local_publication_models.py --models resnet50 --report-only
+    report_command: python scripts/certify_local_publication_models.py --models resnet50
+      --report-only
   convnext_tiny:
     family: ConvNeXt
     model_role: general_visual_representation
     setup_kind: runtime
     runtime_model_id: convnext_tiny
-    input_modes: [image_only]
+    input_modes:
+    - image_only
     deterministic_condition: image_only_center_crop
-    behavioral_outputs: [posthoc_attribution_map]
-    latent_outputs: [stages.0, stages.1, stages.2, stages.3]
+    behavioral_outputs:
+    - posthoc_attribution_map
+    latent_outputs:
+    - stages.0
+    - stages.1
+    - stages.2
+    - stages.3
     resource_outputs: []
     paper_evidence_status: adapter_in_progress
   vit_base_patch16_224:
@@ -33,47 +42,76 @@ models:
     model_role: general_visual_representation
     setup_kind: runtime
     runtime_model_id: vit_base_patch16_224
-    input_modes: [image_only]
+    input_modes:
+    - image_only
     deterministic_condition: image_only_center_crop
-    behavioral_outputs: [posthoc_attribution_map]
-    latent_outputs: [blocks.2, blocks.5, blocks.8, blocks.11]
+    behavioral_outputs:
+    - posthoc_attribution_map
+    latent_outputs:
+    - blocks.2
+    - blocks.5
+    - blocks.8
+    - blocks.11
     resource_outputs: []
     paper_evidence_status: adapter_in_progress
     setup_command: python scripts/certify_local_publication_models.py --models vit_base_patch16_224
-    report_command: python scripts/certify_local_publication_models.py --models vit_base_patch16_224 --report-only
+    report_command: python scripts/certify_local_publication_models.py --models vit_base_patch16_224
+      --report-only
   deit_small_static:
     family: DeiT
     model_role: general_visual_representation|generic_efficient_computation
     setup_kind: runtime
     runtime_model_id: deit_small_static
-    input_modes: [image_only]
+    input_modes:
+    - image_only
     deterministic_condition: image_only_crop_pct_0_875
-    behavioral_outputs: [full_token_map, posthoc_attribution_map]
-    latent_outputs: [blocks.2, blocks.5, blocks.8, blocks.11]
-    resource_outputs: [full_token_mask, realized_token_counts]
+    behavioral_outputs:
+    - full_token_map
+    - posthoc_attribution_map
+    latent_outputs:
+    - blocks.2
+    - blocks.5
+    - blocks.8
+    - blocks.11
+    resource_outputs:
+    - full_token_mask
+    - realized_token_counts
     paper_evidence_status: adapter_certified
   vit_small_patch14_dinov2:
     family: DINOv2
     model_role: self_supervised_dense_feature
     setup_kind: runtime
     runtime_model_id: vit_small_patch14_dinov2
-    input_modes: [image_only]
+    input_modes:
+    - image_only
     deterministic_condition: image_only_official_preprocess
-    behavioral_outputs: [posthoc_attribution_map]
-    latent_outputs: [blocks.2, blocks.5, blocks.8, blocks.11]
+    behavioral_outputs:
+    - posthoc_attribution_map
+    latent_outputs:
+    - blocks.2
+    - blocks.5
+    - blocks.8
+    - blocks.11
     resource_outputs: []
     paper_evidence_status: adapter_in_progress
     setup_command: python scripts/certify_local_publication_models.py --models vit_small_patch14_dinov2
-    report_command: python scripts/certify_local_publication_models.py --models vit_small_patch14_dinov2 --report-only
+    report_command: python scripts/certify_local_publication_models.py --models vit_small_patch14_dinov2
+      --report-only
   dinov3_small_patch16:
     family: DINOv3
     model_role: self_supervised_dense_feature
     setup_kind: runtime
     runtime_model_id: dinov3_small_patch16
-    input_modes: [image_only]
+    input_modes:
+    - image_only
     deterministic_condition: image_only_official_preprocess
-    behavioral_outputs: [posthoc_attribution_map]
-    latent_outputs: [blocks.2, blocks.5, blocks.8, blocks.11]
+    behavioral_outputs:
+    - posthoc_attribution_map
+    latent_outputs:
+    - blocks.2
+    - blocks.5
+    - blocks.8
+    - blocks.11
     resource_outputs: []
     paper_evidence_status: adapter_in_progress
   vit_base_patch16_clip_224:
@@ -81,23 +119,36 @@ models:
     model_role: openclip_laion_initialization_imagenet12k_1k_finetuned
     setup_kind: runtime
     runtime_model_id: vit_base_patch16_clip_224
-    input_modes: [image_only]
+    input_modes:
+    - image_only
     deterministic_condition: image_only_vision_encoder
-    behavioral_outputs: [posthoc_attribution_map]
-    latent_outputs: [blocks.2, blocks.5, blocks.8, blocks.11]
+    behavioral_outputs:
+    - posthoc_attribution_map
+    latent_outputs:
+    - blocks.2
+    - blocks.5
+    - blocks.8
+    - blocks.11
     resource_outputs: []
     paper_evidence_status: adapter_in_progress
     setup_command: python scripts/certify_local_publication_models.py --models vit_base_patch16_clip_224
-    report_command: python scripts/certify_local_publication_models.py --models vit_base_patch16_clip_224 --report-only
+    report_command: python scripts/certify_local_publication_models.py --models vit_base_patch16_clip_224
+      --report-only
   siglip_base_patch16:
     family: SigLIP
     model_role: VLM_semantic
     setup_kind: runtime
     runtime_model_id: siglip_base_patch16
-    input_modes: [image_only]
+    input_modes:
+    - image_only
     deterministic_condition: image_only_official_processor
-    behavioral_outputs: [posthoc_attribution_map]
-    latent_outputs: [encoder.layers.2, encoder.layers.5, encoder.layers.8, encoder.layers.11]
+    behavioral_outputs:
+    - posthoc_attribution_map
+    latent_outputs:
+    - encoder.layers.2
+    - encoder.layers.5
+    - encoder.layers.8
+    - encoder.layers.11
     resource_outputs: []
     paper_evidence_status: adapter_in_progress
   mambavision_t:
@@ -105,10 +156,16 @@ models:
     model_role: hierarchical_hybrid_efficient_architecture
     setup_kind: runtime
     runtime_model_id: mambavision_t
-    input_modes: [image_only]
+    input_modes:
+    - image_only
     deterministic_condition: image_only_official_preprocess
-    behavioral_outputs: [posthoc_attribution_map]
-    latent_outputs: [levels.0, levels.1, levels.2, levels.3]
+    behavioral_outputs:
+    - posthoc_attribution_map
+    latent_outputs:
+    - levels.0
+    - levels.1
+    - levels.2
+    - levels.3
     resource_outputs: []
     paper_evidence_status: adapter_in_progress
   hiera_tiny:
@@ -116,10 +173,16 @@ models:
     model_role: hierarchical_hybrid_efficient_architecture
     setup_kind: runtime
     runtime_model_id: hiera_tiny
-    input_modes: [image_only]
+    input_modes:
+    - image_only
     deterministic_condition: image_only_official_preprocess
-    behavioral_outputs: [posthoc_attribution_map]
-    latent_outputs: [blocks.0, blocks.2, blocks.9, blocks.11]
+    behavioral_outputs:
+    - posthoc_attribution_map
+    latent_outputs:
+    - blocks.0
+    - blocks.2
+    - blocks.9
+    - blocks.11
     resource_outputs: []
     paper_evidence_status: adapter_in_progress
   swin_tiny_patch4_window7_224:
@@ -127,23 +190,36 @@ models:
     model_role: hierarchical_hybrid_efficient_architecture
     setup_kind: runtime
     runtime_model_id: swin_tiny
-    input_modes: [image_only]
+    input_modes:
+    - image_only
     deterministic_condition: image_only_native_224
-    behavioral_outputs: [posthoc_attribution_map]
-    latent_outputs: [layers.0, layers.1, layers.2, layers.3]
+    behavioral_outputs:
+    - posthoc_attribution_map
+    latent_outputs:
+    - layers.0
+    - layers.1
+    - layers.2
+    - layers.3
     resource_outputs: []
     paper_evidence_status: adapter_in_progress
     setup_command: python scripts/certify_local_publication_models.py --models swin_tiny
-    report_command: python scripts/certify_local_publication_models.py --models swin_tiny --report-only
+    report_command: python scripts/certify_local_publication_models.py --models swin_tiny
+      --report-only
   swinv2_tiny_window8_256:
     family: SwinV2
     model_role: hierarchical_hybrid_efficient_architecture
     setup_kind: runtime
     runtime_model_id: swinv2_tiny_window8_256
-    input_modes: [image_only]
+    input_modes:
+    - image_only
     deterministic_condition: image_only_native_256
-    behavioral_outputs: [posthoc_attribution_map]
-    latent_outputs: [layers.0, layers.1, layers.2, layers.3]
+    behavioral_outputs:
+    - posthoc_attribution_map
+    latent_outputs:
+    - layers.0
+    - layers.1
+    - layers.2
+    - layers.3
     resource_outputs: []
     paper_evidence_status: adapter_in_progress
   dynamicvit_deit_small_keep_0_7:
@@ -151,154 +227,102 @@ models:
     model_role: generic_efficient_computation
     setup_kind: runtime
     runtime_model_id: dynamicvit_deit_small_keep_0_7
-    input_modes: [image_only]
+    input_modes:
+    - image_only
     deterministic_condition: image_only_crop_pct_0_875
-    behavioral_outputs: [token_retention_map]
-    latent_outputs: [blocks.2, blocks.5, blocks.8, blocks.11]
-    resource_outputs: [retained_original_token_indices, prediction_masks, realized_token_counts]
+    behavioral_outputs:
+    - token_retention_map
+    latent_outputs:
+    - blocks.2
+    - blocks.5
+    - blocks.8
+    - blocks.11
+    resource_outputs:
+    - retained_original_token_indices
+    - prediction_masks
+    - realized_token_counts
     paper_evidence_status: adapter_certified
   tome_deit_small_r13:
     family: ToMe
     model_role: generic_efficient_computation
     setup_kind: runtime
     runtime_model_id: tome_deit_small_r13
-    input_modes: [image_only]
+    input_modes:
+    - image_only
     deterministic_condition: image_only_crop_pct_0_875
-    behavioral_outputs: [token_merge_map]
-    latent_outputs: [blocks.2, blocks.5, blocks.8, blocks.11]
-    resource_outputs: [token_source_assignments, realized_token_counts]
+    behavioral_outputs:
+    - token_merge_map
+    latent_outputs:
+    - blocks.2
+    - blocks.5
+    - blocks.8
+    - blocks.11
+    resource_outputs:
+    - token_source_assignments
+    - realized_token_counts
     paper_evidence_status: adapter_certified
   deepgaze_iie:
     family: DeepGaze
     model_role: human_gaze_prediction
     setup_kind: runtime
     runtime_model_id: deepgaze_iie
-    input_modes: [image_only]
+    input_modes:
+    - image_only
     deterministic_condition: image_latent_history_independent_center_bias_output_diagnostic_only
-    behavioral_outputs: [human_gaze_density]
+    behavioral_outputs:
+    - human_gaze_density
     latent_outputs:
-      - ensemble_saliency_hidden
+    - ensemble_saliency_hidden
     resource_outputs: []
     paper_evidence_status: adapter_in_progress
     setup_command: python scripts/certify_local_publication_models.py --models deepgaze_iie
-    report_command: python scripts/certify_local_publication_models.py --models deepgaze_iie --report-only
+    report_command: python scripts/certify_local_publication_models.py --models deepgaze_iie
+      --report-only
   deepgaze_iii:
     family: DeepGaze
     model_role: human_gaze_prediction
     setup_kind: runtime
     runtime_model_id: deepgaze_iii
-    input_modes: [image_only, gaze_history_conditioned, scanpath]
+    input_modes:
+    - image_only
+    - gaze_history_conditioned
+    - scanpath
     deterministic_condition: image_latents_history_independent_diagnostics_center_nan_nan_nan
-    behavioral_outputs: [conditional_next_fixation, generated_scanpath]
+    behavioral_outputs:
+    - conditional_next_fixation
+    - generated_scanpath
     latent_outputs:
-      - backbone_readout_input
-      - ensemble_saliency_hidden
-    resource_outputs: [fixation_count, history_length, stopping_behavior, scanpath_length]
+    - backbone_readout_input
+    - ensemble_saliency_hidden
+    resource_outputs:
+    - fixation_count
+    - history_length
+    - stopping_behavior
+    - scanpath_length
     paper_evidence_status: adapter_in_progress
     setup_command: python scripts/certify_local_publication_models.py --models deepgaze_iii
-    report_command: python scripts/certify_local_publication_models.py --models deepgaze_iii --report-only
-  hat:
-    family: HAT
-    model_role: human_gaze_prediction|human_gaze_inspired_foveated
-    setup_kind: runtime
-    runtime_model_id: hat
-    input_modes: [image_only, task_conditioned, gaze_history_conditioned, scanpath, foveated, active_vision]
-    deterministic_condition: official_freeview_fixed_horizon_counterfactual_after_termination_with_activity_mask
-    behavioral_outputs: [conditional_next_fixation, generated_scanpath, termination]
-    latent_outputs:
-      - dorsal_embeddings
-      - high_res_feature_map
-      - decoder_query.step_0
-      - decoder_query.step_2
-      - decoder_query.step_4
-      - decoder_query.step_6
-      - visual_working_memory.step_0
-      - visual_working_memory.step_2
-      - visual_working_memory.step_4
-      - visual_working_memory.step_6
-    resource_outputs: [fixation_count, selected_glimpses, stopping_behavior, high_resolution_sampled_area, decoder_activity_mask, decoder_probe_steps]
-    paper_evidence_status: adapter_in_progress
-  scandiff_freeview:
-    family: ScanDiff
-    model_role: human_gaze_prediction
-    setup_kind: runtime
-    runtime_model_id: scandiff
-    input_modes: [image_only, scanpath, stochastic]
-    deterministic_condition: official_reverse_diffusion_iterations_0_330_669_999_timesteps_999_669_330_0_seeded
-    behavioral_outputs: [generated_scanpath]
-    latent_outputs: [dit.final_block.trajectory_0pct, dit.final_block.trajectory_33pct, dit.final_block.trajectory_67pct, dit.final_block.trajectory_100pct]
-    resource_outputs: [scanpath_length, diffusion_steps, sampling_seed]
-    paper_evidence_status: adapter_in_progress
-  scandiff_visual_search:
-    family: ScanDiff
-    model_role: human_gaze_prediction
-    setup_kind: runtime
-    runtime_model_id: scandiff
-    input_modes: [image_only, task_conditioned, scanpath, stochastic]
-    deterministic_condition: official_reverse_diffusion_real_target_category_only
-    behavioral_outputs: [text_conditioned_generated_scanpath]
-    latent_outputs: [dit.final_block.trajectory_0pct, dit.final_block.trajectory_33pct, dit.final_block.trajectory_67pct, dit.final_block.trajectory_100pct]
-    resource_outputs: [scanpath_length, diffusion_steps, sampling_seed]
-    paper_evidence_status: adapter_in_progress
+    report_command: python scripts/certify_local_publication_models.py --models deepgaze_iii
+      --report-only
   adaptivenn_deit_small:
     family: AdaptiveNN
     model_role: human_gaze_inspired_efficient_foveated
     setup_kind: runtime
     runtime_model_id: adaptivenn_deit_small
-    input_modes: [image_only, foveated, active_vision]
+    input_modes:
+    - image_only
+    - foveated
+    - active_vision
     deterministic_condition: deterministic_true_four_glimpse_updates_no_synthetic_stopping
-    behavioral_outputs: [selected_glimpse_map, stopping_trace]
-    latent_outputs: [state_after_0, state_after_1, state_after_2, state_after_4]
-    resource_outputs: [selected_glimpses, stopping_behavior, high_resolution_sampled_area]
+    behavioral_outputs:
+    - selected_glimpse_map
+    - stopping_trace
+    latent_outputs:
+    - state_after_0
+    - state_after_1
+    - state_after_2
+    - state_after_4
+    resource_outputs:
+    - selected_glimpses
+    - stopping_behavior
+    - high_resolution_sampled_area
     paper_evidence_status: adapter_in_progress
-  center_prior:
-    family: Control
-    model_role: spatial_prior_and_task_prior_control
-    setup_kind: builtin
-    implementation_status: ready
-    input_modes: [image_only]
-    deterministic_condition: fixed_analytic_map
-    behavioral_outputs: [center_prior]
-    latent_outputs: []
-    resource_outputs: []
-    paper_evidence_status: diagnostic_only
-  random_baseline:
-    family: Control
-    model_role: spatial_prior_and_task_prior_control
-    setup_kind: builtin
-    implementation_status: ready
-    input_modes: [image_only, stochastic]
-    deterministic_condition: seed_123_per_image
-    behavioral_outputs: [random_baseline]
-    latent_outputs: []
-    resource_outputs: [sampling_seed]
-    paper_evidence_status: diagnostic_only
-  empirical_spatial_prior:
-    family: Control
-    model_role: spatial_prior_and_task_prior_control
-    setup_kind: builtin
-    implementation_status: ready
-    resolution: leakage-safe training-split prior implemented
-    input_modes: [image_only]
-    deterministic_condition: training_split_only
-    behavioral_outputs: [empirical_spatial_prior]
-    latent_outputs: []
-    resource_outputs: []
-    paper_evidence_status: diagnostic_only
-  coco_search18_task_prior:
-    family: Control
-    model_role: spatial_prior_and_task_prior_control
-    setup_kind: builtin
-    implementation_status: ready
-    input_modes: [image_only, task_conditioned]
-    deterministic_condition: training_split_target_task
-    behavioral_outputs: [task_prior]
-    latent_outputs: []
-    resource_outputs: []
-    paper_evidence_status: diagnostic_only
-archival_exclusions:
-  deepgaze_msdb:
-    runtime_model_id: deepgaze_msdb
-    status: excluded_from_all_paper1_evidence_and_jobs
-    preserve: [runtime_adapter, checkpoint_lock, historical_outputs]
-    reason: duplicated_backbones_noncomparable_whole_model_and_disproportionate_runtime

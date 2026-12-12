@@ -35,7 +35,7 @@ DEFAULT_EXPERIMENT_CONFIG: dict[str, Any] = {
     },
     "metrics": [],
     "output": {
-        "dir": "outputs/default",
+        "dir": "results/default",
     },
 }
 

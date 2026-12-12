@@ -1,4 +1,4 @@
-"""Render corrected v4 figures with original panel geometry and frozen scores."""
+"""Render the main and supplementary publication figures."""
 from pathlib import Path
 import argparse, dataclasses, hashlib, importlib.util, json, sys
 HERE=Path(__file__).resolve().parent
@@ -15,11 +15,11 @@ from examples import ExampleData, architecture_panel, free_panel, task_panel, fu
 from figure_style import configure, finish, FREE, SEARCH, CORTEX, STAGES, INK, FONT
 from matplotlib.transforms import Bbox
 from chart_style import style as apply_chart_style, final_scale, stage_label
-spec=importlib.util.spec_from_file_location('release_v3_cortical',HERE/'renderers/cortical_renderer.py')
+spec=importlib.util.spec_from_file_location('cortical_renderer',HERE/'renderers/cortical_renderer.py')
 cortical=importlib.util.module_from_spec(spec);spec.loader.exec_module(cortical)
 full.configure_matplotlib();configure()
 full.ANCHOR_COLORS.update(STAGES)
-from scripts import paper1_cortical_rendering as cortical_style
+from publication import cortical_surface as cortical_style
 cortical_style.DEPTH_COLORS=tuple(STAGES.values())
 full.DEPTH_COLORS=tuple(STAGES.values())
 full.base.FREEVIEW=FREE;full.base.SEARCH=SEARCH
@@ -355,7 +355,7 @@ def figure5(db,selections):
     save(fig,'figure5_depth_profiles',{'image_id':row.image_id,'models':15,'stages_per_model':4,
         'prediction_arrays':{m:digest(db.maps(m,row.image_id)) for m in ['resnet50','vit_small_patch14_dinov2']},'qualitative_example_reselected':False})
 def supplementary(db,selections):
-    from scripts import generate_paper1_supplement_v1 as supp
+    from scripts import supplementary_figures as supp
     data=supp.load_data();supp.OUT=HERE/'review/restored_supplement_build';(supp.OUT/'data').mkdir(exist_ok=True,parents=True)
     supp.display_helpers();supp.FREE=FREE;supp.SEARCH=SEARCH;supp.TEXT=INK
     supp.save_figure=lambda fig,n,stem:save(fig,f'figure_S{n}_{stem}');configure()
@@ -376,7 +376,7 @@ def supplementary(db,selections):
     supplementary_task_shifts()
 
 def supplementary_task_shifts():
-    from scripts import generate_paper1_supplement_v1 as supp
+    from scripts import supplementary_figures as supp
     late=pd.read_csv(HERE/'data/primary_task_late_shift.csv').sort_values('late_shift_search_minus_freeview',ascending=False)
     fig,ax=plt.subplots(figsize=(12,3.8),layout='constrained')
     for i,r in enumerate(late.itertuples()):
@@ -395,7 +395,7 @@ if __name__=='__main__':
     if args.part in ['all','polish','1','2','3','4']:data=full.load_source_data(full.DEFAULT_CONFIG,HERE/'figures')
     if args.part in ['all','polish','4','5','supp']:db=ExampleData()
     if args.part in ['all','polish','1']:
-        from build_study_design_compact import build
+        from study_design import build
         build(data)
     if args.part in ['all','polish','2']:figure2(data)
     if args.part in ['all','polish','3']:figure3(data)

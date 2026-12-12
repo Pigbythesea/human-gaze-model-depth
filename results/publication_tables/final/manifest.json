@@ -1,0 +1,411 @@
+{
+  "controlling_input": {
+    "bundle_id": "c6ff4565906b3d15eb454daead97efeac54c2aa548b06817ad2dd031360abb75",
+    "canonical_bytes_verified": 698267214,
+    "canonical_checksums_sha256": "eef0da564eeeaba5181418779761936a5ff0ea8d3e6e7e7e2a63eed901ceb347",
+    "canonical_files_verified": 159,
+    "freeze_manifest_sha256": "13de28c29224e8c0a7bd444ac5b55ab2175b531b6002b84595e37a8b4ad9a928"
+  },
+  "derived_diagnostics": {
+    "primary_task_layer_deletion_sensitivity": {
+      "leave_one_dependence_block_out": {
+        "category_selective": {
+          "direction_preserved": true,
+          "maximum_change": 0.24904862579281178,
+          "minimum_change": 0.1885835095137421
+        },
+        "dorsal_lateral_parietal": {
+          "direction_preserved": true,
+          "maximum_change": 0.23453136011275533,
+          "minimum_change": 0.15109231853417904
+        },
+        "early_retinotopic": {
+          "direction_preserved": true,
+          "maximum_change": -0.1920942542474175,
+          "minimum_change": -0.29358703312191686
+        },
+        "ventral_semantic": {
+          "direction_preserved": true,
+          "maximum_change": 0.17223396758280485,
+          "minimum_change": 0.06455250176180427
+        }
+      },
+      "leave_one_model_out": {
+        "category_selective": {
+          "direction_preserved": true,
+          "maximum_change": 0.24176349965823646,
+          "minimum_change": 0.2051948051948052
+        },
+        "dorsal_lateral_parietal": {
+          "direction_preserved": true,
+          "maximum_change": 0.2203007518796991,
+          "minimum_change": 0.18660287081339716
+        },
+        "early_retinotopic": {
+          "direction_preserved": true,
+          "maximum_change": -0.21264524948735464,
+          "minimum_change": -0.2602870813397129
+        },
+        "ventral_semantic": {
+          "direction_preserved": true,
+          "maximum_change": 0.1568694463431305,
+          "minimum_change": 0.11954887218045118
+        }
+      }
+    }
+  },
+  "generated_at": "2026-08-08T12:01:56.019687+00:00",
+  "generator": "scripts/publication_tables.py",
+  "generator_sha256": "94966747bd85b2ed9e138491d8b0d08ef95a93107f3a58a486dc5b39b77d4b4a",
+  "input_policy": {
+    "canonical_bundle_read_only": true,
+    "historical_or_diagnostic_directories_used": false,
+    "output_outside_controlling_bundle": true
+  },
+  "interpretation_boundaries": {
+    "deepgaze": "The complete official-density transfer is optional external grounding. The invalid native-residual matched-prior result is excluded.",
+    "dependence_blocks": "The six blocks are inference controls for dependence, not a scientific taxonomy.",
+    "human_reference": "Use the corrected validation-calibrated finite-observer reference; raw information gain is primary and the reference is not a hard ceiling.",
+    "subject_diagnostics": "Descriptive only; no additional subject-level inference.",
+    "task": "Behavioral-regime-specific model/layer rankings are related to the same image-viewing fMRI lane; this is not a search-fMRI activation shift.",
+    "task_individual_roi": "The four composites remain primary; the 15-ROI within-model-layer analysis is BH-controlled secondary localization."
+  },
+  "outputs": [
+    {
+      "bytes": 696,
+      "columns": [
+        "quantity",
+        "scientific_question",
+        "information_gain_bits_per_fixation",
+        "ci_low",
+        "ci_high",
+        "fraction_of_finite_observer_reference",
+        "paper_role"
+      ],
+      "path": "table_00_reference_and_external_benchmark.csv",
+      "rows": 3,
+      "sha256": "5933b780ba8b2f41b77c6a95340600e0f51b77b8603b466c010ebdc9ddb66d61"
+    },
+    {
+      "bytes": 4466,
+      "columns": [
+        "model_id",
+        "model_label",
+        "family",
+        "stratum",
+        "dependence_block",
+        "behavior_score",
+        "neural_category_selective",
+        "neural_dorsal_lateral_parietal",
+        "neural_early_retinotopic",
+        "neural_ventral_semantic",
+        "neural_mean_four_composites",
+        "finite_observer_human_information_gain_bits_per_fixation",
+        "fraction_of_finite_observer_reference",
+        "behavior_bootstrap_ci_low",
+        "behavior_bootstrap_ci_high",
+        "bootstrap_probability_best",
+        "behavior_rank"
+      ],
+      "path": "table_01_primary_model_scores.csv",
+      "rows": 15,
+      "sha256": "b31d3633f8b9bceb01bf62fbb18493c63f12d530d180b8f808eb1fb845b719cf"
+    },
+    {
+      "bytes": 14516,
+      "columns": [
+        "analysis_id",
+        "model_id",
+        "model_label",
+        "dependence_block",
+        "behavior_score",
+        "neural_mean",
+        "dataset",
+        "profile",
+        "behavior_rank"
+      ],
+      "path": "table_02_behavior_dataset_profile_landscape.csv",
+      "rows": 90,
+      "sha256": "2de8e745de4b594c9eda3e20ef2c0a52cde45c95d4470969c65795be1299541e"
+    },
+    {
+      "bytes": 816,
+      "columns": [
+        "axis_left",
+        "axis_right",
+        "spearman_rho_across_15_models"
+      ],
+      "path": "table_02b_behavior_rank_stability.csv",
+      "rows": 15,
+      "sha256": "e0d0352a52c9305a3d96ef4747844a15057fce3e1635a963b155eaed92a6f7dc"
+    },
+    {
+      "bytes": 7836,
+      "columns": [
+        "source_lane",
+        "dataset",
+        "model_id",
+        "layer",
+        "control_role",
+        "control_transform",
+        "publication_role",
+        "information_gain",
+        "ci_low",
+        "ci_high",
+        "fraction_of_corrected_finite_observer_reference",
+        "valid_for_main_table"
+      ],
+      "path": "table_03_supplementary_behavioral_controls.csv",
+      "rows": 38,
+      "sha256": "1e66151fafd7b573c96c396f7282bdd264e457ee1626fca1ce71775fa84320bd"
+    },
+    {
+      "bytes": 20137,
+      "columns": [
+        "analysis_id",
+        "analysis_level",
+        "region",
+        "statistic",
+        "estimate",
+        "null",
+        "null_support",
+        "p_value_two_sided",
+        "null_role",
+        "q_value_bh",
+        "ci_low",
+        "ci_high",
+        "bootstrap_unit",
+        "dataset",
+        "profile",
+        "dependence_block_note"
+      ],
+      "path": "table_04_cross_axis_associations.csv",
+      "rows": 48,
+      "sha256": "bc598a0cd49c8104f6ef2f0d1947ed6516f4293ca53346a690882e7b1696dc51"
+    },
+    {
+      "bytes": 17907,
+      "columns": [
+        "analysis_id",
+        "analysis_level",
+        "region",
+        "statistic",
+        "estimate",
+        "null",
+        "null_support",
+        "p_value_two_sided",
+        "q_value_bh",
+        "ci_low",
+        "ci_high",
+        "bootstrap_unit",
+        "profile"
+      ],
+      "path": "table_05_individual_roi_localization.csv",
+      "rows": 60,
+      "sha256": "459c0fee1d1237c0079df2c3a92c919b5f37a3e2852f87d37d9b69dd84eef39f"
+    },
+    {
+      "bytes": 15759,
+      "columns": [
+        "model_id",
+        "model_label",
+        "family",
+        "stratum",
+        "dependence_block",
+        "representation_id",
+        "anchor",
+        "layer",
+        "behavior_score",
+        "behavior_centered_within_model",
+        "neural_category_selective",
+        "neural_dorsal_lateral_parietal",
+        "neural_early_retinotopic",
+        "neural_ventral_semantic",
+        "neural_mean_four_composites",
+        "anchor_number"
+      ],
+      "path": "table_06_primary_layer_profiles.csv",
+      "rows": 60,
+      "sha256": "b7a045221068dc610a090720555dd1b76ccb8cd9476bc1046a29717220e93f01"
+    },
+    {
+      "bytes": 42977,
+      "columns": [
+        "analysis_id",
+        "preprocessing_profile",
+        "horizon",
+        "target_status",
+        "task_metric",
+        "analysis_level",
+        "result_type",
+        "result_name",
+        "freeview_spearman_rho",
+        "search_spearman_rho",
+        "estimate",
+        "paired_model_null_support",
+        "paired_model_p",
+        "paired_model_q",
+        "block_synchronized_null_support",
+        "block_synchronized_p",
+        "block_synchronized_q",
+        "ci_low",
+        "ci_high",
+        "bootstrap_unit",
+        "dependence_block_note"
+      ],
+      "path": "table_07_task_interactions.csv",
+      "rows": 96,
+      "sha256": "1b11acb922a462d73117b4e22e9894613616793112246d8aef1921cf263c4488"
+    },
+    {
+      "bytes": 44838,
+      "columns": [
+        "model_id",
+        "model_label",
+        "preprocessing_profile",
+        "horizon",
+        "target_status",
+        "freeview_raw_information_gain",
+        "search_raw_information_gain",
+        "task_delta_raw_information_gain",
+        "freeview_gold_information_gain",
+        "search_gold_information_gain",
+        "freeview_fraction_explainable_information_gain",
+        "search_fraction_explainable_information_gain",
+        "task_delta_fraction_explainable_information_gain",
+        "representation_ids",
+        "anchor_weighting",
+        "feig_available"
+      ],
+      "path": "table_08_task_model_gains.csv",
+      "rows": 120,
+      "sha256": "4d1af928cb30232d97d9179d491851028bcef9d5023ca4e07ad94179e85a3352"
+    },
+    {
+      "bytes": 37507,
+      "columns": [
+        "model_id",
+        "model_label",
+        "family",
+        "dependence_block",
+        "preprocessing_profile",
+        "horizon",
+        "target_status",
+        "metric",
+        "freeview_a4_minus_a1",
+        "search_a4_minus_a1",
+        "late_shift_search_minus_freeview",
+        "freeview_peak_anchor",
+        "search_peak_anchor"
+      ],
+      "path": "table_09_task_late_shift.csv",
+      "rows": 188,
+      "sha256": "56240cd247d120f48a4c34006a04aa5e95336f7e28ead3a383d3bbfbb9d2f821"
+    },
+    {
+      "bytes": 17479,
+      "columns": [
+        "analysis_id",
+        "deletion_type",
+        "deleted",
+        "models_remaining",
+        "anchor_rows_remaining",
+        "region",
+        "freeview_rho",
+        "search_rho",
+        "change"
+      ],
+      "path": "table_10_task_layer_influence.csv",
+      "rows": 110,
+      "sha256": "06a3b426017aed9642454c52291cb469e576547e8268668b96c21b419475fc40"
+    },
+    {
+      "bytes": 4905,
+      "columns": [
+        "analysis_id",
+        "subject_id",
+        "analysis_level",
+        "region",
+        "spearman_rho",
+        "n_models",
+        "n_anchor_rows",
+        "inference_status"
+      ],
+      "path": "table_11_subject_cross_axis_diagnostics.csv",
+      "rows": 32,
+      "sha256": "fae8b87ecc84d6bc05ad1889c9639f0552c526beaea1472aebd67b7f25c354d1"
+    },
+    {
+      "bytes": 4994,
+      "columns": [
+        "schema_version",
+        "roi",
+        "freeview_spearman_rho",
+        "freeview_bootstrap_ci_low",
+        "freeview_bootstrap_ci_high",
+        "search_spearman_rho",
+        "search_bootstrap_ci_low",
+        "search_bootstrap_ci_high",
+        "change_spearman_rho",
+        "change_bootstrap_ci_low",
+        "change_bootstrap_ci_high",
+        "change_bootstrap_interval_excludes_zero",
+        "primary_p_value",
+        "primary_bh_q_value",
+        "primary_passes_bh_fdr_0_05",
+        "lineage_sensitivity_p_value",
+        "lineage_sensitivity_bh_q_value",
+        "lineage_sensitivity_passes_bh_fdr_0_05"
+      ],
+      "path": "table_12_task_individual_roi_layer_localization.csv",
+      "rows": 15,
+      "sha256": "aee0644c7a7ab0b7b9d80afc0be3715ce5f3484bfc3750d58c5dfd11311a50ee"
+    },
+    {
+      "bytes": 3005,
+      "columns": [
+        "schema_version",
+        "condition",
+        "result_group",
+        "preprocessing_profile",
+        "total_images",
+        "total_fixations",
+        "human_eligible_images",
+        "human_eligible_fixations",
+        "human_ineligible_images",
+        "human_coverage_fraction_images",
+        "pooling",
+        "old_human_information_gain_bits_per_fixation",
+        "old_human_bootstrap_ci_low",
+        "old_human_bootstrap_ci_high",
+        "corrected_human_information_gain_bits_per_fixation",
+        "corrected_human_bootstrap_ci_low",
+        "corrected_human_bootstrap_ci_high",
+        "correction_bits_per_fixation",
+        "correction_bootstrap_ci_low",
+        "correction_bootstrap_ci_high",
+        "equal_image_corrected_human_information_gain_bits",
+        "human_sigma_pixels",
+        "human_uniform_mixture",
+        "bootstrap_replicates"
+      ],
+      "path": "table_13_corrected_human_reference.csv",
+      "rows": 6,
+      "sha256": "3fd8d42459b0c8f209053761bae78986a281e56a341edc594677d9a51debc714"
+    }
+  ],
+  "schema_version": "hma.paper1.publication_materials.v2",
+  "scientific_adjustments": {
+    "human_reference": {
+      "manifest_sha256": "c6fbf218cbe66473cdce25c1f45456b4c4ed83c6287bc842922ca8715f05bd80",
+      "outputs_verified": 12,
+      "root": "results/references/human_reference"
+    },
+    "task_individual_roi_layer": {
+      "manifest_sha256": "a4eed8123c9ec070351c81ee5cbb577cde3f7db12088faae353210212d3887d1",
+      "outputs_verified": 7,
+      "root": "results/references/regional_depth"
+    }
+  },
+  "status": "complete"
+}

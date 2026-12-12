@@ -99,7 +99,7 @@ def build_rows(
         "runtime_model_id": "paper1_fixed_gabor",
         "representation_id": "p1.fixed_gabor.canonical.spatial",
         "feature_key": "fixed_gabor.spatial",
-        "source_digest": sha256(resolve("scripts/export_paper1_fixed_spatial_baseline.py")),
+        "source_digest": sha256(resolve("scripts/export_gabor.py")),
         "checkpoint_digest": "analytic_fixed_filters_no_checkpoint",
     }
     for dataset, fold in dataset_cells:

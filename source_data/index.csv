@@ -1,6 +1,6 @@
 display,path,description
 Figure 1,publication/data/render_inputs/models.csv,Study design; conceptual artwork and exact model/depth identities
-Figure 1,configs/paper1_representation_contract.yaml,Study design; conceptual artwork and exact model/depth identities
+Figure 1,configs/representations.yaml,Study design; conceptual artwork and exact model/depth identities
 Figure 1,publication/assets/study_design_artwork.pdf,Study design; conceptual artwork and exact model/depth identities
 Figure 2,publication/data/render_inputs/models.csv,"Model-level prediction, dataset rank agreement and ROI distributions"
 Figure 2,publication/data/render_inputs/rank_stability.csv,"Model-level prediction, dataset rank agreement and ROI distributions"
@@ -21,11 +21,11 @@ Figure 5,publication/data/figure5_profile_source.csv,Architecture/depth profiles
 Figure 5,publication/data/render_inputs/layers.csv,Architecture/depth profiles and selected examples
 Figure 5,publication/data/render_inputs/example_predictions.npz,Architecture/depth profiles and selected examples
 Figure 5,publication/data/render_inputs/examples.json,Architecture/depth profiles and selected examples
-Figure S1,outputs/paper1_supplement_v1/data/figure_S1_model_ranks.csv,Dataset/preprocessing rank agreement
-Figure S1,outputs/paper1_supplement_v1/data/figure_S1_rank_correlations.csv,Dataset/preprocessing rank agreement
-Figure S2,outputs/paper1_supplement_v1/data/figure_S2_sensitivity_matrix.csv,Depth-association sensitivity
-Figure S3,outputs/paper1_supplement_v1/data/figure_S3_task_condition_changes.csv,Eight task conditions
-Figure S4,outputs/paper1_supplement_v1/data/figure_S4_participant_changes.csv,Individual neural participants
+Figure S1,results/supplementary/data/figure_S1_model_ranks.csv,Dataset/preprocessing rank agreement
+Figure S1,results/supplementary/data/figure_S1_rank_correlations.csv,Dataset/preprocessing rank agreement
+Figure S2,results/supplementary/data/figure_S2_sensitivity_matrix.csv,Depth-association sensitivity
+Figure S3,results/supplementary/data/figure_S3_task_condition_changes.csv,Eight task conditions
+Figure S4,results/supplementary/data/figure_S4_participant_changes.csv,Individual neural participants
 Figure S5,publication/data/render_inputs/example_predictions.npz,Additional free-viewing and search examples
 Figure S5,publication/data/render_inputs/examples.json,Additional free-viewing and search examples
 Figure S6,publication/data/render_inputs/surface_scores.npz,Absolute cortical prediction on the displayed surfaces
@@ -34,13 +34,13 @@ Figure S7,publication/data/figure_S7_source.csv,Model-level terminal-minus-earli
 Table 1,publication/data/render_inputs/associations.csv,tab:cross-axis
 Table 1,publication/data/render_inputs/models.csv,tab:cross-axis
 Table 1,source_data/displayed_tables/cross_axis.csv,"Exact displayed cells, including manuscript rounding and notation"
-Table S1,outputs/paper1_supplement_v1/data/behavioral_evaluation_scope.csv,tab:s1
-Table S1,outputs/paper1_supplement_v1/data/neural_scope.csv,tab:s1
+Table S1,results/supplementary/data/behavioral_evaluation_scope.csv,tab:s1
+Table S1,results/supplementary/data/neural_scope.csv,tab:s1
 Table S1,source_data/displayed_tables/s1.csv,"Exact displayed cells, including manuscript rounding and notation"
 Table S2,publication/data/model_specification.csv,tab:s2
-Table S2,configs/paper1_representation_contract.yaml,tab:s2
+Table S2,configs/representations.yaml,tab:s2
 Table S2,source_data/displayed_tables/s2.csv,"Exact displayed cells, including manuscript rounding and notation"
-Table S3,configs/paper1_representation_contract.yaml,tab:checkpoints
+Table S3,configs/representations.yaml,tab:checkpoints
 Table S3,source_data/displayed_tables/checkpoints.csv,"Exact displayed cells, including manuscript rounding and notation"
 Table S4,publication/data/controls_free.csv,tab:controls
 Table S4,source_data/displayed_tables/controls.csv,"Exact displayed cells, including manuscript rounding and notation"
@@ -55,15 +55,15 @@ Table S8,publication/data/neural_normalized_model_summary.csv,tab:normalized-cor
 Table S8,source_data/displayed_tables/normalized_cortex.csv,"Exact displayed cells, including manuscript rounding and notation"
 Table S9,publication/data/roi_native_sensitivity.csv,tab:roi-native
 Table S9,source_data/displayed_tables/roi_native.csv,"Exact displayed cells, including manuscript rounding and notation"
-Table S10,outputs/paper1_supplement_v1/data/task_all_tests.csv,tab:s5
-Table S10,outputs/paper1_analysis_v2/task_analysis/task_bootstrap_intervals.csv,tab:s5
+Table S10,results/supplementary/data/task_all_tests.csv,tab:s5
+Table S10,results/analysis/task_analysis/task_bootstrap_intervals.csv,tab:s5
 Table S10,source_data/displayed_tables/s5.csv,"Exact displayed cells, including manuscript rounding and notation"
 Table S10,source_data/displayed_tables/s5_continued.csv,"Exact displayed cells, including manuscript rounding and notation"
-Table S11,outputs/paper1_analysis_v2/task_analysis/task_representation_axis.csv,tab:depth-diagnostic
-Table S11,outputs/paper1_analysis_v2/neural/neural_representation_composite_v2.csv,tab:depth-diagnostic
+Table S11,results/analysis/task_analysis/task_representation_axis.csv,tab:depth-diagnostic
+Table S11,results/analysis/neural/neural_representation_composite.csv,tab:depth-diagnostic
 Table S11,source_data/displayed_tables/depth_diagnostic.csv,"Exact displayed cells, including manuscript rounding and notation"
-Table S12,outputs/paper1_supplement_v1/data/task_model_means_and_contrasts.csv,tab:s6
-Table S12,outputs/paper1_supplement_v1/data/task_display_rows.csv,tab:s6
+Table S12,results/supplementary/data/task_model_means_and_contrasts.csv,tab:s6
+Table S12,results/supplementary/data/task_display_rows.csv,tab:s6
 Table S12,source_data/displayed_tables/s6.csv,"Exact displayed cells, including manuscript rounding and notation"
 Table S13,publication/data/roi_overlap.csv,tab:roi-overlap
 Table S13,publication/data/composite_sensitivity.csv,tab:roi-overlap

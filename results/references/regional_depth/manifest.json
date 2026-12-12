@@ -1,0 +1,135 @@
+{
+  "analysis_id": "canonical__full__target_present__raw_ig__within_model_layer__individual_roi",
+  "bootstrap_replicates": 10000,
+  "config": {
+    "bytes": 3443,
+    "path": "configs/regional_depth.yaml",
+    "sha256": "25c88e62156e5cefb7f80b74b03bbd2bf8cf76dfe61d40fa6480871d59a8cf01"
+  },
+  "controlling_analysis_bundle_id": "c6ff4565906b3d15eb454daead97efeac54c2aa548b06817ad2dd031360abb75",
+  "controlling_manifest": {
+    "bytes": 44832,
+    "path": "results/analysis/freeze/manifest.json",
+    "sha256": "13de28c29224e8c0a7bd444ac5b55ab2175b531b6002b84595e37a8b4ad9a928"
+  },
+  "frozen_bundle_mutated": false,
+  "frozen_code_and_contracts": [
+    {
+      "bytes": 8312,
+      "path": "configs/analysis.yaml",
+      "sha256": "8ffa3404cc301c4fa4395a3e3efcddd9e20571dcb1bffb12c08b2ab14e2e41ad"
+    },
+    {
+      "bytes": 3464,
+      "path": "configs/task_effects.yaml",
+      "sha256": "287a28797c8543f21f6a5fc62531897f41d2f9c4eca63dee4940d0e35c95fd76"
+    },
+    {
+      "bytes": 52828,
+      "path": "scripts/depth_alignment.py",
+      "sha256": "24d58af9ed5ccee08ae12d247cf0e112dd215d8d5ee4e89507c4caf975dc54dc"
+    },
+    {
+      "bytes": 58001,
+      "path": "scripts/task_effects.py",
+      "sha256": "34faf4e5f443ead2869ae40cd8437f6e7d88fbbfc2dfaaaf3a835300e1082a6d"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "bytes": 163271,
+      "path": "results/analysis/task_analysis/task_representation_axis.csv",
+      "sha256": "e266ba2e8f04dc8b25878f12e671ef0b14a50f30f7a70670b6fcc7f7a8eb7294"
+    },
+    {
+      "bytes": 19942394,
+      "path": "results/analysis/task_analysis/bootstrap_replicates/canonical_letterbox_14x14__full__target_present.npz",
+      "sha256": "329d664f43db4333e085250722956d6426e844a815df91bf551931aa32b522ba"
+    },
+    {
+      "bytes": 301863,
+      "path": "results/analysis/neural/neural_representation_composite.csv",
+      "sha256": "7a9b124b5296a5c5bbdd0fb613ae39428d8267e32e10a3689747fcb05e2ee481"
+    },
+    {
+      "bytes": 16162292,
+      "path": "results/analysis/neural/neural_subject_roi.csv",
+      "sha256": "fef9a9a3f263d76a783fadd086ccdbe0d674400f9119895e36b82e2cd7682d43"
+    },
+    {
+      "bytes": 40128,
+      "path": "results/analysis/cross_axis/bootstrap_replicates/subject_resample_indices.npy",
+      "sha256": "b1f1279a84b57b9e1b5822e9cfc56750059b03657014e27562e806ae088a1159"
+    }
+  ],
+  "generated_at": "2026-08-08T11:35:03.877744+00:00",
+  "models": 15,
+  "outputs": [
+    {
+      "bytes": 17489,
+      "path": "individual_roi_layer_task_change.csv",
+      "rows": 30,
+      "sha256": "7f9914ae8887163d2d9df199db61787c342023781408cd7bbec345e8f560ae06"
+    },
+    {
+      "bytes": 5089,
+      "path": "individual_roi_layer_profiles.csv",
+      "rows": 15,
+      "sha256": "943e22c1ca63aeabc16e76bc43cee837c258db17046baf5931d2950ffb3c572a"
+    },
+    {
+      "bytes": 653,
+      "path": "metric_rank_equivalence.json",
+      "sha256": "ef94ca5c120c3da6d7661061986838b1a0c197e46429f2d1ef13e847912e6b61"
+    },
+    {
+      "bytes": 1595,
+      "path": "claim_impact.json",
+      "sha256": "8a38c7711c7df74408690f6b2623598cfcbf79e623651e29431ad6d9989abb0e"
+    },
+    {
+      "bytes": 2106112,
+      "path": "bootstrap_replicates/individual_roi_layer_task_change.npz",
+      "sha256": "ad1b3356c9a426dd2d9f702343426ed01788981c3e5027f5bd119496abe21859"
+    },
+    {
+      "bytes": 1911185,
+      "path": "null_replicates/paired_model_rank_sign_flip.npz",
+      "sha256": "856550e53541983815e468fa26a9421fa50b8663dc6909ddf735fc5d9fbfc66b"
+    },
+    {
+      "bytes": 5841,
+      "path": "null_replicates/dependence_block_synchronized_rank_sign_flip.npz",
+      "sha256": "deea2346d2ac126f4667a2c685a6050452072478cbd9fc8c613692e66ff7d5b6"
+    }
+  ],
+  "primary_null": "paired_model_rank_sign_flip",
+  "representations": 60,
+  "rois": [
+    "V1",
+    "V2",
+    "V3",
+    "hV4",
+    "early",
+    "lateral",
+    "midlateral",
+    "midparietal",
+    "parietal",
+    "midventral",
+    "ventral",
+    "face",
+    "place",
+    "body",
+    "word"
+  ],
+  "runner": {
+    "bytes": 29499,
+    "path": "scripts/regional_depth.py",
+    "sha256": "0b14413e30aa7dcbd497987fadc2947c5f42d01ad295888367d878bfe6fb6cc9"
+  },
+  "schema_version": "hma.paper1.task_individual_roi_layer.amendment.v1",
+  "sensitivity_null": "dependence_block_synchronized_rank_sign_flip",
+  "status": "complete",
+  "subjects": 4,
+  "upstream_defect_demonstrated": false
+}

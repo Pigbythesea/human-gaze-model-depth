@@ -40,4 +40,4 @@ def get_data_root(config: dict[str, Any]) -> Path:
 def get_output_dir(config: dict[str, Any]) -> Path:
     """Return and create the configured output directory."""
     output_config = config.get("output", {})
-    return ensure_dir(resolve_path(output_config.get("dir", "outputs/default")))
+    return ensure_dir(resolve_path(output_config.get("dir", "results/default")))

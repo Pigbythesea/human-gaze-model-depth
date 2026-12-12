@@ -14,7 +14,7 @@ def main():
     parser.add_argument('--output',type=Path,default=ROOT/'reproduced/supplement_checks')
     args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
     cells=pd.read_csv(ROOT/'publication/data/neural_normalized_roi_cells.csv')
-    task=pd.read_csv(ROOT/'outputs/paper1_analysis_v2/task_analysis/task_representation_axis.csv')
+    task=pd.read_csv(ROOT/'results/analysis/task_analysis/task_representation_axis.csv')
     task=task[(task.preprocessing_profile=='canonical_letterbox_14x14') & (task.horizon=='full') & (task.target_status=='target_present')].copy()
     task['anchor']=task.representation_id.str.rsplit('.',n=1).str[-1]
     if len(task)!=60:raise ValueError('Expected sixty primary model/depth conditions')
